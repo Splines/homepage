@@ -110,8 +110,10 @@ sup {
   }
 }
 
-// Collapsed footnotes, see _plugins/footnotes.rb
-.footnotes-details {
+// Collapsed footnotes, see _plugins/footnotes.rb, and the note on AI usage below them
+// (`ai_usage` in the front matter, see _layouts/page.html)
+.footnotes-details,
+.ai-usage {
   margin-top: 2em;
 
   > summary {
@@ -134,6 +136,19 @@ sup {
 
   .footnotes {
     margin-top: 0.6em;
+  }
+}
+
+.ai-usage {
+  font-size: 0.85rem;
+
+  // the toggles of footnotes and AI note belong together
+  .footnotes-details + & {
+    margin-top: 0.6em;
+  }
+
+  p {
+    font-size: 0.85rem;
   }
 }
 

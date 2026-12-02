@@ -113,6 +113,12 @@
       <aside class="toc-rail">{{ content | table_of_contents }}</aside>
       {% endif %}
       {{ content }}
+      {% if page.ai_usage %}
+      <details class="ai-usage">
+        <summary>Usage of AI in this post</summary>
+        {{ page.ai_usage | markdownify }}
+      </details>
+      {% endif %}
     </div>
 
   </article>
