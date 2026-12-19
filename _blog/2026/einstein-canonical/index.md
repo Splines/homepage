@@ -10,6 +10,7 @@ katex:
     \dv: '\frac{\mathrm{d}#1}{\mathrm{d}#2}'
     \pdv: '\frac{\partial #1}{\partial #2}'
     \hl: '\textcolor{2f6b8a}{#1}'
+table_of_contents: true
 ---
 
 In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model for the vibrational modes in a crystal (p. 184):
@@ -74,7 +75,7 @@ $$
 which is the Dulong–Petit law. In this classical model, the specific heat is independent of temperature and does not drop at low temperatures.
 
 
-## Einstein combines the harmonic oscillator with quantization
+## Einstein model: harmonic oscillator + quantization
 
 Instead, what is missing is the quantization of the energy states. Earlier in 1900, Planck had derived his radiation law for black bodies by assuming that the oscillators in the walls of the cavity can only take on energies that are integer multiples of $h \nu = \hbar \omega$. Einstein used this to state (p. 183, $(R/N) \beta \nu$ changed to modern notation $\hbar \omega$):
 
@@ -82,12 +83,15 @@ Instead, what is missing is the quantization of the energy states. Earlier in 19
 
 > Translated: It is clear from the foregoing in what sense the molecular-kinetic theory of heat must be modified in order to be made consinstent with the distribution law of blackbody radiation. For while it was previously thought that molecular motions were subject to exactly the same laws that govern the motions of bodies in our sensory world [...], we are now obliged, in the case of oscillating ions of a certain frequency that can mediate an energy exchange between matter and radiation, to assume that the number of states they are capable of assuming is smaller than that of the bodies we experience. After all, we had to assume that the mechanism of energy transfer was such that the energy of the elementary entity could take on only the values 0, $\hbar \omega$, $2 \hbar \omega$, etc.
 
-So Einstein makes use of the quantization of energy levels for the harmonic oscillator, which are given by $\epsilon_{n+1} - \epsilon_n = \hbar \omega$. At that time, he didn't yet know about the zero-point energy $\hbar \omega / 2$, so he assumed that the ground state has zero energy. Here, we will instead proceed with the energy levels that quantum mechanics predicts:
+So Einstein takes the quantum part from Planck's theory of radiation. His new step is to apply it to the oscillating atoms of a solid as well. The oscillator itself stays the same as in the classical case: same Hamiltonian, same frequency $\omega$. Only its energy is now restricted to the discrete values $0, \hbar \omega, 2 \hbar \omega, \dots$, i.e. levels spaced by $\hbar \omega$ with the lowest one at zero. The zero-point energy $\hbar \omega / 2$ was not known yet in 1907 (more on that below). Here, we instead use the energy levels that quantum mechanics predicts for the harmonic oscillator:
 
 $$
   \epsilon_n = \hbar \omega \left(\frac{1}{2} + n\right),
   \quad n = 0, 1, 2, \dots
 $$
+
+
+## Einstein model in the canonical ensemble
 
 ### Partition function
 
@@ -167,7 +171,7 @@ $$
 This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n+ \tfrac{1}{2})$ only became established in 1925 with the new quantum mechanics by Heisenberg. Luckily, the zero-point energy is just a constant shift of the energy levels, so it does not affect the specific heat $C = \pdv{E}{T}$, and Einstein's 1907 results remain valid.
 
 
-## $E$ for low and high $T$
+## Energy $E$ for low and high $T$
 
 Let us now consider the limit of the energy of the system @eq:energy for low and high temperatures. For **low temperatures** $T \to 0$, we  have $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to \infty$, so this is the easier limit as $1/(e^{\beta \hbar \omega} - 1) \to 0$. Then what is left from @eq:energy is the zero-point energy and each oscillator is in its ground state:
 
@@ -244,4 +248,42 @@ $$
 \end{align*}
 $$
 
-So in the Einstein model, $E \approx N k_B T$ for high temperatures. Luckily, this recovers the classical limit from @eq:energy-classic.
+So in the Einstein model, $E \approx N k_B T$ for high temperatures. Luckily, this recovers the classical limit from @eq:energy-classic. It's funny to see how the zero-point term $1/2$ cancels nicely with the factor $1/2$ we got from the Taylor-expansion of $e^x$.
+
+
+## Specific heat
+
+Last, but not least, we can compute the specific heat $C = \pdv{E}{T}$ from the mean energy @eq:energy:
+
+$$
+\begin{align*}
+C = \pdv{E}{T}
+  &= \partial_T
+    \left(N \hbar \omega \left(\frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} - 1}\right)\right)\\
+  &= N \hbar \omega \, \partial_\beta
+    \left(\frac{1}{e^{\beta \hbar \omega} - 1}\right) \, \pdv{\beta}{T} \\
+  &= -\frac{N \hbar \omega}{k_B T^2} \, \partial_\beta
+    \left(\frac{1}{e^{\beta \hbar \omega} - 1}\right) \\
+  &= -\frac{N \hbar \omega}{k_B T^2} \, \left(-\frac{e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2} \, \hbar \omega\right) \\
+  &= \frac{N (\hbar \omega)^2}{k_B T^2} \, \frac{e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2}\\
+  &= N k_B \left(\frac{\hbar \omega}{k_B T}\right)^2 \, \frac{e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2}\\
+  &\explain{\theta \coloneqq \frac{\hbar \omega}{k_B}} \\
+  &= N k_B \left(\frac{\theta}{T}\right)^2 \,\frac{e^{\theta / T}}{(e^{\theta / T} - 1)^2}
+\end{align*}
+$$
+
+Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (not introduced in his own paper). It is of dimension temperature, so $\theta / T$ is dimensionless. The specific heat $C$ is then a function of the dimensionless ratio $\theta / T$.
+
+For the temperature limits, let's just work with the previous results for the mean energy $E$ (expanded until first order in $T$):
+
+$$
+\begin{aligned}
+T \to 0
+&\quad \implies \quad E \to \frac{N \hbar \omega}{2}
+&&\quad \implies \quad C = \pdv{E}{T} \to 0\\[0.8em]
+%
+T \to \infty
+&\quad \implies \quad E \to N k_B T
+&&\quad \implies \quad C = \pdv{E}{T} \to N k_B
+\end{aligned}
+$$
