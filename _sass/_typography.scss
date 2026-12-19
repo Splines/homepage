@@ -132,3 +132,8 @@ a {
 .katex {
   font-size: 1.13em !important;
 }
+// The text font turns "(7)" into a circled digit. Wrap such text in prose with
+// <span class="no-ligatures">(7)</span> to keep the parentheses.
+.no-ligatures {
+  font-variant-ligatures: no-common-ligatures;
+}

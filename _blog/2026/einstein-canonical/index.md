@@ -11,7 +11,7 @@ katex:
     \pdv: '\frac{\partial #1}{\partial #2}'
 ---
 
-In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://myweb.rz.uni-augsburg.de/~eckern/adp/history/einstein-papers/1907_22_180-190.pdf), where he introduced a model for the vibrational modes in a crystal:
+In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model for the vibrational modes in a crystal:
 
 > Die einfachste Vorstellung, die man sich über die Wärmebewegung in festen Körpern bilden kann, ist die, daß die einzelnen in denselben enthaltenen Atome Sinusschwingungen um Gleichgewichtslagen ausführen. (p. 184)
 
@@ -134,3 +134,33 @@ $$
 $$ <eq:energy>
 
 The first term $N \hbar \omega / 2$ is the zero-point energy, which does not depend on temperature $T$. The second term counts the excited quanta: $\bar{n}$ is their mean number per oscillator. It depends on temperature via $\beta \coloneqq 1 / (k_B T)$.
+
+### Comparison with Einstein's original result
+
+Compare this with Einstein's equation <span class="no-ligatures">(7)</span> in his [paper](https://zenodo.org/records/1424081) from 1907:
+
+<figure class="image clickable">
+  <img src="{{'/blog/2026/einstein-canonical/einstein-equation-7.png' | relative_url }}"
+       alt="Excerpt from Einstein's 1907 paper: 'Setzt man noch ε = (R/N) β ν (gemäß der Quantenhypothese), so erhält man hieraus: (7) Ē = (R/N) β ν / (e^(βν/T) − 1)'" />
+</figure>
+
+> Translated: If we further set $\varepsilon = (R/N)\,\beta \nu$ (according to the quantum hypothesis), we obtain from this: [equation <span class="no-ligatures">(7)</span>]
+
+Well, it's maybe not directly obvious that this is the same result. Here is a translation of Einstein's symbols into our modern notation:
+
+- $R$ is the ideal gas constant and $N$ is the number of molecules in one mole (Avogadro's number, today $N_A$). Their ratio is the Boltzmann constant: $R / N = k_B$.
+- Einstein's $\beta$ is **not** our inverse temperature $1/(k_B T)$. Einstein uses the constant $\beta = h / k_B$ from Planck's radiation law. With it, Planck's constant is written as $h = (R/N)\,\beta$.
+- $\nu$ is the ordinary frequency of the oscillator: $h \nu = \hbar \omega$.
+- $\varepsilon$ is the energy quantum: $\varepsilon = (R/N)\,\beta \nu = k_B \cdot \frac{h}{k_B} \cdot \nu = h \nu = \hbar \omega$ (spacing between our energy levels $\epsilon_n$).
+- In the exponent, $\frac{\beta \nu}{T} = \frac{h \nu}{k_B T} = \frac{\hbar \omega}{k_B T}$, which is $\beta \hbar \omega$ in our notation.
+- $\bar{E}$ is the mean energy of a *single* oscillator, not of the whole system: $\bar{E} = E / N = \langle \epsilon \rangle$.
+
+So Einstein's equation is indeed equivalent to our result @eq:energy for the mean energy per oscillator, up to the zero-point energy:
+
+$$
+\begin{align*}
+  \bar{E} = \frac{\hbar \omega}{e^{\beta \hbar \omega} - 1} = \hbar \omega \, \bar{n}
+\end{align*}
+$$
+
+This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n+ \tfrac{1}{2})$ only became established in 1925 with the new quantum mechanics by Heisenberg. Luckily, the zero-point energy is just a constant shift of the energy levels, so it does not affect the specific heat $C = \pdv{E}{T}$, and Einstein's 1907 results remain valid.
