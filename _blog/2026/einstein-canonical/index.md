@@ -1,7 +1,7 @@
 ---
 layout: page
 draft: true
-permalink: /blog/drafts/013be4326b
+permalink: /blog/drafts/013be4326c
 title: "Einstein solid: Harmonic oscillator in the canonical ensemble"
 title_on_page: "Einstein solid:<br> Harmonic oscillators in the canonical ensemble"
 katex:
@@ -9,19 +9,20 @@ katex:
   macros:
     \dv: '\frac{\mathrm{d}#1}{\mathrm{d}#2}'
     \pdv: '\frac{\partial #1}{\partial #2}'
+    \hl: '\textcolor{2f6b8a}{#1}'
 ---
 
-In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model for the vibrational modes in a crystal:
+In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model for the vibrational modes in a crystal (p. 184):
 
-> Die einfachste Vorstellung, die man sich über die Wärmebewegung in festen Körpern bilden kann, ist die, daß die einzelnen in denselben enthaltenen Atome Sinusschwingungen um Gleichgewichtslagen ausführen. (p. 184)
+> Die einfachste Vorstellung, die man sich über die Wärmebewegung in festen Körpern bilden kann, ist die, daß die einzelnen in denselben enthaltenen Atome Sinusschwingungen um Gleichgewichtslagen ausführen.
 
-> Translated: The simplest way to conceptualize thermal motion in solids is to imagine that the individual atoms within them oscillate sinusoidally around their equilibrium positions. (p. 184)
+> Translated: The simplest way to conceptualize thermal motion in solids is to imagine that the individual atoms within them oscillate sinusoidally around their equilibrium positions.
 
-Furthermore:
+Furthermore (p. 185, $n$ changed to the modern $N_A$):
 
-> Wenn wir die Träger der Wärme in festen Körpern als periodisch schwingende Gebilde ansehen [...], dürfen wir nach der Planckschen Theorie der Strahlung nicht erwarten, daß die spezifische Wärme stets den Wert $5,94\,N_A$ besitze. (p. 185, $n$ changed to the modern $N_A$)
+> Wenn wir die Träger der Wärme in festen Körpern als periodisch schwingende Gebilde ansehen [...], dürfen wir nach der Planckschen Theorie der Strahlung nicht erwarten, daß die spezifische Wärme stets den Wert $5,94\,N_A$ besitze.
 
-> Translated: If we regard the carriers of heat in solids as periodically oscillating entities [...], then, according to Planck’s theory of radiation, we cannot expect the specific heat to always have the value $5.94\,N_A$. (p. 185, $n$ changed to the modern $N_A$)
+> Translated: If we regard the carriers of heat in solids as periodically oscillating entities [...], then, according to Planck’s theory of radiation, we cannot expect the specific heat to always have the value $5.94\,N_A$.
 
 This is to be understood as a critique of the Dulong–Petit law, which states that the molar specific heat of a solid is $C = 3 N_A k_B = \text{const.}$ But in experiments, the specific heat of solids was observed to decrease at low temperatures. **With Einstein's new model, we get an explicit temperature dependence of the specific heat and recover the Dulong–Petit law in the high-temperature limit**. Let's see how it works.
 
@@ -54,13 +55,13 @@ with $\beta \coloneqq 1 / (k_B T)$. The oscillators sit at fixed lattice sites, 
 
 $$
 \begin{align*}
-  E = -\partial_\beta \ln Z = - \partial_\beta \ln (z_\text{classic})^N
-  = - N \partial_\beta \ln z_\text{classic}
-  = N \partial_\beta \ln(\beta \hbar \omega)
+  E &= -\partial_\beta \ln Z = - \partial_\beta \ln (z_\text{classic})^N
+  = - N \partial_\beta \ln z_\text{classic}\\
+  &= N \partial_\beta \ln(\beta \hbar \omega)
   = \frac{N}{\beta}
   = N k_B T
 \end{align*}
-$$
+$$ <eq:energy-classic>
 
 So $ E = N k_B T$ for $N$ oscillators, just as expected from the equipartition theorem since we have $2 \cdot k_B T / 2 = k_B T$ per oscillator for the two quadratic terms in the Hamiltonian. With $ N = 3 N_A$, we get $E = 3 N_A k_B T$ for one mole, and thus
 
@@ -75,11 +76,11 @@ which is the Dulong–Petit law. In this classical model, the specific heat is i
 
 ## Einstein combines the harmonic oscillator with quantization
 
-Instead, what is missing is the quantization of the energy states. Earlier in 1900, Planck had derived his radiation law for black bodies by assuming that the oscillators in the walls of the cavity can only take on energies that are integer multiples of $h \nu = \hbar \omega$. Einstein used this to state:
+Instead, what is missing is the quantization of the energy states. Earlier in 1900, Planck had derived his radiation law for black bodies by assuming that the oscillators in the walls of the cavity can only take on energies that are integer multiples of $h \nu = \hbar \omega$. Einstein used this to state (p. 183, $(R/N) \beta \nu$ changed to modern notation $\hbar \omega$):
 
-> Aus dem Vorhergehenden geht klar hervor, in welchem Sinne die molekular-kinetische Theorie der Wärme modifiziert werden muß, um mit dem Verteilungsgesetz der schwarzen Strahlung in Einklang gebracht zu werden. Während man sich nämlich bisher die molekularen Bewegungen genau denselben Gesetzmäßigkeiten unterworfen dachte, welche für die Bewegungen der Körper unserer Sinnenwelt gelten [...], sind wir nun genötigt für schwingungsfähige Ionen bestimmter Frequenz, die einen Energieaustausch zwischen Materie und Strahlung vermitteln können, die Annahme zu machen, daß die Mannigfaltigkeit der Zustände, welche sie anzunehmen vermögen, eine geringere sei als bei den Körpern unserer Erfahrung. Wir mußten ja annehmen, daß der Mechanismus der Energieübertragung ein solcher sei, daß die Energie des Elementargebildes ausschließlich die Werte 0, $\hbar \omega$, $2 \hbar \omega$ etc. annehmen könne. (p. 183)
+> Aus dem Vorhergehenden geht klar hervor, in welchem Sinne die molekular-kinetische Theorie der Wärme modifiziert werden muß, um mit dem Verteilungsgesetz der schwarzen Strahlung in Einklang gebracht zu werden. Während man sich nämlich bisher die molekularen Bewegungen genau denselben Gesetzmäßigkeiten unterworfen dachte, welche für die Bewegungen der Körper unserer Sinnenwelt gelten [...], sind wir nun genötigt für schwingungsfähige Ionen bestimmter Frequenz, die einen Energieaustausch zwischen Materie und Strahlung vermitteln können, die Annahme zu machen, daß die Mannigfaltigkeit der Zustände, welche sie anzunehmen vermögen, eine geringere sei als bei den Körpern unserer Erfahrung. Wir mußten ja annehmen, daß der Mechanismus der Energieübertragung ein solcher sei, daß die Energie des Elementargebildes ausschließlich die Werte 0, $\hbar \omega$, $2 \hbar \omega$ etc. annehmen könne.
 
-> Translated: It is clear from the foregoing in what sense the molecular-kinetic theory of heat must be modified in order to be made consinstent with the distribution law of blackbody radiation. For while it was previously thought that molecular motions were subject to exactly the same laws that govern the motions of bodies in our sensory world [...], we are now obliged, in the case of oscillating ions of a certain frequency that can mediate an energy exchange between matter and radiation, to assume that the number of states they are capable of assuming is smaller than that of the bodies we experience. After all, we had to assume that the mechanism of energy transfer was such that the energy of the elementary entity could take on only the values 0, $\hbar \omega$, $2 \hbar \omega$, etc. (p. 183)
+> Translated: It is clear from the foregoing in what sense the molecular-kinetic theory of heat must be modified in order to be made consinstent with the distribution law of blackbody radiation. For while it was previously thought that molecular motions were subject to exactly the same laws that govern the motions of bodies in our sensory world [...], we are now obliged, in the case of oscillating ions of a certain frequency that can mediate an energy exchange between matter and radiation, to assume that the number of states they are capable of assuming is smaller than that of the bodies we experience. After all, we had to assume that the mechanism of energy transfer was such that the energy of the elementary entity could take on only the values 0, $\hbar \omega$, $2 \hbar \omega$, etc.
 
 So Einstein makes use of the quantization of energy levels for the harmonic oscillator, which are given by $\epsilon_{n+1} - \epsilon_n = \hbar \omega$. At that time, he didn't yet know about the zero-point energy $\hbar \omega / 2$, so he assumed that the ground state has zero energy. Here, we will instead proceed with the energy levels that quantum mechanics predicts:
 
@@ -129,7 +130,7 @@ So the mean energy is
 
 $$
 \begin{align*}
-  E = N \hbar \omega \left(\frac{1}{2} + \bar{n}\right) \quad \text{with} \quad \bar{n} \coloneqq \frac{1}{e^{\beta \hbar \omega} - 1}
+  \boxed{E = N \hbar \omega \left(\frac{1}{2} + \bar{n}\right) \quad \text{with} \quad \bar{n} \coloneqq \frac{1}{e^{\beta \hbar \omega} - 1}}
 \end{align*}
 $$ <eq:energy>
 
@@ -164,3 +165,83 @@ $$
 $$
 
 This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n+ \tfrac{1}{2})$ only became established in 1925 with the new quantum mechanics by Heisenberg. Luckily, the zero-point energy is just a constant shift of the energy levels, so it does not affect the specific heat $C = \pdv{E}{T}$, and Einstein's 1907 results remain valid.
+
+
+## $E$ for low and high $T$
+
+Let us now consider the limit of the energy of the system @eq:energy for low and high temperatures. For **low temperatures** $T \to 0$, we  have $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to \infty$, so this is the easier limit as $1/(e^{\beta \hbar \omega} - 1) \to 0$. Then what is left from @eq:energy is the zero-point energy and each oscillator is in its ground state:
+
+$$
+T \to 0 \quad \implies \quad E \to \frac{N \hbar \omega}{2}
+$$
+
+Next onto the **high temperature** limit $T \to \infty$, where we need to do a bit more work since $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to 0$ and thus $1/(e^{\beta \hbar \omega} - 1) \to \infty$ as the exponential approaches $1$. So energy diverges, but we want to know in which way. Let us denote $x \coloneqq \beta \hbar \omega$. We have seen that $x \to 0$ as $T \to \infty$, so we can Taylor-expand $e^x$ around $x\approx 0$:
+
+$$
+\frac{1}{e^x - 1} = \frac{1}{x + \frac{x^2}{2} + \mathcal{O}(x^3)}
+$$
+
+This doesn't seem to help a lot since we still have a $1/x$ divergence. But we can factor out $x$ in the denominator:
+
+$$
+\frac{1}{e^x - 1}
+= \frac{1}{x} \frac{1}{\left(1 + \frac{x}{2} + \mathcal{O}(x^2)\right)}
+$$
+
+Which at first glance doesn't help. But notice how $x \approx 0$ so $x/2$ and higher-order terms are small in comparison to the $1$ in the demoninator. Let us show a quick fact on the side: $(1+\delta)^k \approx 1 + k \delta$ for $|\delta| \ll 1$ and $k \in \mathbb{R}$. We can see this by Taylor-expanding $(1+\delta)^k$ around $\delta \approx 0$:
+
+$$
+\begin{align*}
+f(\delta) \coloneqq (1+\delta)^{\hl{k}}
+&= f(0) + f'(0) \delta + \frac{f''(0)}{2} \delta^2 + \mathcal{O}(\delta^3)\\
+&= 1 + k (1+0)^{k-1} \delta + \frac{k(k-1)}{2} (1+0)^{k-2} \delta^2 + \mathcal{O}(\delta^3) \\
+&= 1 + k \delta + \frac{k(k-1)}{2} \delta^2 + \mathcal{O}(\delta^3)\\
+&= 1 + \hl{k} \delta + \mathcal{O}(\delta^2)
+\end{align*}
+$$
+
+With this up our sleeves, we can write:
+
+$$
+\frac{1}{1 + \frac{x}{2} + \mathcal{O}(x^2)}
+= \Bigl(1 + \underbrace{\frac{x}{2} + \mathcal{O}(x^2)}_{\text{like } \delta}\Bigr)^{\hl{-1}}
+= 1 \mathbin{\hl{-}} \frac{x}{2} + \mathcal{O}(x^2)
+$$
+
+Thus, we have shown that for $x \to 0$:
+
+$$
+\frac{1}{e^x - 1} = \frac{1}{x} \left(1 - \frac{x}{2} + \mathcal{O}(x^2)\right)
+= \frac{1}{x} - \frac{1}{2} + \mathcal{O}(x)
+$$
+
+Let's see the whole derivation of this again in one place:
+
+$$
+\begin{align*}
+  \frac{1}{e^x - 1} &= \frac{1}{x + \frac{x^2}{2} + \mathcal{O}(x^3)}
+    = \frac{1}{x} \frac{1}{\left(1 + \frac{x}{2} + \mathcal{O}(x^2)\right)} \\
+    &\explain{(1 + \delta)^k = 1 + k \delta + \mathcal{O}(\delta^2)
+     \text{ with } k = -1} \\
+    &= \frac{1}{x} \left(1 - \frac{x}{2} + \mathcal{O}(x^2)\right)\\
+    &= \frac{1}{x} - \frac{1}{2} + \mathcal{O}(x)
+\end{align*}
+$$
+
+For the mean energy, we then have:
+
+$$
+\begin{align*}
+  E &\overset{@eq:energy}{=} N \hbar \omega
+      \left(\frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} - 1}\right) \\
+    &= N \hbar \omega
+      \left(\cancel{\frac{1}{2}} + \frac{1}{x} - \cancel{\frac{1}{2}} + \mathcal{O}(x)\right) \\
+    &= N \hbar \omega
+      \left(\frac{1}{x} + \mathcal{O}(x)\right) \\
+    &\explain{x \coloneqq \beta \hbar \omega = \frac{\hbar \omega}{k_B T}} \\
+    &= N k_B T + N \hbar \omega \,
+    \mathcal{O}\left(\frac{\hbar \omega}{k_B T}\right)
+\end{align*}
+$$
+
+So in the Einstein model, $E \approx N k_B T$ for high temperatures. Luckily, this recovers the classical limit from @eq:energy-classic.
