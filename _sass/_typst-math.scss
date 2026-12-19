@@ -1,0 +1,80 @@
+// Math from Typst (MathML, see _plugins/typst.rb), on pages with `typst: true`.
+// Typst's own rules for its MathML are in /assets/typst/mathml.css.
+
+// Typst's default math font, so the math looks as in Typst. MathML needs a font
+// with a MATH table; KaTeX's fonts have none. Subset to the ranges math uses, see
+// TYPST.md.
+@font-face {
+  font-family: "New Computer Modern Math";
+  src: url("/assets/fonts/NewCMMath-Book.woff2") format("woff2");
+  font-display: swap;
+}
+
+.typst-math math {
+  font-family: "New Computer Modern Math", math;
+  // like KaTeX's math (_typography.scss), to match the size of the text around it
+  font-size: 1.13em;
+}
+
+// The site-wide reset (* { padding: 0 } in _main.scss) also removes the padding of
+// table cells that MathML Core's user agent stylesheet gives them, so matrices and
+// cases lose their gaps. Put it back, without specificity, so that the rules in
+// Typst's mathml.css (e.g. no inline padding for cases) still win.
+:where(.typst-math) mtd {
+  padding: 0.5ex 0.4em;
+}
+
+// Display math: a block, even inside a paragraph. Long equations scroll on their own
+// instead of widening the page. Scrolling one direction clips the other, so a little
+// padding keeps tall glyphs from being cut.
+//
+// The equation number stays in the flow (as for KaTeX in _equations.scss): an empty
+// item on the left and the number on the right share the free space equally, so the
+// equation stays centered while it fits. Once it doesn't, the number follows it after
+// a gap, and the line scrolls to it.
+.typst-display {
+  display: flex;
+  align-items: baseline;
+  margin: 1em 0;
+  padding-block: 0.15em;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1 1 0;
+  }
+
+  &:has(> .tag)::after {
+    display: none;
+  }
+
+  > .typst-math {
+    flex: none;
+  }
+
+  > .tag {
+    flex: 1 1 0;
+    text-align: right;
+    white-space: nowrap;
+    // in the font of the math, like KaTeX's numbers; no ligatures, which would turn
+    // "(1)" into a circled digit in some fonts
+    font-family: "New Computer Modern Math", math;
+    font-size: 1.13em;
+    font-variant-ligatures: no-common-ligatures;
+
+    // The gap is content, not padding: padding would count towards the size the
+    // number takes even when there is enough space and push the equation off-center.
+    &::before {
+      content: "";
+      padding-left: 1em;
+    }
+  }
+}
+
+// References inside math, see Typst::BUILD_PRELUDE
+.typst-math a.eq-ref {
+  font-variant-ligatures: no-common-ligatures;
+  text-decoration: none;
+}

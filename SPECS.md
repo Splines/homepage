@@ -20,6 +20,13 @@ Notes for agents working on this repository.
 - AI usage note: add `ai_usage:` (Markdown, e.g. as a `|` block) to the front matter to show a closed `<details>` "Usage of AI in this post" right below the footnotes (see `_layouts/page.html`). It lives in the front matter since kramdown always puts the footnotes last in the content (example: `fluid-liouville`).
 - Table of contents: add `table_of_contents: true` to the front matter (off by default) to show a sticky list of the post's `##` headings to the right of the text on wide screens (see `_plugins/table_of_contents.rb`). If the post has figures that break out of the text column, override `--toc-gap` on `.toc-rail` in the post's CSS and hide the rail below a matching breakpoint (example: `fluid-liouville.css`).
 
+## Math
+
+- Older posts use KaTeX (`katex: enabled: true`, `_plugins/katex.rb`). New posts use Typst (`typst: true`, `_plugins/typst.rb`), see `TYPST.md` for the details and what is still open. A post uses one of them, never both.
+- Typst runs only at build time (the version in `.config/typst.env`: on the `PATH`, via the `TYPST` environment variable, or installed into `tmp/typst/` by `bin/dev`/`bin/typst-install`). It turns math into MathML, so the built site needs no JavaScript for math.
+- Syntax as in Typst: `$x$` inline, `$ x $` (whitespace right inside both dollars) display, `\$` a literal dollar sign. A display equation with a label `$ … $ <eq:name>` gets a number only once it is referenced with `@eq:name` (in prose or in math).
+- Imports and definitions for a post's math go in a `preamble.typ` next to `index.md`. It must not use other files (only packages like `@preview/physica:0.9.8`), as readers get it along when they copy an equation. Site-wide helpers like `explain` live in `_includes/typst/`.
+
 ## Checks
 
 ```sh

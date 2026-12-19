@@ -1,0 +1,7 @@
+<!-- The arrow of explain-arrow.svg in the brown of explanations, as a background for Typst's
+     explain (_sass/_explain.scss): MathML elements cannot reliably have a ::before to mask. -->
+<svg xmlns="http://www.w3.org/2000/svg">
+  <svg width="100%" height="100%" viewBox="0 0 778 1000" preserveAspectRatio="xMidYMax meet" overflow="visible">
+    <path d="M389 -100000V950M249 765Q340 850 389 965Q438 850 529 765" fill="none" stroke="#88593a" stroke-width="56" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</svg>

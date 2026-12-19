@@ -30,3 +30,19 @@
     mask: url("/assets/images/explain-arrow.svg") center / 100% 100% no-repeat;
   }
 }
+
+// The same for Typst's explain (_includes/typst/explain.typ): a row <mrow class="explain">
+// that starts with a phantom "=", then the explanation. MathML elements cannot reliably
+// have a ::before, so the arrow is a background over the phantom "=" instead, in the
+// brown of the text (not currentColor, so its own image). The padding makes it a bit
+// longer than the explanation, like above.
+.typst-math .explain {
+  padding-block: 0.3em;
+  color: #88593a;
+  background: url("/assets/images/explain-arrow-brown.svg") left top / 0.778em 100% no-repeat;
+
+  // smaller text, but not the phantom "=", which keeps the width of the "=" around it
+  > :not(mphantom) {
+    font-size: 0.8em;
+  }
+}

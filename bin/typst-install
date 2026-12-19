@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#
+# Install the Typst version from .config/typst.env into tmp/typst/ (like a venv,
+# ignored by git) unless it is already there, and print the path of the binary.
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# shellcheck source=../.config/typst.env
+source .config/typst.env
+
+case "$(uname -m)" in
+  x86_64 | amd64) arch=x86_64 ;;
+  aarch64 | arm64) arch=aarch64 ;;
+  *) echo "Unsupported architecture for Typst: $(uname -m)" >&2; exit 1 ;;
+esac
+case "$(uname -s)" in
+  Linux) target="$arch-unknown-linux-musl" ;;
+  Darwin) target="$arch-apple-darwin" ;;
+  *) echo "Unsupported OS for Typst: $(uname -s)" >&2; exit 1 ;;
+esac
+
+dir="$PWD/tmp/typst/$TYPST_VERSION"
+binary="$dir/typst-$target/typst"
+
+if [[ ! -x "$binary" ]]; then
+  echo "Installing Typst $TYPST_VERSION into $dir" >&2
+  mkdir -p "$dir"
+  curl -fsSL "https://github.com/typst/typst/releases/download/v$TYPST_VERSION/typst-$target.tar.xz" | tar -xJ -C "$dir"
+fi
+
+echo "$binary"

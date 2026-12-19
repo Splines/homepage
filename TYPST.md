@@ -1,7 +1,16 @@
-# Plan: Typst instead of KaTeX for math
+# Typst instead of KaTeX for math
 
-Status: plan, nothing built yet. Only for **new** posts. Older posts keep KaTeX, and
-both pipelines exist side by side.
+Only for **new** posts. Older posts keep KaTeX, and both pipelines exist side by side.
+
+**Status (2026-12-19):**
+- Built:
+  - the prototype (Step 0)
+  - the build (`_plugins/typst.rb`, `equations.rb`), with specs
+  - layout, font and styles, including `explain`
+  - CI
+  - `exponential-taylor` uses it
+- Open: selecting and copying (`math-selection.ts`), equation previews
+  (`ref-preview.ts`), SPECS.md. See "Next steps".
 
 ## Goals
 
@@ -36,18 +45,23 @@ Why MathML instead of copying KaTeX's markup:
   with a class and the source in a data attribute. That way `math-selection.ts`,
   `ref-preview.ts`, `equations.rb` and the SCSS keep working with new selectors.
 
+The markup, analogous to KaTeX's `.katex-display > .katex[data-tex]`:
+
 ```html
 <span class="typst-math" data-typst="integral_0^1 f(x) dif x"><math>…</math></span>
 
-<div class="typst-math-display" id="eq-energy" data-typst="…">
-  <math display="block">…</math><span class="tag">(1)</span>
-</div>
+<span class="typst-display" id="eq-energy">
+  <span class="typst-math" data-typst="E = m c^2"><math display="block">…</math></span>
+  <span class="tag">(1)</span>
+</span>
 ```
 
-Fallback, only if MathML turns out to be insufficient for some equations: Typst's
-`html.frame` renders content as inline SVG. That always looks exactly like Typst,
-but the glyphs are not text, and inline math needs a baseline offset. Keep it as a
-possible per-equation escape hatch, not as the default.
+- Display math is a `<span>` with `display: flex`, as it may sit inside a paragraph.
+- The number is outside `.typst-math`, so it's neither highlighted nor copied.
+- The `id` is on `.typst-display`, also for labeled equations without a number.
+
+Fallback, not needed so far: Typst's `html.frame` renders content as inline SVG.
+That always looks exactly like Typst, but the glyphs are not text.
 
 ## Authoring
 
@@ -59,29 +73,33 @@ _blog/2026/exponential-taylor/
 
 ```typ
 // preamble.typ
-#import "@preview/physica:0.9.5": *
+#import "@preview/physica:0.9.8": *
 #let RR = $bb(R)$
 ```
 
-- `typst: true` in the front matter enables the Typst pipeline. It must not be
-  combined with `katex: enabled: true`; the build fails if both are set.
+- `typst: true` in the front matter enables the Typst pipeline. Combined with
+  `katex: enabled: true`, the build fails.
 - `preamble.typ` ends up in copies (see "Copying"), so it must be
   **self-contained**: Typst Universe imports are fine, but relative imports like
   `#import "util.typ"` are not, since a document pasted into the playground only has
-  this one file. The build fails on a relative import.
-- Site-wide helpers, e.g. `explain`, go in a site-wide preamble,
-  `_includes/typst/site-preamble.typ`.
-  - The build always prepends it. A copy contains only the helpers that the copied
-    equation uses (see "Copying").
+  this one file. The build fails on a relative import, and on `</script`.
+- Site-wide helpers live in `_includes/typst/<name>.typ`, one per file, e.g.
+  `explain.typ`.
+  - The build prepends all of them. A copy contains only the helpers that the copied
+    equation calls (see "Copying").
   - Helpers that look different on the page than in the playground branch on
     `target()`: `context if target() == "html" { … } else { … }`.
 - `_config.yml` excludes `_blog/**/*.typ` from the built site, like `.ts` and `.py`.
 - Syntax as in Typst:
-  - inline math is `$…$` without spaces at its edges
+  - inline math is `$…$` without whitespace right inside the dollars
   - display math is `$ … $` with whitespace right after the opening `$` and right
     before the closing one (newlines count)
-  - a literal dollar sign is `\$`
+  - a literal dollar sign is `\$`, also inside math
   - Markdown code spans and fences are left alone, as with KaTeX
+  - Limitation: a `$` inside a Typst string in math (`"costs $5"`) ends the math. Use
+    `\$` there.
+- Things in math are Typst functions or variables. Use `#` for others, e.g.
+  `text(fill: #red, x)`, as in Typst.
 
 ## Labels, references and numbers
 
@@ -100,69 +118,52 @@ As @eq:energy shows, …
   - Numbers count up in the order the equations appear on the page.
   - A labeled equation that is never referenced gets no number. It still gets its
     `id`, so it can be linked from elsewhere.
-- Warnings stay as in `equations.rb`, grouped per problem:
+- Warnings, grouped per problem as in `equations.rb`:
   - unknown reference
   - duplicate label
   - label not after display math
-  - label never referenced: this one stays a warning, as a reminder that the
-    equation has no number. It is often a leftover.
-- A reference is rendered as a link `(n)` to `#eq-name`:
-  - in prose as `<a class="eq-ref">`
-  - in math through a marker (see "Build", step 2)
+  - label never referenced: a reminder that the equation has no number. It is often
+    a leftover.
+- References are links `(n)` to `#eq-name`:
+  - in prose: `<a class="eq-ref">`
+  - in math: `<mtext><a class="eq-ref">`, since an `<a>` inside `<mtext>` is
+    ordinary HTML
 - This rule only applies to Typst posts. KaTeX posts keep numbering every labeled
-  equation, so their numbers don't change. `Equations.process` gets an option
-  (`number: :labeled` or `:referenced`).
+  equation, so their numbers don't change.
+  - `Equations.process` takes a syntax (`Equations::KatexSyntax` or a
+    `Typst::Page`), which says which rule applies and how to write the result.
 
 ## The `explain` arrow
 
-In Typst, the same idea as `\explain` with KaTeX: below the alignment point (`&`), an
-arrow under the `=` of the rows around it, and next to it the explanation. The arrow
-grows with the explanation.
+As with `\explain` in KaTeX: at the alignment point (`&`), an arrow under the `=`
+of the rows around it, and the explanation next to it. The arrow grows with the
+explanation.
 
 ```typ
 $
   rho' &= nabla dot (rho bold(v)) \
-       &explain("product rule: " nabla dot (rho bold(v)) = bold(v) dot nabla rho + rho (nabla dot bold(v))) \
+       &explain("product rule:" nabla dot (rho bold(v)) = bold(v) dot nabla rho + rho (nabla dot bold(v))) \
        &= …
 $
 ```
 
-### On the page (HTML target)
+Defined in `_includes/typst/explain.typ`:
 
-- `explain(body)` produces a phantom `=` (as wide as the `=` of the rows around it),
-  a thick space, then the body in a smaller size and the brown `#88593a`.
-- That content is enclosed in two invisible marker characters from the Private Use
-  Area, e.g. U+E000 and U+E001. Typst passes text through to MathML.
-- After compiling, the build looks for the markers in the MathML (Nokogiri):
-  - removes them
-  - gives their closest common element (an `<mrow>`, or the table cell) the class
-    `explain`; if they have none, wraps the content in a new `<mrow class="explain">`
-- This doesn't depend on whether Typst can set classes or attributes in MathML.
-  - If Step 0 shows that it can (e.g. `html.elem` or attributes inside math), use
-    that directly and drop the markers.
-- **CSS** (`_sass/_explain.scss`, new rules for `.typst-math .explain`):
-  - Pseudo-elements (`::before`) are not reliable on MathML elements, so the arrow
-    is not a `::before` like with KaTeX.
-  - Instead it's a **background** on the `.explain` element: the arrow SVG at the
-    left, as wide as the phantom `=`, `background-size: 0.778em 100%`, plus a bit of
-    padding above and below for the 1.8em minimum height.
-  - Backgrounds and padding on MathML elements are part of MathML Core.
-  - As a background, the arrow cannot be selected or dragged, like before.
-  - The colour is baked into the SVG (`#88593a`) instead of `mask` +
-    `currentColor`. A copy of the arrow SVG in that colour is enough.
-- The layout links `explain.css` only if the post uses `explain`, as now
-  (`page.data['typst_uses_explain']` instead of `katex_site_macros`).
-- **Last resort** if MathML can't place it well: render just the arrow as an
-  `html.frame` SVG (Typst draws it), inside the MathML or next to it.
+- **On the page (HTML target):**
+  - `html.elem` works inside math, so `explain` produces
+    `<mrow class="explain"><mphantom>=</mphantom> …</mrow>` directly. The invisible
+    marker characters that were planned are not needed.
+  - The CSS (`_sass/_explain.scss`) draws the arrow as a **background** over the
+    phantom `=`:
+    - Pseudo-elements are not reliable on MathML elements.
+    - Its colour is baked into `assets/images/explain-arrow-brown.svg`, since `mask`
+      would hide the text too.
+    - It colours the text brown and shrinks it, except the phantom `=`.
+  - The layout links `explain.css` only if the post uses `explain`.
+- **In the playground (paged target):** Typst draws the arrow itself (a line and
+  a triangle, as tall as the explanation). Checked as a PNG.
 
-### In the playground (paged target)
-
-Typst itself draws a vertical arrow next to the text: a stretched `arrow.b`, or a
-`curve`, as tall as the body. So a copied equation with `explain` looks right in
-the playground too, and nothing needs to be turned into comments the way
-`tex_source.rb` does for KaTeX.
-
-## Copying
+## Copying (not built yet, see "Next steps")
 
 ### What readers get
 
@@ -175,142 +176,145 @@ the playground too, and nothing needs to be turned into comments the way
   ```typ
   // Paste into https://typst.app/play to see this equation.
   #set page(width: auto, height: auto, margin: 1em)
-  #import "@preview/physica:0.9.5": *   // from preamble.typ
+  #import "@preview/physica:0.9.8": *   // from preamble.typ
   #let explain(body) = …                // only if the equation uses it
 
   $ dv(f, x) = 0 $
   ```
 
   - Equation numbers and labels are left out. References inside the equation become
-    a plain `(n)`, like with KaTeX now.
+    a plain `"(n)"` (already so in `data-typst`).
   - Only the copied equation, never other equations of the post.
   - The comment is always there, also without preamble or helpers.
 
-### The preamble on the page
+### What the page provides for that (built)
 
-The layout emits the preamble **once per page**, not once per equation:
+- `data-typst` on each `.typst-math`: the formula as written, without blank lines
+  around it and the indentation that all its lines share.
+- Once per page, not per equation, raw text that browsers never render or run:
 
-```html
-<script type="text/typst" id="typst-preamble">#import "@preview/physica:0.9.5": *
-…</script>
-```
+  ```html
+  <script id="typst-preamble" type="text/typst">#import "@preview/physica:0.9.8": *
+  …</script>
+  <script type="text/typst" data-helper="explain">#let explain(body) = …</script>
+  ```
 
-This is the same idea as a data attribute, but with three advantages:
-
-- It's raw text, so newlines and quotes need no escaping. Only `</script` must be
-  escaped, and the build fails if the preamble contains it.
-- Browsers never render or run it.
-- Equation previews (`ref-preview.ts`) and the copy handler can read it with
-  `document.getElementById("typst-preamble")`.
-
-Site-wide helpers go in their own `<script type="text/typst">` elements, one per
-helper, with `data-name="explain"`. The copy handler takes a helper only if the
-copied source calls it (`explain(`).
+  - The preamble only if the post has one.
+  - Only the helpers that the post's math uses. The copy handler then takes those
+    that the copied source calls (`explain(`).
 
 ## Build: `_plugins/typst.rb`
 
-1. **Gate.** A `pre_render` hook for `blog`, `pages` and `store`, like `katex.rb`,
-   that only runs when `typst: true` is set.
-2. **Numbering.** `Equations.process` first resolves labels and references.
-   - Its token regex currently comes from `Katex::TOKEN_REGEX`. Pass the tokenizer in
-     (KaTeX or Typst) instead.
-   - Use the numbering rule for Typst described above.
-   - Numbers and the anchor are added as HTML around the `<math>` element, not as
-     `\tag`/`\htmlId`.
-   - References inside math become a marker such as `#ref-marker("eq-energy", 1)`,
-     rendered as `(1)`. After compiling, the build turns it into a link: `href` on
-     the MathML element (MathML Core has no `href`, so wrap it in `<a>`, or nest an
-     `<a>` inside `<mtext>`), whichever renders in all three browsers (see Step 0).
-3. **Tokenize.** Find code spans, `\$`, display `$ … $` and inline `$…$`, with
-   Typst's whitespace rule for display math.
-4. **One `.typ` file per post**, generated in `.jekyll-cache/typst/`:
+1. A `pre_render` hook for `blog`, `pages` and `store`, only when `typst: true` is
+   set.
+2. `Equations.process(content, path, page)` resolves labels and references. In
+   place of each equation, it leaves a placeholder and records the equation in the
+   `Typst::Page`:
+   - the math, with references inside it as `#eq-ref("eq-name", 1);`
+   - the source for copying, with references as `"(1)"`
+   - its number and anchor
+3. One document per page, compiled from memory: `typst compile --features html
+   --format html --diagnostic-format short - -`. It contains:
+   - the site-wide helpers
+   - a build-only prelude (`eq-ref`)
+   - `preamble.typ`
+   - each equation as `#html.elem("typst-math", attrs: (id: "m-N"), $…$)`
 
-   ```typ
-   <site-wide preamble>
-   <preamble.typ>
-   #html.elem("span", attrs: (id: "m-0"))[$…$]
-   #html.elem("div",  attrs: (id: "m-1"))[$ … $]
-   …
-   ```
+   The `<typst-math>` markers come out as they are, with no `<p>` around them.
+4. Each fragment then gets adjusted (`Typst::MathML`), wrapped, and put back in
+   place, on one line:
+   - newlines as `&#10;`
+   - braces as entities, since Liquid runs afterwards and would take `{{`
+5. **Cache:** `Jekyll::Cache` by SHA-256 of the Typst version and the document. A
+   rebuild without changes to math takes under a second.
+6. **Errors** are mapped back from lines of the document. The build fails with e.g.:
+   - `equation 2 (x = undefinedthing): unknown variable: undefinedthing`
+   - `preamble.typ, line 2`
+   - `site-wide helpers in _includes/typst`
 
-   The markers are build-only and never reach readers.
-5. **Compile once per post.** Run `typst compile --features html <file> <out>.html`
-   with `Open3`, not once per equation: that's the process-startup cost `katex.rb`
-   avoided with mini_racer.
-   - `--root` is the post folder.
-   - Pin the Typst version, and fail the build on a different version (`typst --version`).
-6. **Post-process and splice.** Parse the output (Nokogiri, which already comes with
-   Jekyll), then:
-   - for each marker, take its inner HTML
-   - turn the `explain` markers into classes and the reference markers into links
-   - put each fragment back into the Markdown as
-     `<span class="typst-math" data-typst="…">…</span>` or the `div` variant
+   Warnings, e.g. `cancel was ignored during MathML export`, name the equation the
+   same way.
+7. **Version:** `TYPST_VERSION` in `.config/typst.env` (0.15.1), read into `Typst::VERSION`. The build fails if `typst` (or the binary
+   in the `TYPST` environment variable) is missing or has another version.
+8. **Stylesheet:** Typst emits a `<style>` for its MathML, which the site ships as
+   `assets/typst/mathml.css`. The build warns if it differs, e.g. after a Typst
+   update. A spec checks it as well.
 
-   Each fragment stays on one line, with newlines in attributes as `&#10;`, like
-   `Katex.with_source`. Wrap with `markdown="0"`, or check that kramdown leaves
-   `*`/`_` inside MathML text alone.
-7. **Cache** by the SHA-256 of Typst version, site-wide preamble, `preamble.typ` and
-   all equations, so `jekyll serve` only recompiles posts whose math changed.
-8. **Errors.**
-   - Typst's diagnostics refer to lines of the generated file. Map them back to the
-     equation, and from there to the line in `index.md`.
-   - Report them like `Equations.report` does, then fail the build.
-9. **Page data.** Set `page.data['typst_preamble']`, `['typst_helpers']` and
-   `['typst_uses_explain']` for the layout.
+### MathML adjustments (`Typst::MathML`, with REXML)
+
+- **Brackets.** MathML Core makes a stretchy operator as wide as its widest size
+  variant, even at its normal size. `f(x)` therefore got gaps of about half an em
+  next to its brackets, for every font, in Chromium.
+  - Brackets and bars whose siblings contain nothing tall get `stretchy="false"`.
+    Tall means `mfrac`, `munder`, `mover`, `munderover`, `mtable`, `msqrt` or
+    `mroot`, also nested.
+  - Typst sizes brackets to their content, so next to normal content this looks
+    the same. Wikipedia's MathML does the same.
+- **Primes.** Typst writes `x'` as `<msup>x<mo>′</mo></msup>`, which browsers raise
+  once more (the prime glyph is already raised, and `ssty` doesn't help). So the
+  build writes it as `x<mo>′</mo>`.
+
+Possibly worth reporting to Typst, since both affect every MathML page made with
+Typst.
 
 ## Front end
 
-- **`_layouts/page.html`**
-  - when `page.typst`: link the math font CSS (and `explain.css` if needed), emit the
-    preamble scripts, and keep loading `math-selection` and `ref-preview`
-  - otherwise: the KaTeX branch as now
-- **Math font.** MathML needs an OpenType font with a MATH table, and KaTeX's fonts
-  have none.
-  - Self-host New Computer Modern Math (`NewCMMath-Book`, woff2) in
-    `assets/fonts/`, with `math { font-family: "NewCMMath", math; }`. That's
-    Typst's own default font and close to KaTeX's look.
-  - It's a few hundred KB. Subset it later if that matters.
-- **`_sass/_equations.scss`.** The same rules for the new classes:
-  - display math scrolls horizontally
-  - the flex layout for equation numbers
-  - the selection colours
+- **`_layouts/page.html`**, when `page.typst`:
+  - `assets/typst/mathml.css` (Typst's), `assets/css/typst-math.css` (ours)
+  - the font as `preload`
+  - `explain.css` if needed
+  - the preamble and helper scripts
+- **Math font:** New Computer Modern Math (Typst's default, close to KaTeX's look),
+  `assets/fonts/NewCMMath-Book.woff2`, 562 KB.
+  - It is subset to the ranges math uses, with the MATH table kept. The full font
+    is 762 KB as woff2.
+  - Made from the OTF on CTAN (`fonts/newcomputermodern/otf/NewCMMath-Book.otf`,
+    GUST Font License) with:
 
-  KaTeX-only hacks (`.vlist` pointer events) are not needed.
-- **`math-selection.ts`**
-  - selectors: `.katex` → also `.typst-math`, `[data-tex]` → also `[data-typst]`
-  - copy delimiters by type: `$$…$$` for TeX, `$ … $` for Typst
-  - `measureDisplayMath` measures the `<math>` element instead of `.base`
-  - add the single-equation case with the complete document
-  - Native selection may already look fine in MathML: KaTeX's inline-blocks caused
-    the patchwork. Keep the whole-equation highlight anyway, for the same look and
-    for whole-equation copying.
-- **`ref-preview.ts`.** The three KaTeX selectors (lines 31, 155 and 198) also need
-  to match the Typst classes.
+    ```sh
+    pyftsubset NewCMMath-Book.otf --layout-features='*' --flavor=woff2 \
+      --output-file=NewCMMath-Book.woff2 \
+      --unicodes="U+0020-007E,U+00A0-00FF,U+0131,U+0237,U+02C6-02DD,U+0300-036F,U+0391-03C9,U+03D0-03F6,U+2000-206F,U+20D0-20FF,U+2100-214F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+25A0-25FF,U+27C0-27EF,U+27F0-27FF,U+2900-297F,U+2980-29FF,U+2A00-2AFF,U+1D400-1D7FF"
+    ```
+
+    This needs fonttools and brotli, e.g.
+    `uv run --no-project --with fonttools --with brotli pyftsubset …`.
+- **`_sass/_typst-math.scss`:**
+  - the math font, at 1.13em like KaTeX's math
+  - display math as a scrolling flex line with the number, like for KaTeX
+  - the number in the math font. Without that, the body font's ligatures turn
+    "(1)" into a circled digit.
+  - The site-wide reset (`* { padding: 0 }`) also removed MathML Core's padding of
+    table cells, so matrices and `cases` looked cramped. It's put back with
+    `:where()`, so Typst's rules still win.
+
+## Prototype findings (Typst 0.15.1, Chromium 150)
+
+What works:
+- physica 0.9.8, which renders to MathML (0.9.5 doesn't compile with Typst 0.15)
+- `html.elem` inside math, including MathML elements such as `mrow` with a class,
+  and `mphantom`
+- `<a>` inside `<mtext>` is a working link
+- alignment (`&`, `\`) becomes `<mtable class="multiline-equation aligned">`
+- inline matrices are in script size, as in Typst's own PDF output
+
+What is lost, with a warning: `cancel`, `overline` (typst/typst#8509), `hide`.
+
+What is lost silently: `text(fill: …)` (no colour), `text(size: …)`. CSS can do
+both via a helper with a class, as `explain` does.
 
 ## Tooling and CI
 
-- **Typst ≥ 0.15.1** is a new build tool next to Ruby and Node. Per SPECS.md, the
-  owner installs it locally. The plugin checks for it and reports if it's missing,
-  instead of installing anything.
-- **`.github/workflows/jekyll.yml` and `ci.yml`**
-  - install Typst pinned to the same version, e.g. with
-    `typst-community/setup-typst`
-  - cache `~/.cache/typst/packages`, so physica & co. aren't downloaded on every
-    build
-- **Network.** The first build needs network access for Universe packages.
-  Alternatively, keep packages in the repo and pass `--package-path`.
-- **Specs**
-  - add `spec/typst_spec.rb`, covering:
-    - the tokenizer (the inline/display whitespace rule, `\$`, code spans)
-    - splicing fragments back in
-    - the `explain` and reference markers
-    - the preamble never ending up in `data-typst`
-    - relative imports in `preamble.typ` being rejected
-    - Typst errors mapped to the right equation
-  - extend `equations_spec.rb` for the Typst tokenizer and the "numbered only if
-    referenced" rule
-- **SPECS.md** gets a "Math" section: `typst: true`, `preamble.typ`, the syntax,
-  numbering, `explain`, and copying.
+- **Typst** is a build tool next to Ruby and Node, pinned in `.config/typst.env`.
+  `bin/dev` uses `TYPST` if set, else `typst` on the `PATH` if the version matches,
+  else installs it into `tmp/typst/` via `bin/typst-install`.
+- **Workflows:** `jekyll.yml` and `ci.yml` run `bin/typst-install` and cache
+  `~/.cache/typst/packages`.
+- **Network:** the first build needs network access for Universe packages.
+- **Specs:** `spec/typst_spec.rb`.
+  - The integration specs with the real Typst are skipped if it's missing.
+  - The `.typst` group runs Typst for: MathML, `explain`, links in math, error
+    mapping, and the shipped stylesheet.
 
 ## `index.typ` instead of `index.md`?
 
@@ -348,49 +352,21 @@ pipeline above stays useful then:
 - the same post-processing (MathML wrapper, `explain`, references) would still apply
 - older posts would keep `index.md`
 
-Until then, if posts are worth having as PDFs too, `preamble.typ` plus the Markdown
-can still be converted to Typst with a script, without changing the authoring format.
+## Next steps
 
-## Step 0: prototype before building (about an hour)
-
-Install Typst 0.15.1, then compile a test file with `--features html` that contains:
-
-- the equation from `exponential-taylor`
-- a physica equation (`dv`, `pdv`, `bra-ket`)
-- an aligned multi-line equation with `&` and `\`, including `explain` with the
-  invisible markers: do they show up in the MathML?
-- a fraction inside inline math
-- colour (`text(fill: …)`), `cancel`, `overline` (reported missing in MathML:
-  typst/typst#8509)
-- a reference marker inside math: what MathML comes out, and which way of making it
-  a link works in Chrome, Firefox and Safari?
-- whether `html.elem` or attributes are possible inside math, which would make the
-  markers unnecessary
-
-Look at the produced HTML, then at how it renders with New Computer Modern Math in
-Chrome, Firefox and Safari, next to an older KaTeX post (`fluid-liouville`, which
-uses `\explain`). Also paste a copied document into typst.app/play, to check:
-
-- the playground version of `explain`
-- physica from the preamble
-
-This settles the open points:
-
-- references inside math
-- the explain markers and background
-- which features need the SVG fallback
-- whether MathML looks close enough to KaTeX
-
-## Order of work
-
-1. Step 0 (prototype), and decide on MathML vs. per-equation SVG fallback.
-2. `typst.rb` with the tokenizer, generating, compiling, splicing and caching, plus
-   specs.
-3. `equations.rb` with a tokenizer that can be swapped, the "numbered only if
-   referenced" rule, numbers as HTML, references in math, plus specs.
-4. Layout, font, SCSS.
-5. `math-selection.ts` and `ref-preview.ts`, including the preamble scripts and the
-   complete document for single equations.
-6. `explain`: site-wide helper (both targets), markers → class, CSS background.
-7. CI, SPECS.md.
-8. Switch `exponential-taylor` to `typst: true` as the first real post.
+1. **`math-selection.ts`**
+   - also for `.typst-math` / `[data-typst]`, with copy delimiters by type: `$…$`,
+     or `$ … $` for display math
+   - the complete document for a single equation, from the preamble and helper
+     scripts
+   - `measureDisplayMath` measures the `<math>` element instead of `.base`
+   - load it for `page.typst` in the layout
+   - check whether native selection of MathML already looks fine. Keep the
+     whole-equation highlight anyway.
+2. **`ref-preview.ts`** and `_sass/_ref-preview.scss`: the KaTeX selectors (lines
+   31, 155 and 198) also need to match `.typst-display` / `.typst-math`.
+3. **Check in Firefox and Safari.** So far only Chromium.
+4. **SPECS.md:** a "Math" section with `typst: true`, `preamble.typ`, the syntax,
+   numbering, `explain`, and copying.
+5. Maybe: compare the look next to an older KaTeX post (`fluid-liouville`), e.g. the
+   size of the math relative to the text.

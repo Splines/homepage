@@ -14,6 +14,7 @@ export default defineConfig(
       "node_modules/",
       "vendor/", // vendored JS (prism, katex, ...)
       "assets/katex/", // vendored KaTeX CSS + fonts
+      "assets/typst/", // stylesheet that Typst emits for its MathML, see TYPST.md
       "_site/", // Jekyll build output
       ".jekyll-cache/", // Jekyll + Vite build cache
       "public/vite*/", // Vite build output

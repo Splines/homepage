@@ -38,6 +38,18 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
+      # Math in posts with `typst: true` (_plugins/typst.rb), in the version from
+      # .config/typst.env.
+      - name: Setup Typst
+        run: dirname "$(bin/typst-install)" >> "$GITHUB_PATH"
+
+      - name: Cache Typst packages # e.g. physica, imported by a post's preamble.typ
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/typst/packages
+          key: typst-packages-${{ hashFiles('_blog/**/preamble.typ', '_includes/typst/*.typ') }}
+          restore-keys: typst-packages-
+
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build

@@ -65,6 +65,28 @@
 
   {% endif %}
 
+  {% comment %} math in Typst, see _plugins/typst.rb and TYPST.md {% endcomment %}
+  {% if page.typst %}
+  <link href="{{ '/assets/typst/mathml.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+  <link href="{{ '/assets/css/typst-math.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+  <link type="font/woff2" as="font" crossorigin href="{{ '/assets/fonts/NewCMMath-Book.woff2' | relative_url }}" rel="preload">
+
+  {% if page.typst_helpers.explain %}
+  <link href="{{ '/assets/css/explain.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+  {% endif %}
+
+  {% comment %}
+  What readers get when copying a single equation, besides the equation itself: the
+  post's preamble.typ and the site-wide helpers it uses. Raw text, never rendered.
+  {% endcomment %}
+  {% if page.typst_preamble != "" %}
+  <script id="typst-preamble" type="text/typst">{{ page.typst_preamble }}</script>
+  {% endif %}
+  {% for helper in page.typst_helpers %}
+  <script type="text/typst" data-helper="{{ helper[0] }}">{{ helper[1] }}</script>
+  {% endfor %}
+  {% endif %}
+
   {% if page.code %}
   <link href="{{ '/assets/css/code.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
   <script defer src="{{ '/assets/js/code.js' | relative_url }}"></script>
