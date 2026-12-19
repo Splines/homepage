@@ -54,6 +54,11 @@
     flex: none;
   }
 
+  // a bit larger than inline math, which has to fit the text's line height
+  > .typst-math math {
+    font-size: 1.2em;
+  }
+
   > .tag {
     flex: 1 1 0;
     text-align: right;
@@ -61,7 +66,7 @@
     // in the font of the math, like KaTeX's numbers; no ligatures, which would turn
     // "(1)" into a circled digit in some fonts
     font-family: "New Computer Modern Math", math;
-    font-size: 1.13em;
+    font-size: 1.2em;
     font-variant-ligatures: no-common-ligatures;
 
     // The gap is content, not padding: padding would count towards the size the

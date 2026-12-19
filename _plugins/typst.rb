@@ -11,6 +11,7 @@
 # MathML, and each equation is put back in place. Typst only runs at build time.
 require 'cgi'
 require 'digest'
+require 'json'
 require 'open3'
 require 'rexml/document'
 require_relative 'equations'
@@ -176,6 +177,18 @@ module Typst
     # Content that may be taller than a bracket of normal size.
     TALL = %w[mfrac munder mover munderover mtable msqrt mroot].freeze
     PRIMES = %w[′ ″ ‴ ⁗].freeze
+    # Combining accents and their spacing forms, which browsers center over a
+    # single letter. Spacing forms don't stretch, so wide accents keep theirs.
+    ACCENTS = {
+      "\u0300" => '`', "\u0301" => '´', "\u0302" => 'ˆ', "\u0303" => '˜', "\u0304" => '¯',
+      "\u0306" => '˘', "\u0307" => '˙', "\u0308" => '¨', "\u030A" => '˚', "\u030C" => 'ˇ'
+    }.freeze
+    TOKENS = %w[mi mn mo mtext].freeze
+    # Elements whose first child is a base that scripts or accents attach to.
+    SCRIPTED = %w[msub msup msubsup munder mover munderover mmultiscripts].freeze
+    # The math font's italic corrections in em, by letter, from
+    # bin/typst-italic-corrections.
+    ITALIC_CORRECTIONS = JSON.parse(File.read(File.join(__dir__, 'typst_italic_corrections.json'))).freeze
 
     class << self
       def adjust(fragment)
@@ -183,6 +196,8 @@ module Typst
         doc.context[:attribute_quote] = :quote
         unstretch_fences(doc.root)
         unscript_primes(doc.root)
+        space_accents(doc.root)
+        correct_italics(doc.root)
         formatter = REXML::Formatters::Default.new
         doc.root.children.map { |node| +''.tap { |out| formatter.write(node, out) } }.join
       end
@@ -216,6 +231,35 @@ module Typst
           row.add(base)
           row.add(script)
           msup.replace_with(row)
+        end
+      end
+
+      # Typst writes accents as combining characters, e.g. U+0304 for macron(n),
+      # which Chromium puts left of a single letter instead of above it.
+      def space_accents(root)
+        REXML::XPath.each(root, '//mover[@accent="true"]') do |mover|
+          base, accent = mover.elements.to_a
+          next unless TOKENS.include?(base&.name) && base.text.to_s.length == 1
+          next unless accent&.name == 'mo' && (spacing = ACCENTS[accent.text.to_s])
+
+          accent.text = spacing
+        end
+      end
+
+      # An italic letter leans out of its box on the right, e.g. the E in ⟨E⟩
+      # touches the bracket. Typst (like TeX) adds the font's italic correction
+      # after it; browsers only use it to place scripts. So add it as a space,
+      # except for bases of scripts and accents, which browsers handle.
+      def correct_italics(root)
+        REXML::XPath.match(root, '//mi').each do |mi|
+          correction = ITALIC_CORRECTIONS[mi.text.to_s]
+          next unless correction
+          next if SCRIPTED.include?(mi.parent.name) && mi.parent.elements[1] == mi
+
+          row = REXML::Element.new('mrow', nil, root.context)
+          mi.replace_with(row)
+          row.add(mi)
+          REXML::Element.new('mspace', row, root.context).add_attribute('width', "#{correction}em")
         end
       end
     end

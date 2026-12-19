@@ -256,7 +256,22 @@ Defined in `_includes/typst/explain.typ`:
   once more (the prime glyph is already raised, and `ssty` doesn't help). So the
   build writes it as `x<mo>′</mo>`.
 
-Possibly worth reporting to Typst, since both affect every MathML page made with
+- **Accents.** Typst writes accents as combining characters (`macron(n)` is
+  `<mover accent="true"><mi>n</mi><mo>&#x304;</mo></mover>`), which Chromium puts
+  to the left of a single letter. Over a single token, the build swaps them for
+  their spacing forms (`¯ ˆ ˜ ˙ ¨ ´ \` ˘ ˚ ˇ`). Those don't stretch, so wide
+  accents (`hat(x y z)`) keep the combining ones: hat and tilde stretch fine,
+  a wide macron stays too short either way.
+
+- **Italic correction.** An italic letter leans out of its box on the right, so
+  the E in `expval(E)` touched the ⟩. Typst, like TeX, adds the font's italic
+  correction after the letter. Browsers use it only to place scripts. So the build
+  adds it as `<mspace>` after each italic `<mi>`, inside an `<mrow>` with it,
+  except after bases of scripts and accents. The values come from the font's MATH
+  table, in `_plugins/typst_italic_corrections.json`. Regenerate them with
+  `bin/typst-italic-corrections` (needs `uv`) whenever the font changes.
+
+Possibly worth reporting to Typst, since these affect every MathML page made with
 Typst.
 
 ## Front end
@@ -282,7 +297,8 @@ Typst.
     This needs fonttools and brotli, e.g.
     `uv run --no-project --with fonttools --with brotli pyftsubset …`.
 - **`_sass/_typst-math.scss`:**
-  - the math font, at 1.13em like KaTeX's math
+  - the math font, at 1.13em like KaTeX's math inline, and at 1.25em for display
+    math (with its number), which needn't fit the text's line height
   - display math as a scrolling flex line with the number, like for KaTeX
   - the number in the math font. Without that, the body font's ligatures turn
     "(1)" into a circled digit.
@@ -304,6 +320,11 @@ What is lost, with a warning: `cancel`, `overline` (typst/typst#8509), `hide`.
 
 What is lost silently: `text(fill: …)` (no colour), `text(size: …)`. CSS can do
 both via a helper with a class, as `explain` does.
+
+What breaks: `strike` becomes an HTML `<s>` inside `<math>`, so the browser
+leaves MathML there and the rest of the equation falls apart. physica's `hbar`
+is a struck-through h, so a preamble with physica should redefine it as
+`#let hbar = sym.planck` (ℏ).
 
 ## Tooling and CI
 

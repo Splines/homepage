@@ -200,6 +200,22 @@ RSpec.describe Typst do
         .to eq('<math><mrow><mi>f</mi><mo lspace="0em" rspace="0em">′</mo></mrow></math>')
     end
 
+    it 'turns combining accents over a single letter into spacing ones' do
+      expect(adjust(%(<math><mover accent="true"><mi>n</mi><mo>\u0304</mo></mover></math>)))
+        .to eq('<math><mover accent="true"><mi>n</mi><mo>¯</mo></mover></math>')
+      wide = %(<math><mover accent="true"><mrow><mi>x</mi><mi>y</mi></mrow><mo>\u0302</mo></mover></math>)
+      expect(adjust(wide)).to eq(wide)
+    end
+
+    it 'adds the italic correction after italic letters, but not after bases of scripts' do
+      expect(adjust('<math><mo>−</mo><mi>𝐸</mi><mo>+</mo></math>'))
+        .to eq('<math><mo>−</mo><mrow><mi>𝐸</mi><mspace width="0.054em"/></mrow><mo>+</mo></math>')
+      expect(adjust('<math><mfrac><mi>𝑍</mi><mi>𝑥</mi></mfrac></math>'))
+        .to eq('<math><mfrac><mrow><mi>𝑍</mi><mspace width="0.068em"/></mrow><mi>𝑥</mi></mfrac></math>')
+      scripted = '<math><msub><mi>𝐸</mi><mi>𝑖</mi></msub></math>'
+      expect(adjust(scripted)).to eq(scripted)
+    end
+
     it 'keeps links, self-closing elements and escaped characters' do
       mathml = '<math><mspace width="0.2em"/><mtext><a class="eq-ref" href="#eq-a">(1)</a></mtext><mo>&lt;</mo></math>'
       expect(adjust(mathml)).to eq(mathml)

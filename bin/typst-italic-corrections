@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#
+# Write the italic corrections of the math font's letters to
+# _plugins/typst_italic_corrections.json, for Typst::MathML (see TYPST.md). Run it
+# again whenever assets/fonts/NewCMMath-Book.woff2 changes.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+uv run --no-project --with fonttools --with brotli python -I - \
+  assets/fonts/NewCMMath-Book.woff2 _plugins/typst_italic_corrections.json <<'PY'
+import json, sys
+from fontTools.ttLib import TTFont
+
+font = TTFont(sys.argv[1])
+em = font["head"].unitsPerEm
+codepoints = {}
+for codepoint, glyph in font.getBestCmap().items():
+    codepoints.setdefault(glyph, codepoint)
+info = font["MATH"].table.MathGlyphInfo.MathItalicsCorrectionInfo
+# Only letters from Mathematical Alphanumeric Symbols, which Typst writes as <mi>.
+corrections = {
+    chr(codepoints[glyph]): round(value.Value / em, 3)
+    for glyph, value in zip(info.Coverage.glyphs, info.ItalicsCorrection)
+    if value.Value > 0 and 0x1D400 <= codepoints.get(glyph, 0) <= 0x1D7FF
+}
+with open(sys.argv[2], "w", encoding="utf-8") as out:
+    json.dump(dict(sorted(corrections.items())), out, ensure_ascii=False, indent=0)
+    out.write("\n")
+PY
