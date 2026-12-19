@@ -10,6 +10,8 @@ katex:
     \dv: '\frac{\mathrm{d}#1}{\mathrm{d}#2}'
     \pdv: '\frac{\partial #1}{\partial #2}'
     \hl: '\textcolor{2f6b8a}{#1}'
+custom_css: /blog/2026/einstein-canonical/einstein-canonical.css
+vite_entrypoint: main.ts
 table_of_contents: true
 ---
 
@@ -250,6 +252,8 @@ $$
 
 So in the Einstein model, $E \approx N k_B T$ for high temperatures. Luckily, this recovers the classical limit from @eq:energy-classic. It's funny to see how the zero-point term $1/2$ cancels nicely with the factor $1/2$ we got from the Taylor-expansion of $e^x$.
 
+<figure class="ec-plot" data-plot="energy" aria-label="Plot of the mean energy E over N hbar omega against k_B T over hbar omega. The Einstein curve starts at the zero-point energy 1/2 at low temperatures and approaches the classical line E = N k_B T at high temperatures."></figure>
+
 
 ## Specific heat
 
@@ -287,3 +291,5 @@ T \to \infty
 &&\quad \implies \quad C = \pdv{E}{T} \to N k_B
 \end{aligned}
 $$
+
+<figure class="ec-plot" data-plot="heat" aria-label="Plot of the specific heat C over N k_B against T over theta. The Einstein curve is zero at T = 0, rises steeply around T of about theta / 4 and approaches the classical value C = N k_B at high temperatures."></figure>

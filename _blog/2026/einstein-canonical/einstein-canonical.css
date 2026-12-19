@@ -1,0 +1,86 @@
+/* Plots for the post on the Einstein solid, drawn by main.ts. */
+
+.ec-plot {
+  margin: 1.8em 0 2em;
+  background: #fffdf9;
+  border: 1px solid #e6d9c9;
+  border-radius: 10px;
+  box-shadow: 0 0.1em 0.2em #00000010;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: "Rethink", sans-serif;
+  }
+}
+
+.ec-axis {
+  stroke: #b3a493;
+  stroke-width: 1;
+}
+
+.ec-grid {
+  stroke: #efe6db;
+  stroke-width: 1;
+}
+
+.ec-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ec-einstein {
+  stroke: #2f6b8a;
+  stroke-width: 2.5;
+}
+
+/* Classical limit: warm, long dashes. */
+.ec-classical {
+  stroke: #c98b4f;
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+}
+
+/* Zero-point energy: calm round dots. */
+.ec-zero-point {
+  stroke: #9c8a78;
+  stroke-width: 2.5;
+  stroke-dasharray: 0 6;
+}
+
+.ec-legend-bg {
+  fill: #fffdf9;
+  opacity: 0.9;
+}
+
+.ec-tick {
+  font-size: 14px;
+  fill: #8a7764;
+}
+
+.ec-legend {
+  font-size: 15px;
+  fill: #5a4636;
+}
+
+.ec-label {
+  font-size: 18px;
+  fill: #5a4636;
+}
+
+.ec-math {
+  font-family: KaTeX_Math, serif;
+  font-style: italic;
+}
+
+.ec-main {
+  font-family: KaTeX_Main, serif;
+}
+
+.ec-sub {
+  font-family: KaTeX_Math, serif;
+  font-style: italic;
+  font-size: 0.7em;
+}
