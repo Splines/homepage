@@ -2,7 +2,8 @@
 layout: page
 draft: true
 permalink: /blog/drafts/013be4326b
-title: "Harmonic oscillator in the canonical ensemble"
+title: "Einstein solid: Harmonic oscillator in the canonical ensemble"
+title_on_page: "Einstein solid:<br> Harmonic oscillators in the canonical ensemble"
 katex:
   enabled: true
   macros:
@@ -80,3 +81,56 @@ Instead, what is missing is the quantization of the energy states. Earlier in 19
 
 > Translated: It is clear from the foregoing in what sense the molecular-kinetic theory of heat must be modified in order to be made consinstent with the distribution law of blackbody radiation. For while it was previously thought that molecular motions were subject to exactly the same laws that govern the motions of bodies in our sensory world [...], we are now obliged, in the case of oscillating ions of a certain frequency that can mediate an energy exchange between matter and radiation, to assume that the number of states they are capable of assuming is smaller than that of the bodies we experience. After all, we had to assume that the mechanism of energy transfer was such that the energy of the elementary entity could take on only the values 0, $\hbar \omega$, $2 \hbar \omega$, etc. (p. 183)
 
+So Einstein makes use of the quantization of energy levels for the harmonic oscillator, which are given by $\epsilon_{n+1} - \epsilon_n = \hbar \omega$. At that time, he didn't yet know about the zero-point energy $\hbar \omega / 2$, so he assumed that the ground state has zero energy. Here, we will instead proceed with the energy levels that quantum mechanics predicts:
+
+$$
+  \epsilon_n = \hbar \omega \left(\frac{1}{2} + n\right),
+  \quad n = 0, 1, 2, \dots
+$$
+
+### Partition function
+
+In the canonical ensemble, the partition function of one oscillator is then given by:
+
+$$
+\begin{align*}
+  z &= \sum_{n = 0}^\infty e^{-\beta \epsilon_n}
+    = \sum_{n = 0}^\infty e^{-\beta \hbar \omega / 2 - n \beta \hbar \omega} \\
+    &= e^{-\beta \hbar \omega / 2} \sum_{n = 0}^\infty \left(e^{-\beta \hbar \omega}\right)^n \\
+    &\explain{\text{geometric series: } \sum_{n = 0}^\infty q^n = \frac{1}{1 - q} \text{ for } |q| < 1} \\
+    &= \frac{e^{-\beta \hbar \omega / 2}}{1 - e^{-\beta \hbar \omega}}
+\end{align*}
+$$
+
+### Mean energy
+
+Again, the whole system consists of $N$ independent, distinguishable oscillators, so the partition function is $Z = z^N$. The mean energy of one oscillator follows from its partition function $z = \sum_n e^{-\beta \epsilon_n}$ in the ensemble average:
+$$
+\begin{align*}
+  \langle \epsilon \rangle = \frac{\sum_n \epsilon_n e^{-\beta \epsilon_n}}{z} = -\frac{\partial_\beta z}{z} = -\partial_\beta \ln z
+\end{align*}
+$$
+
+The mean energy of the whole system is then $E = N \langle \epsilon \rangle = -N \partial_\beta \ln z = -\partial_\beta \ln Z$:
+
+$$
+\begin{align*}
+  E &= -N \partial_\beta \ln z 
+    = -N \partial_\beta \ln\left(\frac{e^{-\beta \hbar \omega / 2}}{1 - e^{-\beta \hbar \omega}}\right) \\
+    &\explain{\ln(a / b) = \ln a - \ln b} \\
+    &= N \partial_\beta \left[\frac{\beta \hbar \omega}{2} + \ln\left(1 - e^{-\beta \hbar \omega}\right)\right] \\
+    &= N \hbar \omega \left[\frac{1}{2} + \frac{e^{-\beta \hbar \omega}}{1 - e^{-\beta \hbar \omega}}\right] \\
+    &\explain{\text{multiply by } 1 = e^{\beta \hbar \omega} / e^{\beta \hbar \omega}} \\
+    &= N \hbar \omega \left[\frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} - 1}\right]
+\end{align*}
+$$
+
+So the mean energy is
+
+$$
+\begin{align*}
+  E = N \hbar \omega \left(\frac{1}{2} + \bar{n}\right) \quad \text{with} \quad \bar{n} \coloneqq \frac{1}{e^{\beta \hbar \omega} - 1}
+\end{align*}
+$$ <eq:energy>
+
+The first term $N \hbar \omega / 2$ is the zero-point energy, which does not depend on temperature $T$. The second term counts the excited quanta: $\bar{n}$ is their mean number per oscillator. It depends on temperature via $\beta \coloneqq 1 / (k_B T)$.
