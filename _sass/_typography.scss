@@ -70,8 +70,12 @@ h1 {
 
   // The text color only tints the gold foil and is mostly transparent. A selection
   // replaces the foil with its background, so give selected text a solid color.
+  // Setting ::selection drops the browser's own highlight, so set a background too:
+  // pages without math have no other selection color (on math pages, the one of
+  // _equations.scss wins).
   &::selection {
     color: v.$primary;
+    background: v.$selection;
   }
 }
 
