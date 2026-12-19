@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Write the italic corrections of the math font's letters to
-# _plugins/typst_italic_corrections.json, for Typst::MathML (see TYPST.md). Run it
+# _plugins/typst_italic_corrections.json, for Typst::MathML (see SPECS.md). Run it
 # again whenever assets/fonts/NewCMMath-Book.woff2 changes.
 set -euo pipefail
 cd "$(dirname "$0")/.."

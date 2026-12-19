@@ -1,4 +1,4 @@
-# Math in Typst for pages with `typst: true` in their front matter, see TYPST.md.
+# Math in Typst for pages with `typst: true` in their front matter, see the Math section in SPECS.md.
 #
 #   $x^2$            inline math: no whitespace right inside the dollars
 #   $ x^2 $          display math: whitespace (or newlines) right inside both

@@ -3,7 +3,7 @@
 
 // Typst's default math font, so the math looks as in Typst. MathML needs a font
 // with a MATH table; KaTeX's fonts have none. Subset to the ranges math uses, see
-// TYPST.md.
+// the Math section in SPECS.md.
 @font-face {
   font-family: "New Computer Modern Math";
   src: url("/assets/fonts/NewCMMath-Book.woff2") format("woff2");
