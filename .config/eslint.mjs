@@ -19,6 +19,7 @@ export default defineConfig(
       ".jekyll-cache/", // Jekyll + Vite build cache
       "public/vite*/", // Vite build output
       "tmp/",
+      ".venv/", // local Python env, e.g. for scripts that render preview images
       "notes/",
     ],
   },

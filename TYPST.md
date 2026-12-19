@@ -310,6 +310,7 @@ both via a helper with a class, as `explain` does.
 - **Typst** is a build tool next to Ruby and Node, pinned in `.config/typst.env`.
   `bin/dev` uses `TYPST` if set, else `typst` on the `PATH` if the version matches,
   else installs it into `tmp/typst/` via `bin/typst-install`.
+  The plugin itself finds it there, too, so `jekyll build` and `rspec` need no `TYPST`.
 - **Workflows:** `jekyll.yml` and `ci.yml` run `bin/typst-install` and cache
   `~/.cache/typst/packages`.
 - **Network:** the first build needs network access for Universe packages.

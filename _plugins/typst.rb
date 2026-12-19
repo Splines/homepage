@@ -18,7 +18,10 @@ require_relative 'equations'
 module Typst
   # Shared with bin/dev and the workflows.
   VERSION = File.read(File.expand_path('../.config/typst.env', __dir__))[/^TYPST_VERSION=(\S+)/, 1]
-  BINARY = ENV.fetch('TYPST', 'typst')
+  # $TYPST, else the one bin/typst-install put into tmp/typst/, else `typst` on the PATH.
+  BINARY = ENV.fetch('TYPST') do
+    Dir[File.expand_path("../tmp/typst/#{VERSION}/*/typst", __dir__)].first || 'typst'
+  end
   HELPERS_DIR = '_includes/typst'
   PREAMBLE = 'preamble.typ'
   STYLESHEET = 'assets/typst/mathml.css'
