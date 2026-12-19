@@ -1,6 +1,6 @@
 /**
  * Previews for references within a page: equation references from `_plugins/equations.rb`
- * (in prose and inside math) and kramdown's footnote references.
+ * (in prose and inside math, for KaTeX and Typst) and kramdown's footnote references.
  *
  * - Mouse: hovering a reference shows a copy of the referenced equation or footnote right
  *   next to it. The preview stays open while the pointer moves over to it, so wide
@@ -28,6 +28,7 @@ interface Target {
   fit?: () => void;
 }
 
+// Typst's references inside math are `a.eq-ref` too, see Typst::BUILD_PRELUDE.
 const EQUATION_SELECTOR = 'a.eq-ref, .katex a[href^="#eq-"]';
 const FOOTNOTE_SELECTOR = 'a.footnote[href^="#fn:"]';
 const REF_SELECTOR = `${EQUATION_SELECTOR}, ${FOOTNOTE_SELECTOR}`;
@@ -152,7 +153,9 @@ function showPreview(preview: HTMLElement, link: HTMLAnchorElement, withJump: bo
   // Ids must stay unique on the page.
   for (const element of content.querySelectorAll("[id]")) element.removeAttribute("id");
   // Math may be selected right now, see math-selection.ts.
-  for (const element of content.querySelectorAll(".katex-selected")) element.classList.remove("katex-selected");
+  for (const element of content.querySelectorAll(".katex-selected, .typst-selected")) {
+    element.classList.remove("katex-selected", "typst-selected");
+  }
   preview.replaceChildren(content);
 
   if (withJump) {
@@ -195,7 +198,7 @@ function showPreview(preview: HTMLElement, link: HTMLAnchorElement, withJump: bo
 /** The display equation containing the element with the given id. */
 function equationTarget(id: string): Target | null {
   const anchor = document.getElementById(id);
-  const equation = anchor?.closest(".katex-display");
+  const equation = anchor?.closest(".katex-display, .typst-display");
   if (!anchor || !equation) return null;
 
   const copy = equation.cloneNode(true) as HTMLElement;

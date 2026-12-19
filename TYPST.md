@@ -9,8 +9,10 @@ Only for **new** posts. Older posts keep KaTeX, and both pipelines exist side by
   - layout, font and styles, including `explain`
   - CI
   - `exponential-taylor` uses it
-- Open: selecting and copying (`math-selection.ts`), equation previews
-  (`ref-preview.ts`), SPECS.md. See "Next steps".
+  - selecting and copying (`math-selection.ts`), equation previews
+    (`ref-preview.ts`), SPECS.md
+- Open: checks in Firefox and Safari, and the look next to a KaTeX post (the
+  owner checks these by hand). See "Next steps".
 
 ## Goals
 
@@ -163,7 +165,7 @@ Defined in `_includes/typst/explain.typ`:
 - **In the playground (paged target):** Typst draws the arrow itself (a line and
   a triangle, as tall as the explanation). Checked as a PNG.
 
-## Copying (not built yet, see "Next steps")
+## Copying
 
 ### What readers get
 
@@ -352,21 +354,30 @@ pipeline above stays useful then:
 - the same post-processing (MathML wrapper, `explain`, references) would still apply
 - older posts would keep `index.md`
 
+## Selection and previews (built)
+
+- **`math-selection.ts`** handles KaTeX or Typst, whichever the page has. The
+  layout loads it for `page.typst`, too.
+  - Copy delimiters by type: `$…$` inline, `$ … $` display (`$` on their own lines
+    if the source has several lines). Equation numbers (`.typst-display > .tag`)
+    are not copied.
+  - A selection of exactly one Typst equation (nothing else but whitespace)
+    becomes the document described under "Copying". Helpers are matched by name,
+    as in `Typst.used_helpers`.
+  - Highlight: the whole equation, as for KaTeX (`typst-selected`, styled in
+    `_typst-math.scss`), since equations are copied as a whole. The native
+    selection of MathML alone would look fine, but would suggest that parts of an
+    equation can be copied.
+    - Inline math is measured as for KaTeX (probes after the `<math>`), so its
+      background fills the line.
+    - Display math needs no measuring: its `.typst-math` is a flex item exactly as
+      large as the equation. A `box-shadow` lets the background reach a bit
+      beyond the glyphs.
+- **`ref-preview.ts`:** references in math are `a.eq-ref` (already matched). The
+  preview takes the `.typst-display` around the id, and hides its number.
+
 ## Next steps
 
-1. **`math-selection.ts`**
-   - also for `.typst-math` / `[data-typst]`, with copy delimiters by type: `$…$`,
-     or `$ … $` for display math
-   - the complete document for a single equation, from the preamble and helper
-     scripts
-   - `measureDisplayMath` measures the `<math>` element instead of `.base`
-   - load it for `page.typst` in the layout
-   - check whether native selection of MathML already looks fine. Keep the
-     whole-equation highlight anyway.
-2. **`ref-preview.ts`** and `_sass/_ref-preview.scss`: the KaTeX selectors (lines
-   31, 155 and 198) also need to match `.typst-display` / `.typst-math`.
-3. **Check in Firefox and Safari.** So far only Chromium.
-4. **SPECS.md:** a "Math" section with `typst: true`, `preamble.typ`, the syntax,
-   numbering, `explain`, and copying.
-5. Maybe: compare the look next to an older KaTeX post (`fluid-liouville`), e.g. the
+1. **Check in Firefox and Safari.** So far only Chromium.
+2. Maybe: compare the look next to an older KaTeX post (`fluid-liouville`), e.g. the
    size of the math relative to the text.

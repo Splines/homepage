@@ -26,6 +26,8 @@ Notes for agents working on this repository.
 - Typst runs only at build time (the version in `.config/typst.env`: on the `PATH`, via the `TYPST` environment variable, or installed into `tmp/typst/` by `bin/dev`/`bin/typst-install`). It turns math into MathML, so the built site needs no JavaScript for math.
 - Syntax as in Typst: `$x$` inline, `$ x $` (whitespace right inside both dollars) display, `\$` a literal dollar sign. A display equation with a label `$ … $ <eq:name>` gets a number only once it is referenced with `@eq:name` (in prose or in math).
 - Imports and definitions for a post's math go in a `preamble.typ` next to `index.md`. It must not use other files (only packages like `@preview/physica:0.9.8`), as readers get it along when they copy an equation. Site-wide helpers like `explain` live in `_includes/typst/`.
+- `explain` (`_includes/typst/explain.typ`): in aligned math, a row `&explain("reason:" a = b)` between two rows shows an arrow below their `=` with the explanation next to it, in brown. The layout loads `explain.css` only for posts that use it.
+- Selecting and copying (`math-selection.ts`, for KaTeX and Typst): selected equations are highlighted and copied as a whole, as their source (`$…$`, or `$ … $` for display math), without equation numbers. Copying exactly one Typst equation gives a document that compiles on its own in typst.app/play: the post's `preamble.typ`, the site-wide helpers the equation uses, and the equation. Hovering or tapping an equation reference shows a preview of the equation (`ref-preview.ts`).
 
 ## Checks
 

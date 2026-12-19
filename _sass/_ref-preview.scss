@@ -47,6 +47,16 @@
     // no need to show the number again in the preview itself
     display: none;
   }
+
+  // Typst, see _typst-math.scss
+  .typst-display {
+    margin: 0.6em 0;
+    overflow: visible;
+
+    > .tag {
+      display: none;
+    }
+  }
 }
 
 // Footnotes are prose, wrap them at a comfortable line length.

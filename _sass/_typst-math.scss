@@ -78,3 +78,27 @@
   font-variant-ligatures: no-common-ligatures;
   text-decoration: none;
 }
+
+// Selection, see math-selection.ts: equations are copied as a whole, so they are
+// highlighted as a whole, with the selection color from _equations.scss. The native
+// selection inside math and of the equation number (which is not copied) is hidden.
+:root.math-selection {
+  .typst-math ::selection,
+  .typst-display > .tag::selection {
+    background: transparent;
+  }
+}
+
+.typst-math.typst-selected {
+  background: var(--selection);
+  // Inline math: grow the background to the full line, like the selection of the
+  // text around it (measured by the script). Inline padding does not move anything.
+  padding-block: var(--typst-selection-above, 0) var(--typst-selection-below, 0);
+}
+
+// Display math: .typst-math is exactly as large as the equation. Like the selection
+// of text, the background reaches a bit beyond the glyphs.
+.typst-display > .typst-math.typst-selected {
+  padding-block: 0;
+  box-shadow: 0 0 0 0.12em var(--selection);
+}
