@@ -2,7 +2,7 @@
  * Static plots for the post on the Einstein solid.
  *
  * Every `<figure data-plot="...">` in index.md gets the SVG plot of that name.
- * Styling lives in einstein-canonical.css.
+ * Styling lives in einstein-solid.css.
  */
 
 interface Curve {

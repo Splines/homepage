@@ -1,0 +1,106 @@
+@use "variables" as v;
+
+/// Space left of a quote, for the opening quotation mark.
+$indent: 2.2em;
+
+/// Most languages of a translated quote. Must match `MAX_VERSIONS` in
+/// `_plugins/translated_quotes.rb`.
+$max-versions: 4;
+
+blockquote {
+  position: relative;
+  margin: 1.5em 0;
+  padding-left: $indent;
+  font-style: italic;
+  color: #5a4636;
+
+  &::before {
+    content: "\201C";
+    position: absolute;
+    left: 0;
+    top: -0.1em;
+    font-size: 3.5em;
+    line-height: 1;
+    color: #e0d3c2;
+    font-family: v.$serif-font, serif;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+}
+
+// A quote in several languages (see `_plugins/translated_quotes.rb`):
+// the n-th radio button shows the n-th blockquote.
+.translated-quote {
+  margin: 1.5em 0;
+
+  > blockquote {
+    margin-top: 0.4em;
+    margin-bottom: 0;
+  }
+
+  @for $i from 1 through $max-versions {
+    &:has(> .translated-quote-languages > label:nth-child(#{$i}) > input:not(:checked))
+      > blockquote:nth-of-type(#{$i}) {
+      display: none;
+    }
+  }
+
+  // Paper can't be clicked.
+  @media print {
+    > blockquote {
+      display: block !important;
+    }
+
+    .translated-quote-languages {
+      display: none;
+    }
+  }
+}
+
+.translated-quote-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  padding-left: $indent;
+
+  label {
+    position: relative; // for the hidden input
+    padding: 0.15em 0.7em;
+    font-size: 0.75rem;
+    color: #9c8b7d;
+    border: 1px solid #e6dbd0;
+    border-radius: 0.4em;
+    cursor: pointer;
+    user-select: none;
+    transition: color 200ms ease-in-out,
+      border-color 200ms ease-in-out,
+      background 200ms ease-in-out;
+
+    &:hover {
+      color: v.$primary;
+      border-color: #c9b5a3;
+    }
+
+    &:has(input:checked) {
+      color: v.$primary;
+      border-color: #c9b5a3;
+      background: #f4ede6;
+      cursor: default;
+    }
+
+    &:has(input:focus-visible) {
+      outline: 2px solid #88593a;
+      outline-offset: 2px;
+    }
+  }
+
+  // Hidden, but still usable by keyboard and screen readers.
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+}
