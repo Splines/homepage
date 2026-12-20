@@ -2,8 +2,8 @@
 layout: page
 draft: true
 permalink: /blog/drafts/013be4326c
-title: "Einstein solid: Harmonic oscillator in the canonical ensemble"
-title_on_page: "Einstein solid:<br> Harmonic oscillators in the canonical ensemble"
+title: "How Einstein quantized the solid"
+title_on_page: "How Einstein<br>quantized the solid"
 katex:
   enabled: true
   macros:
@@ -13,6 +13,9 @@ katex:
 custom_css: /blog/2026/einstein-canonical/einstein-canonical.css
 vite_entrypoint: main.ts
 table_of_contents: true
+preview_image: preview.png
+preview_image_alt: >
+  The specific heat C of the Einstein solid plotted against the temperature T: it stays near zero at low temperatures, rises steeply and levels off at the classical Dulong–Petit value.
 ---
 
 In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model (which literature afterwards called "Einstein solid") for the vibrational modes in a crystal (p. 184):
