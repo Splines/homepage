@@ -17,29 +17,29 @@ preview_image: preview.png
 preview_image_alt: >
   The specific heat C of the Einstein solid plotted against the temperature T: it stays near zero at low temperatures, rises steeply and levels off at the classical Dulong–Petit value.
 description: >
-  Classically, the specific heat of a solid is constant. We follow Einstein's 1907 paper, quantize the vibrating atoms and see why the specific heat drops at low temperatures.
+  Classically, a solid's specific heat is constant. Following Einstein's 1907 paper, we quantize the vibrating atoms and see why it drops at low temperatures.
 excerpt: >
   Classically, the specific heat of a solid is constant. But not in experiments! We follow Einstein's 1907 paper, quantize the energy of vibrating atoms and derive the mean energy and specific heat of the Einstein solid to see how it drops at low temperatures.
 ---
 
-In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model (which literature called "Einstein solid" afterwards) for the vibrational modes in a crystal (p. 184):
+In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model (later called the "Einstein solid") for the vibrational modes in a crystal (p.&nbsp;184):
 
 > Die einfachste Vorstellung, die man sich über die Wärmebewegung in festen Körpern bilden kann, ist die, daß die einzelnen in denselben enthaltenen Atome Sinusschwingungen um Gleichgewichtslagen ausführen.
 
 > Translated: The simplest way to conceptualize thermal motion in solids is to imagine that the individual atoms within them oscillate sinusoidally around their equilibrium positions.
 
-Furthermore (p. 185, $n$ changed to the modern $N_A$):
+Furthermore (p.&nbsp;185, $n$ is the number of atoms per molecule):
 
-> Wenn wir die Träger der Wärme in festen Körpern als periodisch schwingende Gebilde ansehen [...], dürfen wir nach der Planckschen Theorie der Strahlung nicht erwarten, daß die spezifische Wärme stets den Wert $5,94\,N_A$ besitze.
+> Wenn wir die Träger der Wärme in festen Körpern als periodisch schwingende Gebilde ansehen [...], dürfen wir nach der Planckschen Theorie der Strahlung nicht erwarten, daß die spezifische Wärme stets den Wert $5,94\,n$ besitze.
 
-> Translated: If we regard the carriers of heat in solids as periodically oscillating entities [...], then, according to Planck’s theory of radiation, we cannot expect the specific heat to always have the value $5.94\,N_A$.
+> Translated: If we regard the carriers of heat in solids as periodically oscillating entities [...], then, according to Planck’s theory of radiation, we cannot expect the specific heat to always have the value $5.94\,n$.
 
-This is to be understood as a critique of the Dulong–Petit law, which states that the molar specific heat of a solid is $C = 3 N_A k_B = \text{const.}$ But in experiments, the specific heat of solids was observed to decrease at low temperatures. **With Einstein's new model, we get an explicit temperature dependence of the specific heat and recover the Dulong–Petit law in the high-temperature limit**. Let's see how it works.
+This is to be understood as a critique of the Dulong–Petit law, which states that the specific heat of a solid per mole of atoms is $C_m = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein gets $5.94$ instead of $5.96$ because the gas constant $R$ was not known as precisely back then). But in experiments, the specific heat of solids was observed to decrease at low temperatures. **With Einstein's model, we find a temperature dependence of the specific heat and recover the Dulong–Petit law in the high-temperature limit**.
 
 
 ## Dulong–Petit law from the classical harmonic oscillator
 
-In Einstein's model, each atom in the crystal vibrates with one fixed frequency $\omega$ around its equilibrium position in all three spatial dimensions. That is, we consider the solid as a collection of $N = 3 N_A$ independent harmonic oscillators, each vibrating with the same frequency $\omega$ (one harmonic oscillator for each spatial dimension per atom).
+In Einstein's model, each atom in the crystal vibrates with one fixed frequency $\omega$ around its equilibrium position in all three spatial dimensions. That is, we consider one mole of the solid as a collection of $N = 3 N_A$ independent harmonic oscillators, each vibrating with the same frequency $\omega$ (one harmonic oscillator for each spatial dimension per atom).
 
 These model assumptions alone would still result in the Dulong–Petit law. Classically, the Hamiltonian for the 1D oscillator is given by
 
@@ -49,7 +49,7 @@ $$
 \end{align*}
 $$ <eq:hamiltonian>
 
-i.e. the sum of kinetic and potential energy. Each quadratic term in the Hamiltonian carries mean energy $k_B T / 2$ according to the equiparition theorem. We can also check this with the classical partition function of one oscillator:
+i.e. the sum of kinetic and potential energy. Each quadratic term in the Hamiltonian carries mean energy $k_B T / 2$ according to the equipartition theorem. We can also check this with the classical partition function of one oscillator:
 
 $$
 \begin{align*}
@@ -61,7 +61,7 @@ $$
 \end{align*}
 $$ <eq:z-classic>
 
-with $\beta \coloneqq 1 / (k_B T)$. The oscillators sit at fixed lattice sites, and are independent, so the partition function of the whole system is $Z = (z_\text{classic})^N$. For the mean energy, we then get
+with $\beta \coloneqq 1 / (k_B T)$. The oscillators sit at fixed lattice sites (distinguishable) and are independent, so the partition function of the whole system is $Z = (z_\text{classic})^N$. For the mean energy, we then get
 
 $$
 \begin{align*}
@@ -73,7 +73,7 @@ $$
 \end{align*}
 $$ <eq:energy-classic>
 
-So $ E = N k_B T$ for $N$ oscillators, just as expected from the equipartition theorem since we have $2 \cdot k_B T / 2 = k_B T$ per oscillator for the two quadratic terms in the Hamiltonian. With $ N = 3 N_A$, we get $E = 3 N_A k_B T$ for one mole, and thus
+So $E = N k_B T$ for $N$ oscillators, just as expected from the equipartition theorem since we have $2 \cdot k_B T / 2 = k_B T$ per oscillator for the two quadratic terms in the Hamiltonian. With $N = 3 N_A$, we get $E = 3 N_A k_B T$ for one mole, and thus
 
 $$
 \begin{align*}
@@ -86,11 +86,11 @@ which is the Dulong–Petit law. In this classical model, the specific heat is i
 
 ## Einstein model: harmonic oscillator + quantization
 
-Instead, what is missing is the quantization of the energy states. Earlier in 1900, Planck had derived his radiation law for black bodies by assuming that the oscillators in the walls of the cavity can only take on energies that are integer multiples of $h \nu = \hbar \omega$. Einstein used this to state (p. 183, $(R/N) \beta \nu$ changed to modern notation $\hbar \omega$):
+What is missing is the quantization of the energy states. In 1900, Planck had derived his radiation law for black bodies by assuming that the oscillators in the walls of the cavity can only take on energies that are integer multiples of $h \nu = \hbar \omega$. Einstein used this to state (p.&nbsp;183, $(R/N) \beta \nu$ changed to modern notation $\hbar \omega$):
 
 > Aus dem Vorhergehenden geht klar hervor, in welchem Sinne die molekular-kinetische Theorie der Wärme modifiziert werden muß, um mit dem Verteilungsgesetz der schwarzen Strahlung in Einklang gebracht zu werden. Während man sich nämlich bisher die molekularen Bewegungen genau denselben Gesetzmäßigkeiten unterworfen dachte, welche für die Bewegungen der Körper unserer Sinnenwelt gelten [...], sind wir nun genötigt für schwingungsfähige Ionen bestimmter Frequenz, die einen Energieaustausch zwischen Materie und Strahlung vermitteln können, die Annahme zu machen, daß die Mannigfaltigkeit der Zustände, welche sie anzunehmen vermögen, eine geringere sei als bei den Körpern unserer Erfahrung. Wir mußten ja annehmen, daß der Mechanismus der Energieübertragung ein solcher sei, daß die Energie des Elementargebildes ausschließlich die Werte 0, $\hbar \omega$, $2 \hbar \omega$ etc. annehmen könne.
 
-> Translated: It is clear from the foregoing in what sense the molecular-kinetic theory of heat must be modified in order to be made consinstent with the distribution law of blackbody radiation. For while it was previously thought that molecular motions were subject to exactly the same laws that govern the motions of bodies in our sensory world [...], we are now obliged, in the case of oscillating ions of a certain frequency that can mediate an energy exchange between matter and radiation, to assume that the number of states they are capable of assuming is smaller than that of the bodies we experience. After all, we had to assume that the mechanism of energy transfer was such that the energy of the elementary entity could take on only the values 0, $\hbar \omega$, $2 \hbar \omega$, etc.
+> Translated: It is clear from the foregoing in what sense the molecular-kinetic theory of heat must be modified in order to be made consistent with the distribution law of blackbody radiation. For while it was previously thought that molecular motions were subject to exactly the same laws that govern the motions of bodies in our sensory world [...], we are now obliged, in the case of oscillating ions of a certain frequency that can mediate an energy exchange between matter and radiation, to assume that the number of states they are capable of assuming is smaller than that of the bodies we experience. After all, we had to assume that the mechanism of energy transfer was such that the energy of the elementary entity could take on only the values 0, $\hbar \omega$, $2 \hbar \omega$, etc.
 
 Einstein takes the quantum part from Planck's theory of radiation. His new step is to apply it to the oscillating atoms of a solid as well. The oscillator still has the same Hamiltonian and the same frequency $\omega$ as in the classical case, but its energy is now restricted to discrete values $0, \hbar \omega, 2 \hbar \omega, \dots$, i.e. levels spaced by $\hbar \omega$ with the lowest one at zero. The zero-point energy $\hbar \omega / 2$ was not known yet in 1907 (more on that below). Here, we instead use the energy levels that quantum mechanics predicts for the harmonic oscillator:
 
@@ -120,9 +120,9 @@ $$
 \end{align*}
 $$
 
-In the last step, we introduced the density of states $g(E) := \frac{1}{h} \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E}$, i.e. the number of states per unit energy. Since every state occupies an area of $h$ in phase space, $g(E) \,\mathrm{d}E = \frac{1}{h} \frac{\mathrm{d}\Omega}{\mathrm{d}E} \,\mathrm{d}E$ counts the states in the ring between $E$ and $E + \mathrm{d}E$. The unit of $g(E)$ is $1/\text{energy}$.
+In the last step, we introduced the density of states $g(E) \coloneqq \frac{1}{h} \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E}$, i.e. the number of states per unit energy. Since every state occupies an area of $h$ in phase space, $g(E) \,\mathrm{d}E = \frac{1}{h} \frac{\mathrm{d}\Omega}{\mathrm{d}E} \,\mathrm{d}E$ counts the states in the ring between $E$ and $E + \mathrm{d}E$. The unit of $g(E)$ is $1/\text{energy}$.
 
-To plug in some concrete numbers, let's compute $\Omega(E)$ for the harmonic oscillator with semi-axes $\sqrt{2 m E}$ and $\sqrt{2 E / (m \omega^2)}$, see our Hamiltonian @eq:hamiltonian:
+To plug in some concrete numbers, let's compute $\Omega(E)$ for the harmonic oscillator, an ellipse with semi-axes $\sqrt{2 m E}$ (in $p$) and $\sqrt{2 E / (m \omega^2)}$ (in $x$), see our Hamiltonian @eq:hamiltonian:
 
 $$
 \Omega(E) = \pi \sqrt{2 m E} \sqrt{\frac{2 E}{m \omega^2}} = \frac{2 \pi E}{\omega}
@@ -140,7 +140,7 @@ $$
 \end{align*}
 $$
 
-Yeah, we reproduced the classical partition function @eq:z-classic 🎉. Note that the classical density of states $g_\text{classic}(E)$ is constant, so **every energy interval of width $\hbar \omega$ contains exactly one state**, spread out evenly over the interval:
+Yay, we reproduced the classical partition function @eq:z-classic 🎉. Note that the classical density of states $g_\text{classic}(E)$ is constant, so **every energy interval of width $\hbar \omega$ contains exactly one state**, spread out evenly over the interval:
 
 $$
 \begin{align*}
@@ -157,7 +157,7 @@ I think this is a good point to jump over to Einstein's original paper. His equa
 
 > Translated: However, we hold on to the formulas [...] of the general molecular theory of heat. But instead of setting $\omega = \text{const.}$ as in the molecular-kinetic theory, we set $\omega = 0$ for all values of $E$ that are not extremely close to the values $0, \varepsilon, 2\varepsilon, 3\varepsilon$ etc.
 
-At each allowed energy, $\omega$ gets a narrow spike, and all spikes get the same weight (p. 183). So each interval of width $\hbar \omega$ still contains one state, but instead of the state being spread out over the interval, it now sits at a single energy. For our levels, this energy is $\epsilon_n$, the middle of the $n$-th interval (Einstein's $n \varepsilon$ is its lower edge). So quantization replaces the density of states:
+At each allowed energy, $\omega$ gets a narrow spike, and all spikes get the same weight (p.&nbsp;183). So each interval of width $\hbar \omega$ still contains one state, but instead of the state being spread out over the interval, it now sits at a single energy. For our levels, this energy is $\epsilon_n$, the middle of the $n$-th interval (Einstein's $n \varepsilon$ is its lower edge). So quantization replaces the density of states:
 
 $$
 \begin{align*}
@@ -167,7 +167,7 @@ $$
 \end{align*}
 $$
 
-Note how just like $g(E)$, the unit of the dirac delta function $\delta(E - \epsilon_n)$ is $1/\text{energy}$. Apart from the changed density, everything else stays the same and we get:
+Note how just like $g(E)$, the unit of the Dirac delta function $\delta(E - \epsilon_n)$ is $1/\text{energy}$. Apart from the changed density, everything else stays the same and we get:
 
 $$
 \begin{align*}
@@ -182,13 +182,13 @@ $$
 
 ## Einstein model in the canonical ensemble
 
-All we did in the above chapter was to show that taking the quantization of the energy levels into account leads to a modified density of states $g(E)$, which in turn gives rise to this partition function, we know from the canonical ensemble:
+All we did in the above section was to show that taking the quantization of the energy levels into account leads to a modified density of states $g(E)$, which in turn gives rise to the partition function we know from the canonical ensemble:
 
 $$
 z = \sum_{n = 0}^\infty e^{-\beta \epsilon_n}
 $$
 
-Let's plug in the energy levels $\epsilon_n = \hbar \omega (\frac{1}{2} + n)$ into it:
+Let's plug the energy levels $\epsilon_n = \hbar \omega (\frac{1}{2} + n)$ into it:
 
 $$
 \begin{align*}
@@ -203,6 +203,7 @@ $$
 ### Mean energy
 
 Again, the whole system consists of $N$ independent, distinguishable oscillators, so the partition function is $Z = z^N$. The mean energy of one oscillator follows from its partition function $z = \sum_n e^{-\beta \epsilon_n}$ in the ensemble average:
+
 $$
 \begin{align*}
   \langle \epsilon \rangle = \frac{\sum_n \epsilon_n e^{-\beta \epsilon_n}}{z} = -\frac{\partial_\beta z}{z} = -\partial_\beta \ln z
@@ -213,7 +214,7 @@ The mean energy of the whole system is then $E = N \langle \epsilon \rangle = -N
 
 $$
 \begin{align*}
-  E &= -N \partial_\beta \ln z 
+  E &= -N \partial_\beta \ln z
     = -N \partial_\beta \ln\left(\frac{e^{-\beta \hbar \omega / 2}}{1 - e^{-\beta \hbar \omega}}\right) \\
     &\explain{\ln(a / b) = \ln a - \ln b} \\
     &= N \partial_\beta \left[\frac{\beta \hbar \omega}{2} + \ln\left(1 - e^{-\beta \hbar \omega}\right)\right] \\
@@ -231,22 +232,22 @@ $$
 \end{align*}
 $$ <eq:energy>
 
-The first term $N \hbar \omega / 2$ is the zero-point energy, which does not depend on temperature $T$. The second term counts the excited quanta: $\bar{n}$ is their mean number per oscillator. It depends on temperature via $\beta \coloneqq 1 / (k_B T)$.
+The first term $N \hbar \omega / 2$ is the zero-point energy, which does not depend on temperature $T$. The second term counts the excited quanta: $\bar{n}$ is their mean number per oscillator. It depends on temperature via $\beta = 1 / (k_B T)$.
 
 ### Comparison with Einstein's original result
 
-With his spiky $\omega(E)$, Einstein evaluates the mean energy on p. 183 just like we did, only without the zero-point energy. Each spike contributes its weight $A$ times the Boltzmann factor, and $A$ cancels:
+With his spiky $\omega(E)$, Einstein evaluates the mean energy on p.&nbsp;183 just like we did, only without the zero-point energy. Each spike contributes its weight $A$ times the Boltzmann factor, and $A$ cancels:
 
 $$
 \begin{align*}
   \bar{E}
-  = \frac{\int E \, e^{-\frac{N}{RT} E} \omega(E) \,\mathrm{d}E}{\int e^{-\frac{N}{RT} E} \omega(E) \,\mathrm{d}E}
-  = \frac{0 + A \varepsilon e^{-\frac{N}{RT} \varepsilon} + A \cdot 2 \varepsilon e^{-\frac{N}{RT} 2 \varepsilon} + \dots}{A + A e^{-\frac{N}{RT} \varepsilon} + A e^{-\frac{N}{RT} 2 \varepsilon} + \dots}
-  = \frac{\varepsilon}{e^{\frac{N}{RT} \varepsilon} - 1}
+  = \frac{\int E \, e^{-E / k_B T} \omega(E) \,\mathrm{d}E}{\int e^{-E / k_B T} \omega(E) \,\mathrm{d}E}
+  = \frac{0 + A \varepsilon e^{-\varepsilon / k_B T} + A \cdot 2 \varepsilon e^{-2 \varepsilon / k_B T} + \dots}{A + A e^{-\varepsilon / k_B T} + A e^{-2 \varepsilon / k_B T} + \dots}
+  = \frac{\varepsilon}{e^{\varepsilon / k_B T} - 1}
 \end{align*}
 $$
 
-The denominator is our sum $z$ (with levels $n \varepsilon$). Then he plugs in the quantum hypothesis for $\varepsilon$ to get his equation <span class="no-ligatures">(7)</span> in his [paper](https://zenodo.org/records/1424081) from 1907:
+The denominator is $A$ times our sum $z$ (with levels $n \varepsilon$). Then he plugs in the quantum hypothesis for $\varepsilon$ to get his equation <span class="no-ligatures">(7)</span> in his [paper](https://zenodo.org/records/1424081) from 1907:
 
 <figure class="image clickable">
   <img src="{{'/blog/2026/einstein-canonical/einstein-equation-7.png' | relative_url }}"
@@ -272,18 +273,18 @@ $$
 \end{align*}
 $$
 
-This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n+ \tfrac{1}{2})$ only became established in 1925 with the new quantum mechanics by Heisenberg. Luckily, the zero-point energy is just a constant shift of the energy levels, so it does not affect the specific heat $C = \pdv{E}{T}$, and Einstein's 1907 results remain valid.
+This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n + \tfrac{1}{2}) \hbar \omega$ only became established in 1925 with the new quantum mechanics by Heisenberg. Luckily, the zero-point energy is just a constant shift of the energy levels, so it does not affect the specific heat $C = \pdv{E}{T}$, and Einstein's 1907 results remain valid.
 
 
 ## Energy $E$ for low and high $T$
 
-Let us now consider the limit of the energy of the system @eq:energy for low and high temperatures. For **low temperatures** $T \to 0$, we  have $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to \infty$, so this is the easier limit as $1/(e^{\beta \hbar \omega} - 1) \to 0$. Then what is left from @eq:energy is the zero-point energy and each oscillator is in its ground state:
+Let us now consider the limit of the energy of the system @eq:energy for low and high temperatures. For **low temperatures** $T \to 0$, we have $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to \infty$, so this is the easier limit as $1/(e^{\beta \hbar \omega} - 1) \to 0$. Then what is left from @eq:energy is the zero-point energy and each oscillator is in its ground state:
 
 $$
 T \to 0 \quad \implies \quad E \to \frac{N \hbar \omega}{2}
 $$
 
-Next onto the **high temperature** limit $T \to \infty$, where we need to do a bit more work since $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to 0$ and thus $1/(e^{\beta \hbar \omega} - 1) \to \infty$ as the exponential approaches $1$. So energy diverges, but we want to know in which way. Let us denote $x \coloneqq \beta \hbar \omega$. We have seen that $x \to 0$ as $T \to \infty$, so we can Taylor-expand $e^x$ around $x\approx 0$:
+Next onto the **high temperature** limit $T \to \infty$, where we need to do a bit more work since $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to 0$ and thus $1/(e^{\beta \hbar \omega} - 1) \to \infty$ as the exponential approaches $1$. So the energy diverges, but we want to know in which way. Let us denote $x \coloneqq \beta \hbar \omega$. We have seen that $x \to 0$ as $T \to \infty$, so we can Taylor-expand $e^x$ around $x = 0$:
 
 $$
 \frac{1}{e^x - 1} = \frac{1}{x + \frac{x^2}{2} + \mathcal{O}(x^3)}
@@ -296,7 +297,7 @@ $$
 = \frac{1}{x} \frac{1}{\left(1 + \frac{x}{2} + \mathcal{O}(x^2)\right)}
 $$
 
-Which at first glance doesn't help. But notice how $x \approx 0$ so $x/2$ and higher-order terms are small in comparison to the $1$ in the demoninator. Let us show a quick fact on the side: $(1+\delta)^k \approx 1 + k \delta$ for $|\delta| \ll 1$ and $k \in \mathbb{R}$. We can see this by Taylor-expanding $(1+\delta)^k$ around $\delta \approx 0$:
+Since $x \approx 0$, the $x/2$ and higher-order terms are small compared to the $1$ in the denominator. Let us show a quick fact on the side: $(1+\delta)^k \approx 1 + k \delta$ for $|\delta| \ll 1$ and $k \in \mathbb{R}$. We can see this by Taylor-expanding $(1+\delta)^k$ around $\delta \approx 0$:
 
 $$
 \begin{align*}
@@ -316,14 +317,7 @@ $$
 = 1 \mathbin{\hl{-}} \frac{x}{2} + \mathcal{O}(x^2)
 $$
 
-Thus, we have shown that for $x \to 0$:
-
-$$
-\frac{1}{e^x - 1} = \frac{1}{x} \left(1 - \frac{x}{2} + \mathcal{O}(x^2)\right)
-= \frac{1}{x} - \frac{1}{2} + \mathcal{O}(x)
-$$
-
-Let's see the whole derivation of this again in one place:
+Here is the whole derivation for $x \to 0$ in one place:
 
 $$
 \begin{align*}
@@ -352,7 +346,7 @@ $$
 \end{align*}
 $$
 
-So in the Einstein model, $E \approx N k_B T$ for high temperatures. Luckily, this recovers the classical limit from @eq:energy-classic. It's funny to see how the zero-point term $1/2$ cancels nicely with the factor $1/2$ we got from the Taylor-expansion of $e^x$.
+So in the Einstein model, $E \approx N k_B T$ for high temperatures. Luckily, this recovers the classical limit from @eq:energy-classic. It's funny to see how the zero-point term $1/2$ cancels nicely with the factor $1/2$ we got from the Taylor expansion of $e^x$.
 
 <figure class="ec-plot" data-plot="energy" aria-label="Plot of the mean energy E over N hbar omega against k_B T over hbar omega. The Einstein curve starts at the zero-point energy 1/2 at low temperatures and approaches the classical line E = N k_B T at high temperatures."></figure>
 
@@ -378,9 +372,9 @@ C = \pdv{E}{T}
 \end{align*}
 $$
 
-Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (not introduced in his own paper). It is of dimension temperature, so $\theta / T$ is dimensionless. The specific heat $C$ is then a function of the dimensionless ratio $\theta / T$.
+Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (Einstein's $\beta \nu$). It has the dimension of a temperature, so $C / (N k_B)$ only depends on the dimensionless ratio $\theta / T$.
 
-For the temperature limits, let's just work with the previous results for the mean energy $E$ (expanded until first order in $T$):
+For the temperature limits, let's just work with the previous results for the mean energy $E$ (to leading order):
 
 $$
 \begin{aligned}
@@ -396,7 +390,7 @@ $$
 
 <figure class="ec-plot" data-plot="heat" aria-label="Plot of the specific heat C over N k_B against T over theta. The Einstein curve is zero at T = 0, rises steeply around T of about theta / 4 and approaches the classical value C = N k_B at high temperatures."></figure>
 
-Compare this with Einstein's original figure from his [paper](https://zenodo.org/records/1424081). C'mon Einstein, you could have included some axes labels! The horizontal axis is $T / \theta$ in our notation. The vertical axis is the molar specific heat in $\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K})$, so it approaches $3R \approx 5.96$ at high temperatures. The dashed line is his equation <span class="no-ligatures">(8)</span>, the circles are measurements on diamond by H. F. Weber.
+Compare this with Einstein's original figure from his [paper](https://zenodo.org/records/1424081). C'mon Einstein, you could have included some axis labels! The horizontal axis is $T / \theta$ in our notation. The vertical axis is the molar specific heat in $\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K})$, so it approaches $3R \approx 5.96$ at high temperatures. The dashed line is his equation <span class="no-ligatures">(8)</span>, the circles are measurements on diamond by H. F. Weber.
 
 <figure class="image clickable text-width">
   <img src="{{'/blog/2026/einstein-canonical/einstein-specific-heat.png' | relative_url }}"
@@ -408,8 +402,6 @@ Compare this with Einstein's original figure from his [paper](https://zenodo.org
 
 We have seen how Einstein's model of a solid as a collection of independent harmonic oscillators and the quantization of their energy states leads to a temperature-dependent specific heat that agrees with the Dulong–Petit law at high temperatures and vanishes at low temperatures. This was a significant step in understanding the thermal properties of solids.
 
-However, the Einstein model predicts an exponential decay of the specific heat at low temperatures, which does not match experimental observations. In reality, the specific heat of solids follows a $T^3$ law at low temperatures. Einstein's model is wrong in its assumption of independent oscillators with a single frequency. In a real solid, the atoms are coupled to their neighbors, so they don't vibrate independently. Instead, they move collectively as waves through the crystal, and these waves have a whole range of frequencies.
+However, the Einstein model predicts an exponential decay of the specific heat at low temperatures, which does not match experimental observations. In reality, the lattice specific heat of solids follows a $T^3$ law at low temperatures. Einstein's model is wrong in its assumption of independent oscillators with a single frequency. In a real solid, the atoms are coupled to their neighbors, so they don't vibrate independently. Instead, they move collectively as waves through the crystal, and these waves have a whole range of frequencies.
 
 This shortcoming was later resolved by Peter Debye in 1912, who introduced the Debye model, which considers a continuous spectrum of vibrational modes (phonons) and correctly predicts the $T^3$ law at low temperatures. But that's for another blog post ;)
-
-[^delta]: Strictly speaking, $\delta(E - \epsilon_n)$ is not a function. It stands for a spike of zero width that carries exactly one state, and Einstein's spikes show what this means. Let the $n$-th spike lie in $[n \varepsilon, n \varepsilon + \alpha]$ with weight $\int \omega \,\mathrm{d}E = A$ there. On the spike, $e^{-\beta E}$ lies between $e^{-\beta (n \varepsilon + \alpha)}$ and $e^{-\beta n \varepsilon}$, so the spike contributes between $A e^{-\beta \alpha} e^{-\beta n \varepsilon}$ and $A e^{-\beta n \varepsilon}$ to the integral. Summed over all spikes (all terms are non-negative, so we may sum term by term), the integral lies between $e^{-\beta \alpha} \cdot A \sum_n e^{-\beta n \varepsilon}$ and $A \sum_n e^{-\beta n \varepsilon}$. For $\alpha \to 0$, it becomes $A \sum_n e^{-\beta n \varepsilon}$: each spike picks out the Boltzmann factor at its energy, times its weight. ($A$ cancels in $\bar{E}$.) Note also that $\delta(E - \epsilon_n)$ has the unit $1/\text{energy}$, just like $1/(\hbar \omega)$. In both cases, only the integral of $g$ over an energy interval is a number of states.
