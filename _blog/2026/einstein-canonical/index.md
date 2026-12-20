@@ -20,6 +20,13 @@ description: >
   Classically, a solid's specific heat is constant. Following Einstein's 1907 paper, we quantize the vibrating atoms and see why it drops at low temperatures.
 excerpt: >
   Classically, the specific heat of a solid is constant. But not in experiments! We follow Einstein's 1907 paper, quantize the energy of vibrating atoms and derive the mean energy and specific heat of the Einstein solid to see how it drops at low temperatures.
+ai_usage: |
+  My AI usage is nuanced. For blog posts about personal opinions, I don't use any AI for writing. This one here is a fact-based science article, where I used a bit more AI:
+
+  - **Idea:** As is often the case, the idea for this post came from conversations with my fellow students.
+  - **Research:** I heavily used LLMs in conjunction with my lecture notes to better understand the topic, ask tons of questions about it and find relevant literature. And I fell into a few rabbit holes along the way^^
+  - **Text:** I used DeepL to translate quotes from Einstein's paper to English and LLMs to proofread and to suggest some rewordings, which I then adapted. I wrote most of this post's text myself. I struggled a bit with the part where quantization enters through the density of states g(E): LLMs helped me more there and also with the bullet points where we map Einstein's notation to the modern notation. Apart from that, I used LLMs as a tool for technical tasks, like reducing the image sizes of screenshots or porting my pre-written Typst document to equivalent KaTeX code.
+  - **Plots & code:** Plots and code were entirely written by LLMs in TypeScript and Python, based on my ideas of what these plots should show. I then refined them via more instructions à la "Add more padding above the y-label such that it doesn't touch the top edge of its surrounding container" (well yes, I could have just changed the constant myself in the code; what has programming come to 😅)
 ---
 
 In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model (later called the "Einstein solid") for the vibrational modes in a crystal (p.&nbsp;184):
@@ -273,7 +280,7 @@ $$
 T \to 0 \quad \implies \quad E \to \frac{N \hbar \omega}{2}
 $$
 
-Next onto the **high temperature** limit $T \to \infty$, where we need to do a bit more work since $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to 0$ and thus $1/(e^{\beta \hbar \omega} - 1) \to \infty$ as the exponential approaches $1$. So the energy diverges, but we want to know in which way. Let us denote $x \coloneqq \beta \hbar \omega$. We have seen that $x \to 0$ as $T \to \infty$, so we can Taylor-expand $e^x$ around $x = 0$:
+Next, on to the **high-temperature** limit $T \to \infty$, where we need to do a bit more work since $\beta \hbar \omega = \frac{\hbar \omega}{k_B T} \to 0$ and thus $1/(e^{\beta \hbar \omega} - 1) \to \infty$ as the exponential approaches $1$. So the energy diverges, but we want to know in which way. Let us denote $x \coloneqq \beta \hbar \omega$. We have seen that $x \to 0$ as $T \to \infty$, so we can Taylor-expand $e^x$ around $x = 0$:
 
 $$
 \frac{1}{e^x - 1} = \frac{1}{x + \frac{x^2}{2} + \mathcal{O}(x^3)}
@@ -363,7 +370,7 @@ $$
 
 Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (Einstein's $\beta \nu$). It has the dimension of a temperature, so $C / (N k_B)$ only depends on the dimensionless ratio $\theta / T$.
 
-Now onto the temperature limits. With $x = \beta \hbar \omega = \theta / T$ from before, the specific heat reads $C = N k_B \, x^2 e^x / (e^x - 1)^2$. For **low temperatures** $T \to 0$, we have $x \to \infty$, so the $1$ in $e^x - 1$ becomes negligible:
+Now on to the temperature limits. With $x = \beta \hbar \omega = \theta / T$ from before, the specific heat reads $C = N k_B \, x^2 e^x / (e^x - 1)^2$. For **low temperatures** $T \to 0$, we have $x \to \infty$, so the $1$ in $e^x - 1$ becomes negligible:
 
 $$
 \begin{align*}
