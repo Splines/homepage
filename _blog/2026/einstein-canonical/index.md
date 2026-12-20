@@ -1,7 +1,7 @@
 ---
 layout: page
 draft: true
-permalink: /blog/drafts/013be4326c
+permalink: /blog/drafts/8ab6f615d8b3
 title: "How Einstein quantized the solid"
 title_on_page: "How Einstein<br>quantized the solid"
 katex:
