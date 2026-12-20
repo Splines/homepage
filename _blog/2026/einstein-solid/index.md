@@ -103,7 +103,7 @@ which is the Dulong–Petit law. In this classical model, the heat capacity is i
 
 ## Einstein model: harmonic oscillator + quantization
 
-What is missing is the quantization of the energy states. In 1900, Planck had derived his radiation law for black bodies by assuming that the oscillators in the walls of the cavity can only take on energies that are integer multiples of $h \nu = \hbar \omega$. Einstein used this to state (p.&nbsp;183, $(R/N) \beta \nu$ changed to modern notation $\hbar \omega$):
+What is missing is the quantization of the energy states. In 1900, Planck had derived his radiation law for black bodies by assuming that the oscillators in the walls of the cavity can only take on energies that are integer multiples of $h \nu = \hbar \omega$. Einstein used this to state (p.&nbsp;183, $(R/N) \beta_E \nu$ changed to modern notation $\hbar \omega$):
 
 > [!de] Aus dem Vorhergehenden geht klar hervor, in welchem Sinne die molekular-kinetische Theorie der Wärme modifiziert werden muß, um mit dem Verteilungsgesetz der schwarzen Strahlung in Einklang gebracht zu werden. Während man sich nämlich bisher die molekularen Bewegungen genau denselben Gesetzmäßigkeiten unterworfen dachte, welche für die Bewegungen der Körper unserer Sinnenwelt gelten [...], sind wir nun genötigt für schwingungsfähige Ionen bestimmter Frequenz, die einen Energieaustausch zwischen Materie und Strahlung vermitteln können, die Annahme zu machen, daß die Mannigfaltigkeit der Zustände, welche sie anzunehmen vermögen, eine geringere sei als bei den Körpern unserer Erfahrung. Wir mußten ja annehmen, daß der Mechanismus der Energieübertragung ein solcher sei, daß die Energie des Elementargebildes ausschließlich die Werte 0, $\hbar \omega$, $2 \hbar \omega$ etc. annehmen könne.
 >
@@ -270,10 +270,10 @@ With his comb of spikes in $\omega(E)$, Einstein evaluates the mean energy on p.
 Well, it's maybe not directly obvious that this is the same result. Here is a translation of Einstein's symbols into our modern notation:
 
 - $R$ is the ideal gas constant and $N$ is the number of molecules in one mole (Avogadro's number, today $N_A$). Their ratio is the Boltzmann constant: $R / N = k_B$.
-- Einstein's $\beta$ is **not** our inverse temperature $1/(k_B T)$. Einstein uses the constant $\beta = h / k_B$ from Planck's radiation law. With it, Planck's constant is written as $h = (R/N)\,\beta$.
+- Einstein's $\beta$ is **not** our inverse temperature $\beta = 1/(k_B T)$. Einstein uses the constant $h / k_B$ from Planck's radiation law. To keep the two apart, we write Einstein's constant as $\beta_E \coloneqq h / k_B$. Then Planck's constant can be written as $h = (R/N)\,\beta_E$.
 - $\nu$ is the ordinary frequency of the oscillator: $h \nu = \hbar \omega$.
-- $\varepsilon$ is the energy quantum: $\varepsilon = (R/N)\,\beta \nu = k_B \cdot \frac{h}{k_B} \cdot \nu = h \nu = \hbar \omega$ (spacing between our energy levels $\epsilon_n$).
-- In the exponent, $\frac{\beta \nu}{T} = \frac{h \nu}{k_B T} = \frac{\hbar \omega}{k_B T}$, which is $\beta \hbar \omega$ in our notation.
+- $\varepsilon$ is the energy quantum: $\varepsilon = (R/N)\,\beta_E \nu = k_B \cdot \frac{h}{k_B} \cdot \nu = h \nu = \hbar \omega$ (spacing between our energy levels $\epsilon_n$).
+- In the exponent, $\frac{\beta_E \nu}{T} = \frac{h \nu}{k_B T} = \frac{\hbar \omega}{k_B T}$, which is $\beta \hbar \omega$ in our notation.
 - $\bar{E}$ is the mean energy of a *single* oscillator, not of the whole system: $\bar{E} = E / N = \langle \epsilon \rangle$.
 
 So Einstein's equation is indeed equivalent to our result @eq:energy for the mean energy per oscillator, up to the zero-point energy:
@@ -383,7 +383,7 @@ C = \pdv{E}{T}
 \end{align*}
 $$
 
-Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (Einstein's $\beta \nu$). It has the dimension of a temperature, so $C / (N k_B)$ only depends on the dimensionless ratio $\theta / T$.
+Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (Einstein's $\beta_E \nu$). It has the dimension of a temperature, so $C / (N k_B)$ only depends on the dimensionless ratio $\theta / T$.
 
 Now on to the temperature limits. With $x = \beta \hbar \omega = \theta / T$ from before, the heat capacity reads $C = N k_B \, x^2 e^x / (e^x - 1)^2$. For **low temperatures** $T \to 0$, we have $x \to \infty$, so the $1$ in $e^x - 1$ becomes negligible:
 
