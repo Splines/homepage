@@ -276,7 +276,7 @@ Well, it's maybe not directly obvious that this is the same result. Here is a tr
 - In the exponent, $\frac{\beta_E \nu}{T} = \frac{h \nu}{k_B T} = \frac{\hbar \omega}{k_B T}$, which is $\beta \hbar \omega$ in our notation.
 - $\bar{E}$ is the mean energy of a *single* oscillator, not of the whole system: $\bar{E} = E / N = \langle \epsilon \rangle$.
 
-So Einstein's equation is indeed equivalent to our result @eq:energy for the mean energy per oscillator, up to the zero-point energy:
+So Einstein's equation is indeed equivalent to our result @eq:energy for the mean energy per oscillator, up to the zero-point energy $\hbar \omega / 2$ (independent of $T$):
 
 $$
 \begin{align*}
@@ -284,7 +284,7 @@ $$
 \end{align*}
 $$
 
-This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n + \tfrac{1}{2}) \hbar \omega$ only became established in 1925 with the new quantum mechanics by Heisenberg. Luckily, the zero-point energy is just a constant shift of the energy levels, so it does not affect the heat capacity $C = \pdv{E}{T}$, and Einstein's 1907 results remain valid.
+This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n + \tfrac{1}{2}) \hbar \omega$ only became established in 1925 with the new quantum mechanics by Heisenberg. Since the zero-point energy only shifts all energy levels by the same temperature-independent constant, it drops out when we take the derivative for the heat capacity $C = \pdv{E}{T}$. Einstein's 1907 results therefore remain valid.
 
 
 ## Energy $E$ for low and high $T$
@@ -357,7 +357,7 @@ $$
 \end{align*}
 $$
 
-So in the Einstein model, $E \approx N k_B T$ for high temperatures. Luckily, this recovers the classical limit from @eq:energy-classic. It's funny to see how the zero-point term $1/2$ cancels nicely with the factor $1/2$ we got from the Taylor expansion of $e^x$.
+So in the Einstein model, $E \approx N k_B T$ for high temperatures. This is exactly the classical limit from @eq:energy-classic, as expected. It's funny to see how the zero-point term $1/2$ cancels nicely with the factor $1/2$ we got from the Taylor expansion of $e^x$.
 
 <figure class="ec-plot" data-plot="energy" aria-label="Plot of the mean energy E over N hbar omega against k_B T over hbar omega. The Einstein curve starts at the zero-point energy 1/2 at low temperatures and approaches the classical line E = N k_B T at high temperatures."></figure>
 
