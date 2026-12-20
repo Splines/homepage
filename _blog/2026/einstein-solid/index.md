@@ -214,7 +214,8 @@ $$
   z &= \sum_{n = 0}^\infty e^{-\beta \epsilon_n}
     = \sum_{n = 0}^\infty e^{-\beta \hbar \omega / 2 - n \beta \hbar \omega} \\
     &= e^{-\beta \hbar \omega / 2} \sum_{n = 0}^\infty \left(e^{-\beta \hbar \omega}\right)^n \\
-    &\explain{\text{geometric series: } \sum_{n = 0}^\infty q^n = \frac{1}{1 - q} \text{ for } |q| < 1} \\
+    &\explain{\text{geometric series: } \sum_{n = 0}^\infty q^n = \frac{1}{1 - q} \text{ for } |q| < 1 \\
+     \text{since } T > 0: \ 0 < \underbrace{e^{-\beta \hbar \omega}}_{\eqqcolon q} < 1} \\
     &= \frac{e^{-\beta \hbar \omega / 2}}{1 - e^{-\beta \hbar \omega}}
 \end{align*}
 $$
