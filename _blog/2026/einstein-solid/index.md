@@ -43,7 +43,7 @@ Furthermore (p.&nbsp;185, $n$ is the number of atoms per molecule):
 
 Einstein's "specific heat" here is per mole, i.e. what we nowadays call the molar heat capacity $C_m$. Each of the $n$ atoms in a molecule contributes the same amount, hence the factor $n$. In this post, we consider elements like diamond, i.e. $n = 1$ (only one C atom).
 
-The quote is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C_m = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
+The quote is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C_m = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures, in violation of the Dulong–Petit law. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
 
 Yet, the Einstein solid still doesn't give the correct low-temperature behavior, which was later explained by Debye's model in 1912. But here, we focus on Einstein's original 1907 paper. Einstein himself wrote (p. 188):
 
@@ -64,7 +64,9 @@ $$
 \end{align*}
 $$ <eq:hamiltonian>
 
-i.e. the sum of kinetic and potential energy. Each quadratic term in the Hamiltonian carries mean energy $k_B T / 2$ according to the equipartition theorem. We can also check this with the classical partition function of one oscillator:
+i.e. the sum of kinetic and potential energy. The Hamiltonian has two quadratic terms, one in $p$ and one in $x$. According to the equipartition theorem, each quadratic term carries a mean energy of $k_B T / 2$, so each oscillator has a mean energy of $2 \cdot k_B T / 2 = k_B T$. For $N$ oscillators, we would therefore expect $E = N k_B T$, independent of the frequency $\omega$ and the mass $m$.
+
+To confirm this formally, we compute the classical partition function of one oscillator:
 
 $$
 \begin{align*}
@@ -88,7 +90,7 @@ $$
 \end{align*}
 $$ <eq:energy-classic>
 
-So $E = N k_B T$ for $N$ oscillators, just as expected from the equipartition theorem since we have $2 \cdot k_B T / 2 = k_B T$ per oscillator for the two quadratic terms in the Hamiltonian. With $N = 3 N_A$, we get $E = 3 N_A k_B T$ for one mole, and thus
+This is exactly the equipartition result. With $N = 3 N_A$, we have $E = 3 N_A k_B T$, and thus for the heat capacity
 
 $$
 \begin{align*}
