@@ -137,7 +137,7 @@ $$
 \end{align*}
 $$
 
-In the last step, we introduced the density of states $g(E) \coloneqq \frac{1}{h} \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E}$, i.e. the number of states per unit energy. Since every state occupies an area of $h$ in phase space, $g(E) \,\mathrm{d}E = \frac{1}{h} \frac{\mathrm{d}\Omega}{\mathrm{d}E} \,\mathrm{d}E$ counts the states in the ring between $E$ and $E + \mathrm{d}E$. The unit of $g(E)$ is $1/\text{energy}$.
+In the last step, we introduced the density of states $g(E) \coloneqq \frac{1}{h} \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E}$, i.e. the number of states per unit energy. Since every state occupies an area of $h$ in phase space[^semiclassical], $g(E) \,\mathrm{d}E = \frac{1}{h} \frac{\mathrm{d}\Omega}{\mathrm{d}E} \,\mathrm{d}E$ counts the states in the ring between $E$ and $E + \mathrm{d}E$. The unit of $g(E)$ is $1/\text{energy}$.
 
 To plug in some concrete numbers, let's compute $\Omega(E)$ for the harmonic oscillator, an ellipse with semi-axes $\sqrt{2 m E}$ (in $p$) and $\sqrt{2 E / (m \omega^2)}$ (in $x$), see our Hamiltonian @eq:hamiltonian:
 
@@ -426,3 +426,5 @@ We have seen how Einstein's model of a solid as a collection of independent harm
 However, the Einstein model predicts an exponential decay of the heat capacity at low temperatures, which does not match experimental observations. In reality, the lattice heat capacity of solids follows a $T^3$ law at low temperatures. Einstein's model is wrong in its assumption of independent oscillators with a single frequency. In a real solid, the atoms are coupled to their neighbors, so they don't vibrate independently. Instead, they move collectively as waves through the crystal, and these waves have a whole range of frequencies.
 
 This shortcoming was later resolved by Peter Debye in 1912, who introduced the Debye model, which considers a continuous spectrum of vibrational modes (phonons) and correctly predicts the $T^3$ law at low temperatures. But that's for another blog post ;)
+
+[^semiclassical]: This is a semiclassical argument where we count one state per phase-space area $h$. A quantum state is not sharply bounded in phase space, but rather smeared out (uncertainty principle). This means every state accounts for an area of $h$ only on average, i.e. when counting many states. For the harmonic oscillator, this is even exact in the sense that each ring between $\mathcal{H} = n \hbar \omega$ and $\mathcal{H} = (n + 1) \hbar \omega$ has an area of exactly $\Omega((n + 1) \hbar \omega) - \Omega(n \hbar \omega) = 2 \pi \hbar = h$ (with $\Omega(E) = 2 \pi E / \omega$) and contains exactly one energy level $\epsilon_n$.
