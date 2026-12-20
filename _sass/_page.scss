@@ -54,6 +54,12 @@ figure {
   margin-left: -4%;
   margin-right: -4%;
 
+  // Opt out of the slight breakout and stay within the text column.
+  &.text-width {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
   &.image {
     display: flex;
     justify-content: center;

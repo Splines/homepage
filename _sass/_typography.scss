@@ -2,42 +2,42 @@
 
 @font-face {
   font-family: "Vermiglione";
-  src: url("/assets/fonts/Vermiglione-Medium.otf");
+  src: url("/assets/fonts/Vermiglione-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Vermiglione";
-  src: url("/assets/fonts/Vermiglione-MediumItalic.otf");
+  src: url("/assets/fonts/Vermiglione-MediumItalic.woff2") format("woff2");
   font-weight: 500;
   font-style: italic;
 }
 
 @font-face {
   font-family: "Vermiglione";
-  src: url("/assets/fonts/Vermiglione-SemiBold.otf");
+  src: url("/assets/fonts/Vermiglione-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Vermiglione";
-  src: url("/assets/fonts/Vermiglione-Bold.otf");
+  src: url("/assets/fonts/Vermiglione-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Rethink";
-  src: url("/assets/fonts/RethinkSans-Variable.ttf");
+  src: url("/assets/fonts/RethinkSans-Variable.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Rethink";
-  src: url("/assets/fonts/RethinkSans-Italic-Variable.ttf");
+  src: url("/assets/fonts/RethinkSans-Italic-Variable.woff2") format("woff2");
   font-weight: 400 700;
   font-style: italic;
 }
@@ -70,8 +70,12 @@ h1 {
 
   // The text color only tints the gold foil and is mostly transparent. A selection
   // replaces the foil with its background, so give selected text a solid color.
+  // Setting ::selection drops the browser's own highlight, so set a background too:
+  // pages without math have no other selection color (on math pages, the one of
+  // _equations.scss wins).
   &::selection {
     color: v.$primary;
+    background: v.$selection;
   }
 }
 
@@ -127,4 +131,9 @@ a {
 
 .katex {
   font-size: 1.13em !important;
+}
+// The text font turns "(7)" into a circled digit. Wrap such text in prose with
+// <span class="no-ligatures">(7)</span> to keep the parentheses.
+.no-ligatures {
+  font-variant-ligatures: no-common-ligatures;
 }

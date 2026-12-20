@@ -1,3 +1,5 @@
+@use "variables" as v;
+
 // Equation references from _plugins/equations.rb, in prose and in math.
 .eq-ref,
 .eq-ref-missing,
@@ -56,14 +58,13 @@
 // Selection on pages with math, see math-selection.ts. Pages cannot know the
 // browser's selection color, so they set their own, which the highlight of math
 // below can match. :root outranks the selection color of code blocks.
-$selection: #e5d8ce; // a tint of the brown of links
 $selection-inactive: #e6e4e2; // when the window is not focused
 
 :root.math-selection {
-  --selection: #{$selection};
+  --selection: #{v.$selection};
 
   ::selection {
-    background: $selection;
+    background: v.$selection;
   }
 
   &.window-inactive {

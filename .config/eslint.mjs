@@ -19,6 +19,7 @@ export default defineConfig(
       "public/vite*/", // Vite build output
       "tmp/",
       "notes/",
+      ".venv/", // local Python env (e.g. for preview.py scripts)
     ],
   },
   {
