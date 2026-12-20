@@ -41,9 +41,15 @@ Furthermore (p.&nbsp;185, $n$ is the number of atoms per molecule):
 
 > Translated: If we regard the carriers of heat in solids as periodically oscillating entities [...], then, according to Planck’s theory of radiation, we cannot expect the specific heat to always have the value $5.94\,n$.
 
-Einstein's "specific heat" here is per mole, i.e. what we nowadays call the molar heat capacity $C_m$. Each of the $n$ atoms in a molecule contributes the same amount, hence the factor $n$; in this post, we consider elements like diamond, i.e. $n = 1$ (only one C atom).
+Einstein's "specific heat" here is per mole, i.e. what we nowadays call the molar heat capacity $C_m$. Each of the $n$ atoms in a molecule contributes the same amount, hence the factor $n$. In this post, we consider elements like diamond, i.e. $n = 1$ (only one C atom).
 
-This is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C_m = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
+The quote is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C_m = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
+
+Yet, the Einstein solid still doesn't give the correct low-temperature behavior, which was later explained by Debye's model in 1912. But here, we focus on Einstein's original 1907 paper. Einstein himself wrote (p. 188):
+
+> Die beiden oben genannten Schwierigkeiten werden durch die neue Auffassung [sein neues Modell] beseitigt, und ich halte es für wahrscheinlich, daß letzere sich im Prinzip bewähren wird. Daran, daß sie den Tatsachen exakt entspreche, ist natürlich nicht zu denken.
+
+> Translated: The two difficulties mentioned above are overcome by the new approach [his new model], and I consider it likely that the latter will prove itself in principle. Of course, it is unreasonable to expect that it will correspond exactly to the facts.
 
 
 ## Dulong–Petit law from the classical harmonic oscillator
