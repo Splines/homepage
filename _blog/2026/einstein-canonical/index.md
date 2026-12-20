@@ -15,7 +15,7 @@ vite_entrypoint: main.ts
 table_of_contents: true
 ---
 
-In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model for the vibrational modes in a crystal (p. 184):
+In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model (which literature afterwards called "Einstein solid") for the vibrational modes in a crystal (p. 184):
 
 > Die einfachste Vorstellung, die man sich über die Wärmebewegung in festen Körpern bilden kann, ist die, daß die einzelnen in denselben enthaltenen Atome Sinusschwingungen um Gleichgewichtslagen ausführen.
 
@@ -38,21 +38,21 @@ These model assumptions alone would still result in the Dulong–Petit law. Clas
 
 $$
 \begin{align*}
-  \cal{H} = \frac{p^2}{2m} + \frac{1}{2} m \omega^2 x^2
+  \mathcal{H} = \frac{p^2}{2m} + \frac{1}{2} m \omega^2 x^2
 \end{align*}
-$$
+$$ <eq:hamiltonian>
 
 i.e. the sum of kinetic and potential energy. Each quadratic term in the Hamiltonian carries mean energy $k_B T / 2$ according to the equiparition theorem. We can also check this with the classical partition function of one oscillator:
 
 $$
 \begin{align*}
   z_\text{classic}
-  &= \frac{1}{h} \int_{-\infty}^\infty \int_{-\infty}^\infty e^{-\beta \cal{H}(x, p)} \,\mathrm{d}x \,\mathrm{d}p
+  &= \frac{1}{h} \int_{-\infty}^\infty \int_{-\infty}^\infty e^{-\beta \mathcal{H}(x, p)} \,\mathrm{d}x \,\mathrm{d}p
   = \frac{1}{h} \sqrt{\frac{2 \pi m}{\beta}} \sqrt{\frac{2 \pi}{\beta m \omega^2}}
   = \frac{2 \pi}{h \beta \omega}
   = \frac{1}{\beta \hbar \omega}
 \end{align*}
-$$
+$$ <eq:z-classic>
 
 with $\beta \coloneqq 1 / (k_B T)$. The oscillators sit at fixed lattice sites, and are independent, so the partition function of the whole system is $Z = (z_\text{classic})^N$. For the mean energy, we then get
 
@@ -85,19 +85,103 @@ Instead, what is missing is the quantization of the energy states. Earlier in 19
 
 > Translated: It is clear from the foregoing in what sense the molecular-kinetic theory of heat must be modified in order to be made consinstent with the distribution law of blackbody radiation. For while it was previously thought that molecular motions were subject to exactly the same laws that govern the motions of bodies in our sensory world [...], we are now obliged, in the case of oscillating ions of a certain frequency that can mediate an energy exchange between matter and radiation, to assume that the number of states they are capable of assuming is smaller than that of the bodies we experience. After all, we had to assume that the mechanism of energy transfer was such that the energy of the elementary entity could take on only the values 0, $\hbar \omega$, $2 \hbar \omega$, etc.
 
-So Einstein takes the quantum part from Planck's theory of radiation. His new step is to apply it to the oscillating atoms of a solid as well. The oscillator itself stays the same as in the classical case: same Hamiltonian, same frequency $\omega$. Only its energy is now restricted to the discrete values $0, \hbar \omega, 2 \hbar \omega, \dots$, i.e. levels spaced by $\hbar \omega$ with the lowest one at zero. The zero-point energy $\hbar \omega / 2$ was not known yet in 1907 (more on that below). Here, we instead use the energy levels that quantum mechanics predicts for the harmonic oscillator:
+Einstein takes the quantum part from Planck's theory of radiation. His new step is to apply it to the oscillating atoms of a solid as well. The oscillator still has the same Hamiltonian and the same frequency $\omega$ as in the classical case, but its energy is now restricted to discrete values $0, \hbar \omega, 2 \hbar \omega, \dots$, i.e. levels spaced by $\hbar \omega$ with the lowest one at zero. The zero-point energy $\hbar \omega / 2$ was not known yet in 1907 (more on that below). Here, we instead use the energy levels that quantum mechanics predicts for the harmonic oscillator:
 
 $$
   \epsilon_n = \hbar \omega \left(\frac{1}{2} + n\right),
   \quad n = 0, 1, 2, \dots
 $$
 
+---
+
+Now how would we compute the partition function @eq:z-classic with these discrete energy levels? We have to somehow get the energy into the integrals. To do so, let's cut phase space $(x,p)$ into thin energy rings $E \le \mathcal{H}(x, p) \le E + \mathrm{d}E$ between two neighboring ellipses. See also my recent [blog post](/blog/2026/fluid-liouville#connection-to-phase-space), where I explain phase space in more detail.
+
+By $\Omega(E)$, we denote the phase-space volume with $\mathcal{H}(x, p) \le E$, i.e. the area of the ellipse in phase space that is bounded by the energy $E$. Then, the area of the ring between two neighboring ellipses is given by:
+
+$$
+\Omega(E + \mathrm{d}E) - \Omega(E)
+\approx \frac{\mathrm{d}\Omega}{\mathrm{d}E} \,\mathrm{d}E
+$$
+
+Since $\mathrm{d}E$ is small, the Boltzmann factor $e^{-\beta \mathcal{H}(x, p)}$ is approximately constant on the ring and can be replaced by its value at the lower edge $E$, namely $e^{-\beta E}$. So the ring contributes its area times $e^{-\beta E}$ to the integral, and adding up all rings gives the integral over energy:
+
+$$
+\begin{align*}
+  z_\text{classic} &= \frac{1}{h} \int_{-\infty}^\infty \int_{-\infty}^\infty e^{-\beta \mathcal{H}(x, p)} \,\mathrm{d}x \,\mathrm{d}p\\
+  &= \frac{1}{h} \int_0^\infty e^{-\beta E} \, \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E} \,\mathrm{d}E\\
+  &= \int_0^\infty g(E) \, e^{-\beta E} \,\mathrm{d}E
+\end{align*}
+$$
+
+In the last step, we introduced the density of states $g(E) := \frac{1}{h} \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E}$, i.e. the number of states per unit energy. Since every state occupies an area of $h$ in phase space, $g(E) \,\mathrm{d}E = \frac{1}{h} \frac{\mathrm{d}\Omega}{\mathrm{d}E} \,\mathrm{d}E$ counts the states in the ring between $E$ and $E + \mathrm{d}E$. The unit of $g(E)$ is $1/\text{energy}$.
+
+To plug in some concrete numbers, let's compute $\Omega(E)$ for the harmonic oscillator with semi-axes $\sqrt{2 m E}$ and $\sqrt{2 E / (m \omega^2)}$, see our Hamiltonian @eq:hamiltonian:
+
+$$
+\Omega(E) = \pi \sqrt{2 m E} \sqrt{\frac{2 E}{m \omega^2}} = \frac{2 \pi E}{\omega}
+$$
+
+Plugging this into the density of states gives
+
+$$
+\begin{align*}
+  g_\text{classic}(E) &= \frac{1}{h} \frac{2 \pi}{\omega}
+  = \frac{1}{\hbar \omega} = \text{const.} \\
+  z_\text{classic} &= \int_0^\infty g_\text{classic}(E) \, e^{-\beta E} \,\mathrm{d}E
+  = \int_0^\infty \frac{1}{\hbar \omega} \, e^{-\beta E} \,\mathrm{d}E
+  = \frac{1}{\beta \hbar \omega}
+\end{align*}
+$$
+
+Yeah, we reproduced the classical partition function @eq:z-classic 🎉. Note that the classical density of states $g_\text{classic}(E)$ is constant, so **every energy interval of width $\hbar \omega$ contains exactly one state**, spread out evenly over the interval:
+
+$$
+\begin{align*}
+  \int_{n \hbar \omega}^{(n + 1) \hbar \omega} \frac{1}{\hbar \omega} \,\mathrm{d}E = (n+1) - n = 1,
+  \quad n = 0, 1, 2, \dots
+\end{align*}
+$$ <eq:one-state-per-level>
+
+---
+
+I think this is a good point to jump over to Einstein's original paper. His equation <span class="no-ligatures">(3)</span> on p.&nbsp;181 is $\mathrm{d}W = C e^{-E / k_B T} \omega(E) \,\mathrm{d}E$ (we write $k_B$ for his $R/N$), the probability of an energy between $E$ and $E + \mathrm{d}E$. Note that $C$ is not the specific heat here, but any function of $T$. Furthermore, his $\omega(E)$ is not a frequency, but the density of states up to a constant factor. With $\omega = \text{const.}$, he gets the classical $\bar{E} = k_B T$. Finally, he puts the quantum hypothesis into a redefinition of the density of states $\omega(E)$ (p.&nbsp;182):
+
+> Hingegen halten wir an den Formeln [...] der allgemeinen molekularen Theorie der Wärme fest. Statt daß wir indessen gemäß der molekular-kinetischen Theorie $\omega = \text{konst.}$ setzen, setzen wir $\omega = 0$ für alle Werte von $E$, welche den Werten $0, \varepsilon, 2\varepsilon, 3\varepsilon$ etc. nicht außerordentlich nahe liegen.
+
+> Translated: However, we hold on to the formulas [...] of the general molecular theory of heat. But instead of setting $\omega = \text{const.}$ as in the molecular-kinetic theory, we set $\omega = 0$ for all values of $E$ that are not extremely close to the values $0, \varepsilon, 2\varepsilon, 3\varepsilon$ etc.
+
+At each allowed energy, $\omega$ gets a narrow spike, and all spikes get the same weight (p. 183). So each interval of width $\hbar \omega$ still contains one state, but instead of the state being spread out over the interval, it now sits at a single energy. For our levels, this energy is $\epsilon_n$, the middle of the $n$-th interval (Einstein's $n \varepsilon$ is its lower edge). So quantization replaces the density of states:
+
+$$
+\begin{align*}
+  g_\text{classic}(E) = \underbrace{\frac{1}{\hbar \omega}}_{\substack{\text{one state per } \hbar \omega, \\ \text{spread out}}}
+  \quad \overset{\text{(Einstein)}}{\longmapsto} \quad
+  g(E) = \underbrace{\sum_{n = 0}^\infty \delta(E - \epsilon_n)}_{\substack{\text{one state per } \hbar \omega, \\ \text{at } \epsilon_n}}
+\end{align*}
+$$
+
+Note how just like $g(E)$, the unit of the dirac delta function $\delta(E - \epsilon_n)$ is $1/\text{energy}$. Apart from the changed density, everything else stays the same and we get:
+
+$$
+\begin{align*}
+  z = \int_0^\infty g(E) \, e^{-\beta E} \,\mathrm{d}E
+    = \sum_{n = 0}^\infty \int_0^\infty \delta(E - \epsilon_n) \, e^{-\beta E} \,\mathrm{d}E
+    = \sum_{n = 0}^\infty e^{-\beta \epsilon_n}
+\end{align*}
+$$
+
+**So the sum over levels at the right-hand side is essentially the classical integral, but with a quantized density of states.** This also shows why we can't simply restrict the phase-space integral to the ellipses $\mathcal{H} = \epsilon_n$ as this would just result in $z=0$ (curves have no area). It is not enough to only say _which_ energies are allowed. We also have to say _how many states_ sit at each allowed energy. In our case, this is exactly one state per energy level, see @eq:one-state-per-level.
+
 
 ## Einstein model in the canonical ensemble
 
-### Partition function
+All we did in the above chapter was to show that taking the quantization of the energy levels into account leads to a modified density of states $g(E)$, which in turn gives rise to this partition function, we know from the canonical ensemble:
 
-In the canonical ensemble, the partition function of one oscillator is then given by:
+$$
+z = \sum_{n = 0}^\infty e^{-\beta \epsilon_n}
+$$
+
+Let's plug in the energy levels $\epsilon_n = \hbar \omega (\frac{1}{2} + n)$ into it:
 
 $$
 \begin{align*}
@@ -144,7 +228,18 @@ The first term $N \hbar \omega / 2$ is the zero-point energy, which does not dep
 
 ### Comparison with Einstein's original result
 
-Compare this with Einstein's equation <span class="no-ligatures">(7)</span> in his [paper](https://zenodo.org/records/1424081) from 1907:
+With his spiky $\omega(E)$, Einstein evaluates the mean energy on p. 183 just like we did, only without the zero-point energy. Each spike contributes its weight $A$ times the Boltzmann factor, and $A$ cancels:
+
+$$
+\begin{align*}
+  \bar{E}
+  = \frac{\int E \, e^{-\frac{N}{RT} E} \omega(E) \,\mathrm{d}E}{\int e^{-\frac{N}{RT} E} \omega(E) \,\mathrm{d}E}
+  = \frac{0 + A \varepsilon e^{-\frac{N}{RT} \varepsilon} + A \cdot 2 \varepsilon e^{-\frac{N}{RT} 2 \varepsilon} + \dots}{A + A e^{-\frac{N}{RT} \varepsilon} + A e^{-\frac{N}{RT} 2 \varepsilon} + \dots}
+  = \frac{\varepsilon}{e^{\frac{N}{RT} \varepsilon} - 1}
+\end{align*}
+$$
+
+The denominator is our sum $z$ (with levels $n \varepsilon$). Then he plugs in the quantum hypothesis for $\varepsilon$ to get his equation <span class="no-ligatures">(7)</span> in his [paper](https://zenodo.org/records/1424081) from 1907:
 
 <figure class="image clickable">
   <img src="{{'/blog/2026/einstein-canonical/einstein-equation-7.png' | relative_url }}"
@@ -302,3 +397,5 @@ We have seen how Einstein's model of a solid as a collection of independent harm
 However, the Einstein model predicts an exponential decay of the specific heat at low temperatures, which does not match experimental observations. In reality, the specific heat of solids follows a $T^3$ law at low temperatures. Einstein's model is wrong in its assumption of independent oscillators with a single frequency. In a real solid, the atoms are coupled to their neighbors, so they don't vibrate independently. Instead, they move collectively as waves through the crystal, and these waves have a whole range of frequencies.
 
 This shortcoming was later resolved by Peter Debye in 1912, who introduced the Debye model, which considers a continuous spectrum of vibrational modes (phonons) and correctly predicts the $T^3$ law at low temperatures. But that's for another blog post ;)
+
+[^delta]: Strictly speaking, $\delta(E - \epsilon_n)$ is not a function. It stands for a spike of zero width that carries exactly one state, and Einstein's spikes show what this means. Let the $n$-th spike lie in $[n \varepsilon, n \varepsilon + \alpha]$ with weight $\int \omega \,\mathrm{d}E = A$ there. On the spike, $e^{-\beta E}$ lies between $e^{-\beta (n \varepsilon + \alpha)}$ and $e^{-\beta n \varepsilon}$, so the spike contributes between $A e^{-\beta \alpha} e^{-\beta n \varepsilon}$ and $A e^{-\beta n \varepsilon}$ to the integral. Summed over all spikes (all terms are non-negative, so we may sum term by term), the integral lies between $e^{-\beta \alpha} \cdot A \sum_n e^{-\beta n \varepsilon}$ and $A \sum_n e^{-\beta n \varepsilon}$. For $\alpha \to 0$, it becomes $A \sum_n e^{-\beta n \varepsilon}$: each spike picks out the Boltzmann factor at its energy, times its weight. ($A$ cancels in $\bar{E}$.) Note also that $\delta(E - \epsilon_n)$ has the unit $1/\text{energy}$, just like $1/(\hbar \omega)$. In both cases, only the integral of $g$ over an energy interval is a number of states.
