@@ -10,16 +10,16 @@ katex:
     \dv: '\frac{\mathrm{d}#1}{\mathrm{d}#2}'
     \pdv: '\frac{\partial #1}{\partial #2}'
     \hl: '\textcolor{2f6b8a}{#1}'
-custom_css: /blog/2026/einstein-canonical/einstein-canonical.css
+custom_css: /blog/2026/einstein-solid/einstein-solid.css
 vite_entrypoint: main.ts
 table_of_contents: true
 preview_image: preview.png
 preview_image_alt: >
-  The specific heat C of the Einstein solid plotted against the temperature T: it stays near zero at low temperatures, rises steeply and levels off at the classical Dulong–Petit value.
+  The heat capacity C of the Einstein solid plotted against the temperature T: it stays near zero at low temperatures, rises steeply and levels off at the classical Dulong–Petit value.
 description: >
-  Classically, a solid's specific heat is constant. Following Einstein's 1907 paper, we quantize the vibrating atoms and see why it drops at low temperatures.
+  Classically, a solid's heat capacity is constant. Following Einstein's 1907 paper, we quantize the vibrating atoms and see why it drops at low temperatures.
 excerpt: >
-  Classically, the specific heat of a solid is constant. But not in experiments! We follow Einstein's 1907 paper, quantize the energy of vibrating atoms and derive the mean energy and specific heat of the Einstein solid to see how it drops at low temperatures.
+  Classically, the heat capacity of a solid is constant. But not in experiments! We follow Einstein's 1907 paper, quantize the energy of vibrating atoms and derive the mean energy and heat capacity of the Einstein solid to see how it drops at low temperatures.
 ai_usage: |
   My AI usage is nuanced. For blog posts about personal opinions, I don't use any AI for writing. This one here is a fact-based science article, where I used a bit more AI:
 
@@ -29,7 +29,7 @@ ai_usage: |
   - **Plots & code:** Plots and code were entirely written by LLMs in TypeScript and Python, based on my ideas of what these plots should show. I then refined them via more instructions à la "Add more padding above the y-label such that it doesn't touch the top edge of its surrounding container" (well yes, I could have just changed the constant myself in the code; what has programming come to 😅)
 ---
 
-In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model (later called the "Einstein solid") for the vibrational modes in a crystal (p.&nbsp;184):
+In 1907, Albert Einstein published the paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081) (and his [corrections](https://zenodo.org/records/1424089)), where he introduced a model (later called the "Einstein solid") for the vibrational modes in a crystal (p.&nbsp;184):
 
 > Die einfachste Vorstellung, die man sich über die Wärmebewegung in festen Körpern bilden kann, ist die, daß die einzelnen in denselben enthaltenen Atome Sinusschwingungen um Gleichgewichtslagen ausführen.
 
@@ -41,7 +41,9 @@ Furthermore (p.&nbsp;185, $n$ is the number of atoms per molecule):
 
 > Translated: If we regard the carriers of heat in solids as periodically oscillating entities [...], then, according to Planck’s theory of radiation, we cannot expect the specific heat to always have the value $5.94\,n$.
 
-This is to be understood as a critique of the Dulong–Petit law, which states that the specific heat of a solid per mole of atoms is $C_m = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein gets $5.94$ instead of $5.96$ because the gas constant $R$ was not known as precisely back then). But in experiments, the specific heat of solids was observed to decrease at low temperatures. **With Einstein's model, we find a temperature dependence of the specific heat and recover the Dulong–Petit law in the high-temperature limit**.
+Einstein's "specific heat" here is per mole, i.e. what we nowadays call the molar heat capacity $C_m$. Each of the $n$ atoms in a molecule contributes the same amount, hence the factor $n$; in this post, we consider elements like diamond, i.e. $n = 1$ (only one C atom).
+
+This is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C_m = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
 
 
 ## Dulong–Petit law from the classical harmonic oscillator
@@ -88,7 +90,7 @@ $$
 \end{align*}
 $$
 
-which is the Dulong–Petit law. In this classical model, the specific heat is independent of temperature and does not drop at low temperatures.
+which is the Dulong–Petit law. In this classical model, the heat capacity is independent of temperature and does not drop at low temperatures.
 
 
 ## Einstein model: harmonic oscillator + quantization
@@ -158,7 +160,7 @@ $$ <eq:one-state-per-level>
 
 ---
 
-I think this is a good point to jump over to Einstein's original paper. His equation <span class="no-ligatures">(3)</span> on p.&nbsp;181 is $\mathrm{d}W = C e^{-E / k_B T} \omega(E) \,\mathrm{d}E$ (we write $k_B$ for his $R/N$), the probability of an energy between $E$ and $E + \mathrm{d}E$. Note that $C$ is not the specific heat here, but any function of $T$. Furthermore, his $\omega(E)$ is not a frequency, but the density of states up to a constant factor. With $\omega = \text{const.}$, he gets the classical $\bar{E} = k_B T$. Finally, he puts the quantum hypothesis into a redefinition of the density of states $\omega(E)$ (p.&nbsp;182):
+I think this is a good point to jump over to Einstein's original paper. His equation <span class="no-ligatures">(3)</span> on p.&nbsp;181 is $\mathrm{d}W = C e^{-E / k_B T} \omega(E) \,\mathrm{d}E$ (we write $k_B$ for his $R/N$), the probability of an energy between $E$ and $E + \mathrm{d}E$. Note that $C$ is not the heat capacity here, but any function of $T$. Furthermore, his $\omega(E)$ is not a frequency, but the density of states up to a constant factor. With $\omega = \text{const.}$, he gets the classical $\bar{E} = k_B T$. Finally, he puts the quantum hypothesis into a redefinition of the density of states $\omega(E)$ (p.&nbsp;182):
 
 > Hingegen halten wir an den Formeln [...] der allgemeinen molekularen Theorie der Wärme fest. Statt daß wir indessen gemäß der molekular-kinetischen Theorie $\omega = \text{konst.}$ setzen, setzen wir $\omega = 0$ für alle Werte von $E$, welche den Werten $0, \varepsilon, 2\varepsilon, 3\varepsilon$ etc. nicht außerordentlich nahe liegen.
 
@@ -246,7 +248,7 @@ The first term $N \hbar \omega / 2$ is the zero-point energy, which does not dep
 With his spiky $\omega(E)$, Einstein evaluates the mean energy on p.&nbsp;183 just like we did, only without the zero-point energy. Plugging in the quantum hypothesis, he gets equation <span class="no-ligatures">(7)</span>:
 
 <figure class="image clickable">
-  <img src="{{'/blog/2026/einstein-canonical/einstein-equation-7.png' | relative_url }}"
+  <img src="{{'/blog/2026/einstein-solid/einstein-equation-7.png' | relative_url }}"
        alt="Excerpt from Einstein's 1907 paper: 'Setzt man noch ε = (R/N) β ν (gemäß der Quantenhypothese), so erhält man hieraus: (7) Ē = (R/N) β ν / (e^(βν/T) − 1)'" />
 </figure>
 
@@ -269,7 +271,7 @@ $$
 \end{align*}
 $$
 
-This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n + \tfrac{1}{2}) \hbar \omega$ only became established in 1925 with the new quantum mechanics by Heisenberg. Luckily, the zero-point energy is just a constant shift of the energy levels, so it does not affect the specific heat $C = \pdv{E}{T}$, and Einstein's 1907 results remain valid.
+This zero-point energy was simply not known in 1907, when Einstein used Planck's energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n + \tfrac{1}{2}) \hbar \omega$ only became established in 1925 with the new quantum mechanics by Heisenberg. Luckily, the zero-point energy is just a constant shift of the energy levels, so it does not affect the heat capacity $C = \pdv{E}{T}$, and Einstein's 1907 results remain valid.
 
 
 ## Energy $E$ for low and high $T$
@@ -347,9 +349,9 @@ So in the Einstein model, $E \approx N k_B T$ for high temperatures. Luckily, th
 <figure class="ec-plot" data-plot="energy" aria-label="Plot of the mean energy E over N hbar omega against k_B T over hbar omega. The Einstein curve starts at the zero-point energy 1/2 at low temperatures and approaches the classical line E = N k_B T at high temperatures."></figure>
 
 
-## Specific heat
+## Heat capacity
 
-Last, but not least, we can compute the specific heat $C = \pdv{E}{T}$ from the mean energy @eq:energy:
+Last, but not least, we can compute the heat capacity $C = \pdv{E}{T}$ from the mean energy @eq:energy:
 
 $$
 \begin{align*}
@@ -370,7 +372,7 @@ $$
 
 Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (Einstein's $\beta \nu$). It has the dimension of a temperature, so $C / (N k_B)$ only depends on the dimensionless ratio $\theta / T$.
 
-Now on to the temperature limits. With $x = \beta \hbar \omega = \theta / T$ from before, the specific heat reads $C = N k_B \, x^2 e^x / (e^x - 1)^2$. For **low temperatures** $T \to 0$, we have $x \to \infty$, so the $1$ in $e^x - 1$ becomes negligible:
+Now on to the temperature limits. With $x = \beta \hbar \omega = \theta / T$ from before, the heat capacity reads $C = N k_B \, x^2 e^x / (e^x - 1)^2$. For **low temperatures** $T \to 0$, we have $x \to \infty$, so the $1$ in $e^x - 1$ becomes negligible:
 
 $$
 \begin{align*}
@@ -397,20 +399,20 @@ $$
 
 So at low temperatures, $C \approx N k_B (\theta / T)^2 e^{-\theta / T}$ decays exponentially. For high temperatures, we recover the Dulong–Petit law $C = 3 N_A k_B$ for $N = 3 N_A$.
 
-<figure class="ec-plot" data-plot="heat" aria-label="Plot of the specific heat C over N k_B against T over theta. The Einstein curve is zero at T = 0, rises steeply around T of about theta / 4 and approaches the classical value C = N k_B at high temperatures."></figure>
+<figure class="ec-plot" data-plot="heat" aria-label="Plot of the heat capacity C over N k_B against T over theta. The Einstein curve is zero at T = 0, rises steeply around T of about theta / 4 and approaches the classical value C = N k_B at high temperatures."></figure>
 
-Compare this with Einstein's original figure from his [paper](https://zenodo.org/records/1424081). C'mon Einstein, you could have included some axis labels! The horizontal axis is $T / \theta$ in our notation. The vertical axis is the molar specific heat in $\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K})$, so it approaches $3R \approx 5.96$ at high temperatures. The dashed line is his equation <span class="no-ligatures">(8)</span>, the circles are measurements on diamond by H. F. Weber.
+Compare this with Einstein's original figure from his [paper](https://zenodo.org/records/1424081). C'mon Einstein, you could have included some axis labels! The horizontal axis is $T / \theta$ in our notation. The vertical axis is the molar heat capacity in $\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K})$, so it approaches $3R \approx 5.96$ at high temperatures. The dashed line is his equation <span class="no-ligatures">(8)</span>, the circles are measurements on diamond by H. F. Weber.
 
 <figure class="image clickable text-width">
-  <img src="{{'/blog/2026/einstein-canonical/einstein-specific-heat.png' | relative_url }}"
-       alt="Einstein's 1907 figure: molar specific heat of diamond (vertical axis, 0 to 6 cal per mol and kelvin) against T over theta (in our notation, horizontal axis, 0 to 1). A dashed theoretical curve rises from zero near 0.1, passes about 2.7 at 0.3 and levels off towards 6. Circles mark measured values that follow the curve closely." />
+  <img src="{{'/blog/2026/einstein-solid/einstein-heat-capacity.png' | relative_url }}"
+       alt="Einstein's 1907 figure: molar heat capacity of diamond (vertical axis, 0 to 6 cal per mol and kelvin) against T over theta (in our notation, horizontal axis, 0 to 1). A dashed theoretical curve rises from zero near 0.1, passes about 2.7 at 0.3 and levels off towards 6. Circles mark measured values that follow the curve closely." />
 </figure>
 
 
 ## Outlook
 
-We have seen how Einstein's model of a solid as a collection of independent harmonic oscillators and the quantization of their energy states leads to a temperature-dependent specific heat that agrees with the Dulong–Petit law at high temperatures and vanishes at low temperatures. This was a significant step in understanding the thermal properties of solids.
+We have seen how Einstein's model of a solid as a collection of independent harmonic oscillators and the quantization of their energy states leads to a temperature-dependent heat capacity that agrees with the Dulong–Petit law at high temperatures and vanishes at low temperatures. This was a significant step in understanding the thermal properties of solids.
 
-However, the Einstein model predicts an exponential decay of the specific heat at low temperatures, which does not match experimental observations. In reality, the lattice specific heat of solids follows a $T^3$ law at low temperatures. Einstein's model is wrong in its assumption of independent oscillators with a single frequency. In a real solid, the atoms are coupled to their neighbors, so they don't vibrate independently. Instead, they move collectively as waves through the crystal, and these waves have a whole range of frequencies.
+However, the Einstein model predicts an exponential decay of the heat capacity at low temperatures, which does not match experimental observations. In reality, the lattice heat capacity of solids follows a $T^3$ law at low temperatures. Einstein's model is wrong in its assumption of independent oscillators with a single frequency. In a real solid, the atoms are coupled to their neighbors, so they don't vibrate independently. Instead, they move collectively as waves through the crystal, and these waves have a whole range of frequencies.
 
 This shortcoming was later resolved by Peter Debye in 1912, who introduced the Debye model, which considers a continuous spectrum of vibrational modes (phonons) and correctly predicts the $T^3$ law at low temperatures. But that's for another blog post ;)

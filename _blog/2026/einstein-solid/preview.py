@@ -1,10 +1,10 @@
-"""Renders the social media preview image: the specific heat of the Einstein solid.
+"""Renders the social media preview image: the heat capacity of the Einstein solid.
 
 uv pip install numpy matplotlib pillow
-uv run _blog/2026/einstein-canonical/preview.py
+uv run _blog/2026/einstein-solid/preview.py
 
 or, without installing anything into the environment:
-uv run --no-project --with numpy --with matplotlib --with pillow _blog/2026/einstein-canonical/preview.py
+uv run --no-project --with numpy --with matplotlib --with pillow _blog/2026/einstein-solid/preview.py
 """
 
 from pathlib import Path
@@ -28,7 +28,7 @@ for name in [
 ]:
     font_manager.fontManager.addfont(str(FONTS / name))
 
-# Palette (as in einstein-canonical.css)
+# Palette (as in einstein-solid.css)
 PAPER = "#fffdf9"
 INK = "#2b231d"
 ACCENT = "#88593a"
@@ -54,7 +54,7 @@ TEXT_TOP = 245
 TEXT_GAP = 8  # between title, subtitle and site name
 
 
-def specific_heat(t: np.ndarray) -> np.ndarray:
+def heat_capacity(t: np.ndarray) -> np.ndarray:
     """C / N k_B of the Einstein solid with t = T / θ."""
     u = 1 / t
     return u**2 * np.exp(-u) / np.expm1(-u) ** 2
@@ -91,7 +91,7 @@ def main() -> None:
     t = np.linspace(1e-3, T_MAX, 1000)
     ax.plot(
         x0 + sx * t,
-        y0 + C_HEIGHT * specific_heat(t),
+        y0 + C_HEIGHT * heat_capacity(t),
         color=CURVE,
         linewidth=5,
         solid_capstyle="round",
@@ -103,7 +103,7 @@ def main() -> None:
     blocks = [
         dict(s="Einstein solid", fontsize=44, fontweight="semibold", color=INK),
         dict(
-            s="How quantized oscillators explain\nthe specific heat of solids",
+            s="How quantized oscillators explain\nthe heat capacity of solids",
             fontsize=26,
             fontweight="semibold",
             color=INK,
