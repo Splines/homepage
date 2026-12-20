@@ -16,9 +16,13 @@ table_of_contents: true
 preview_image: preview.png
 preview_image_alt: >
   The specific heat C of the Einstein solid plotted against the temperature T: it stays near zero at low temperatures, rises steeply and levels off at the classical Dulong–Petit value.
+description: >
+  Classically, the specific heat of a solid is constant. We follow Einstein's 1907 paper, quantize the vibrating atoms and see why the specific heat drops at low temperatures.
+excerpt: >
+  Classically, the specific heat of a solid is constant. But not in experiments! We follow Einstein's 1907 paper, quantize the energy of vibrating atoms and derive the mean energy and specific heat of the Einstein solid to see how it drops at low temperatures.
 ---
 
-In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model (which literature afterwards called "Einstein solid") for the vibrational modes in a crystal (p. 184):
+In 1907, Albert Einstein published his paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081), where he introduced a model (which literature called "Einstein solid" afterwards) for the vibrational modes in a crystal (p. 184):
 
 > Die einfachste Vorstellung, die man sich über die Wärmebewegung in festen Körpern bilden kann, ist die, daß die einzelnen in denselben enthaltenen Atome Sinusschwingungen um Gleichgewichtslagen ausführen.
 
