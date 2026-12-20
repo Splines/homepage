@@ -55,8 +55,10 @@
   opacity: 0.9;
 }
 
+/* Tick numbers in KaTeX's upright font, to match the math in the labels. */
 .ec-tick {
-  font-size: 14px;
+  font-family: KaTeX_Main, serif;
+  font-size: 15px;
   fill: #8a7764;
 }
 
