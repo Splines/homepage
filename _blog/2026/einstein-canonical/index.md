@@ -389,6 +389,13 @@ $$
 
 <figure class="ec-plot" data-plot="heat" aria-label="Plot of the specific heat C over N k_B against T over theta. The Einstein curve is zero at T = 0, rises steeply around T of about theta / 4 and approaches the classical value C = N k_B at high temperatures."></figure>
 
+Compare this with Einstein's original figure from his [paper](https://zenodo.org/records/1424081). C'mon Einstein, you could have included some axes labels! The horizontal axis is $T / \theta$ in our notation. The vertical axis is the molar specific heat in $\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K})$, so it approaches $3R \approx 5.96$ at high temperatures. The dashed line is his equation <span class="no-ligatures">(8)</span>, the circles are measurements on diamond by H. F. Weber.
+
+<figure class="image clickable text-width">
+  <img src="{{'/blog/2026/einstein-canonical/einstein-specific-heat.png' | relative_url }}"
+       alt="Einstein's 1907 figure: molar specific heat of diamond (vertical axis, 0 to 6 cal per mol and kelvin) against T over theta (in our notation, horizontal axis, 0 to 1). A dashed theoretical curve rises from zero near 0.1, passes about 2.7 at 0.3 and levels off towards 6. Circles mark measured values that follow the curve closely." />
+</figure>
+
 
 ## Outlook
 
