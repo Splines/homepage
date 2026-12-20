@@ -43,7 +43,7 @@ Furthermore (p.&nbsp;185, $n$ is the number of atoms per molecule):
 
 Einstein's "specific heat" here is per mole, i.e. what we nowadays call the molar heat capacity. Each of the $n$ atoms in a molecule contributes the same amount, hence the factor $n$. In this post, we consider elements like diamond, i.e. $n = 1$. Furthermore, we denote by $C$ the heat capacity of the whole system (all oscillators together). It is the same as the molar heat capacity $C_m$ since we always look at one mole of atoms[^molar].
 
-The quote is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures, in violation of the Dulong–Petit law. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
+The quote is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures (for stiff solids like diamond, this already happens at room temperature), in violation of the Dulong–Petit law. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
 
 Yet, the Einstein solid still doesn't give the correct low-temperature behavior, which was later explained by Debye's model in 1912. But here, we focus on Einstein's original 1907 paper. Einstein himself wrote (p. 188):
 
@@ -54,7 +54,7 @@ Yet, the Einstein solid still doesn't give the correct low-temperature behavior,
 
 ## Dulong–Petit law from the classical harmonic oscillator
 
-In Einstein's model, each atom in the crystal vibrates with one fixed frequency $\omega$ around its equilibrium position in all three spatial dimensions. That is, we consider one mole of the solid as a collection of $N = 3 N_A$ independent harmonic oscillators, each vibrating with the same frequency $\omega$ (one harmonic oscillator for each spatial dimension per atom).
+In Einstein's model, each atom in the crystal vibrates with one fixed frequency $\omega$ around its equilibrium position in all three spatial dimensions. That is, we consider one mole of the solid as a collection of $N = 3 N_A$ independent harmonic oscillators, each vibrating with the same frequency $\omega$ (one harmonic oscillator for each spatial dimension per atom). This is a strong simplification: in a real crystal, neighboring atoms are coupled and vibrate with many different frequencies (see the outlook).
 
 These model assumptions alone would still result in the Dulong–Petit law. Classically, the Hamiltonian for the 1D oscillator is given by
 
@@ -252,7 +252,7 @@ $$
 \end{align*}
 $$ <eq:energy>
 
-The first term $N \hbar \omega / 2$ is the zero-point energy, which does not depend on temperature $T$. The second term counts the excited quanta: $\bar{n}$ is their mean number per oscillator, the so-called mean occupation number. It is the Bose-Einstein distribution $1 / (e^{\beta (\epsilon - \mu)} - 1)$ evaluated at the quantum energy $\epsilon = \hbar \omega$ with chemical potential $\mu = 0$ (number of quanta not conserved). It depends on temperature via $\beta = 1 / (k_B T)$.
+The first term $N \hbar \omega / 2$ is the zero-point energy, which does not depend on temperature $T$. The second term counts the excited quanta: $\bar{n}$ is their mean number per oscillator, the so-called mean occupation number. It is the Bose–Einstein distribution $1 / (e^{\beta (\epsilon - \mu)} - 1)$ evaluated at the quantum energy $\epsilon = \hbar \omega$ with chemical potential $\mu = 0$ (number of quanta not conserved). It depends on temperature via $\beta = 1 / (k_B T)$.
 
 ### Comparison with Einstein's original result
 
