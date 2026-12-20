@@ -252,7 +252,7 @@ $$
 \end{align*}
 $$ <eq:energy>
 
-The first term $N \hbar \omega / 2$ is the zero-point energy, which does not depend on temperature $T$. The second term counts the excited quanta: $\bar{n}$ is their mean number per oscillator. It depends on temperature via $\beta = 1 / (k_B T)$.
+The first term $N \hbar \omega / 2$ is the zero-point energy, which does not depend on temperature $T$. The second term counts the excited quanta: $\bar{n}$ is their mean number per oscillator, the so-called mean occupation number. It is the Bose-Einstein distribution $1 / (e^{\beta (\epsilon - \mu)} - 1)$ evaluated at the quantum energy $\epsilon = \hbar \omega$ with chemical potential $\mu = 0$ (number of quanta not conserved). It depends on temperature via $\beta = 1 / (k_B T)$.
 
 ### Comparison with Einstein's original result
 
