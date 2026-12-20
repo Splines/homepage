@@ -256,7 +256,7 @@ The first term $N \hbar \omega / 2$ is the zero-point energy, which does not dep
 
 ### Comparison with Einstein's original result
 
-With his spiky $\omega(E)$, Einstein evaluates the mean energy on p.&nbsp;183 just like we did, only without the zero-point energy. Plugging in the quantum hypothesis, he gets equation <span class="no-ligatures">(7)</span>:
+With his comb of spikes in $\omega(E)$, Einstein evaluates the mean energy on p.&nbsp;183 just like we did, only without the zero-point energy. Plugging in the quantum hypothesis, he arrives at equation <span class="no-ligatures">(7)</span>:
 
 > [!de]
 >
