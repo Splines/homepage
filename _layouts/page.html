@@ -74,6 +74,9 @@
   <script defer src="{{ '/assets/js/image-modal.js' | relative_url }}"></script>
   {% vite_typescript_tag ref-preview %}
   {% vite_typescript_tag footnotes %}
+  {% if page.translated_quotes %}
+  {% vite_typescript_tag translated-quotes %}
+  {% endif %}
   {% vite_typescript_tag comments %}
 
   {% if page.table_of_contents %}
