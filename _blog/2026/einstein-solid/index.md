@@ -383,7 +383,7 @@ C = \pdv{E}{T}
 \end{align*}
 $$
 
-Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (Einstein's $\beta_E \nu$). It has the dimension of a temperature, so $C / (N k_B)$ only depends on the dimensionless ratio $\theta / T$.
+Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (Einstein's $\beta_E \nu$). It has the dimension of a temperature, so $C / (N k_B)$ only depends on the dimensionless ratio $\theta / T$. Since $\theta \sim \omega$, the oscillation frequency determines this characteristic temperature scale.
 
 Now on to the temperature limits. With $x = \beta \hbar \omega = \theta / T$ from before, the heat capacity reads $C = N k_B \, x^2 e^x / (e^x - 1)^2$. For **low temperatures** $T \to 0$, we have $x \to \infty$, so the $1$ in $e^x - 1$ becomes negligible:
 
@@ -410,7 +410,7 @@ C &= N k_B \frac{x^2 e^x}{(e^x - 1)^2}
 \end{align*}
 $$
 
-So at low temperatures, $C \approx N k_B (\theta / T)^2 e^{-\theta / T}$ decays exponentially. For high temperatures, we recover the Dulong–Petit law $C = 3 N_A k_B$ for $N = 3 N_A$.
+So at low temperatures, $C \approx N k_B (\theta / T)^2 e^{-\theta / T}$ decays exponentially. For high temperatures (classical limit), we recover the Dulong–Petit law $C = 3 N_A k_B$ for $N = 3 N_A$.
 
 <figure class="ec-plot" data-plot="heat" aria-label="Plot of the heat capacity C over N k_B against T over theta. The Einstein curve is zero at T = 0, rises steeply around T of about theta / 4 and approaches the classical value C = N k_B at high temperatures."></figure>
 
