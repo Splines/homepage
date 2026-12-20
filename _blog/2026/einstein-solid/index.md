@@ -29,7 +29,7 @@ ai_usage: |
   - **Plots & code:** Plots and code were entirely written by LLMs in TypeScript and Python, based on my ideas of what these plots should show. I then refined them via more instructions à la "Add more padding above the y-label such that it doesn't touch the top edge of its surrounding container" (well yes, I could have just changed the constant myself in the code; what has programming come to 😅)
 ---
 
-In 1907, Albert Einstein published the paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081) (and his [corrections](https://zenodo.org/records/1424089)), where he introduced a model (later called the "Einstein solid") for the vibrational modes in a crystal (p.&nbsp;184):
+In November 1906, Albert Einstein submitted the paper ["Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"](https://zenodo.org/records/1424081) (and later his [corrections](https://zenodo.org/records/1424089)), where he introduced a model (later called the "Einstein solid") for the vibrational modes in a crystal (p.&nbsp;184):
 
 > [!de] Die einfachste Vorstellung, die man sich über die Wärmebewegung in festen Körpern bilden kann, ist die, daß die einzelnen in denselben enthaltenen Atome Sinusschwingungen um Gleichgewichtslagen ausführen.
 >
@@ -118,7 +118,7 @@ $$
 
 ---
 
-Now how would we compute the partition function @eq:z-classic with these discrete energy levels? We have to somehow get the energy into the integrals. To do so, let's cut phase space $(x,p)$ into thin energy rings $E \le \mathcal{H}(x, p) \le E + \mathrm{d}E$ between two neighboring ellipses. See also my recent [blog post](/blog/2026/fluid-liouville#connection-to-phase-space), where I explain phase space in more detail.
+Now how would we compute the partition function @eq:z-classic with these discrete energy levels? We have to somehow get the energy into the integrals. To do so, let's divide phase space $(x,p)$ into thin energy rings $E \le \mathcal{H}(x, p) \le E + \mathrm{d}E$ between two neighboring ellipses. See also my recent [blog post](/blog/2026/fluid-liouville#connection-to-phase-space), where I explain phase space in more detail.
 
 By $\Omega(E)$, we denote the phase-space volume with $\mathcal{H}(x, p) \le E$, i.e. the area of the ellipse in phase space that is bounded by the energy $E$. Then, the area of the ring between two neighboring ellipses is given by:
 
@@ -137,7 +137,7 @@ $$
 \end{align*}
 $$
 
-In the last step, we introduced the density of states $g(E) \coloneqq \frac{1}{h} \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E}$, i.e. the number of states per unit energy. Since every state occupies an area of $h$ in phase space[^semiclassical], $g(E) \,\mathrm{d}E = \frac{1}{h} \frac{\mathrm{d}\Omega}{\mathrm{d}E} \,\mathrm{d}E$ counts the states in the ring between $E$ and $E + \mathrm{d}E$. The unit of $g(E)$ is $1/\text{energy}$.
+In the last step, we introduced the density of states $g(E) \coloneqq \frac{1}{h} \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E}$, i.e. the number of states per unit energy. Since every state occupies an area of $h$ in phase space[^semiclassical], $g(E) \,\mathrm{d}E = \frac{1}{h} \frac{\mathrm{d}\Omega}{\mathrm{d}E} \,\mathrm{d}E$ counts the states in the ring between $E$ and $E + \mathrm{d}E$. The unit of $g(E)$ is $1/\text{energy}$. Note that $g(E)$ is the density of states of a single oscillator, not of the whole crystal (the latter follows from $Z = z^N$).
 
 To plug in some concrete numbers, let's compute $\Omega(E)$ for the harmonic oscillator, an ellipse with semi-axes $\sqrt{2 m E}$ (in $p$) and $\sqrt{2 E / (m \omega^2)}$ (in $x$), see our Hamiltonian @eq:hamiltonian:
 
@@ -157,7 +157,7 @@ $$
 \end{align*}
 $$
 
-Yay, we reproduced the classical partition function @eq:z-classic 🎉. Note that the classical density of states $g_\text{classic}(E)$ is constant, so **every energy interval of width $\hbar \omega$ contains exactly one state**, spread out evenly over the interval:
+Yay, we reproduced the classical partition function @eq:z-classic 🎉. Note that the classical density of states $g_\text{classic}(E)$ is constant, so **every energy interval of width $\hbar \omega$ carries a total weight of exactly one state**, spread out evenly over the interval:
 
 $$
 \begin{align*}
@@ -174,12 +174,14 @@ I think this is a good point to jump over to Einstein's original paper. His equa
 >
 > [!en] However, we hold on to the formulas [...] of the general molecular theory of heat. But instead of setting $\omega = \text{const.}$ as in the molecular-kinetic theory, we set $\omega = 0$ for all values of $E$ that are not extremely close to the values $0, \varepsilon, 2\varepsilon, 3\varepsilon$ etc.
 
-At each allowed energy, $\omega$ gets a narrow spike, and all spikes get the same weight (p.&nbsp;183). So each interval of width $\hbar \omega$ still contains one state, but instead of the state being spread out over the interval, it now sits at a single energy. For our levels, this energy is $\epsilon_n$, the middle of the $n$-th interval (Einstein's $n \varepsilon$ is its lower edge). So quantization replaces the density of states:
+At each allowed energy, $\omega$ gets a narrow spike, and all spikes get the same weight (p.&nbsp;183). Einstein sets $\omega$ to be nonzero only between $n \varepsilon$ and $n \varepsilon + \alpha$, where $\alpha$ is infinitely small compared to $\varepsilon$. So each interval of width $\hbar \omega$ still contains one state, but instead of the state being spread out over the interval, it now sits at a single energy. For our levels, this energy is $\epsilon_n$ in the middle of the $n$-th interval (Einstein's $n \varepsilon$ sits at the lower edge due to the missing zero-point energy).
+
+Today, we write such spikes as Dirac delta distributions, but when Einstein published his paper in 1907, Dirac was only 4 years old (he introduced the delta function in 1927). We use the Dirac delta here for convenience. Quantization thus replaces the density of states:
 
 $$
 \begin{align*}
   g_\text{classic}(E) = \underbrace{\frac{1}{\hbar \omega}}_{\substack{\text{one state per } \hbar \omega, \\ \text{spread out}}}
-  \quad \overset{\text{(Einstein)}}{\longmapsto} \quad
+  \quad \overset{\text{(quantization)}}{\longmapsto} \quad
   g(E) = \underbrace{\sum_{n = 0}^\infty \delta(E - \epsilon_n)}_{\substack{\text{one state per } \hbar \omega, \\ \text{at } \epsilon_n}}
 \end{align*}
 $$
