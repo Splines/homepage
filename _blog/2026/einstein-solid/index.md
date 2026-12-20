@@ -41,7 +41,7 @@ Furthermore (p.&nbsp;185, $n$ is the number of atoms per molecule):
 >
 > [!en] If we regard the carriers of heat in solids as periodically oscillating entities [...], then, according to Planck’s theory of radiation, we cannot expect the specific heat to always have the value $5.94\,n$.
 
-Einstein's "specific heat" here is per mole, i.e. what we nowadays call the molar heat capacity, denoted by $C$ in this post. Each of the $n$ atoms in a molecule contributes the same amount, hence the factor $n$. In this post, we consider elements like diamond, i.e. $n = 1$ (only one C atom).
+Einstein's "specific heat" here is per mole, i.e. what we nowadays call the molar heat capacity. Each of the $n$ atoms in a molecule contributes the same amount, hence the factor $n$. In this post, we consider elements like diamond, i.e. $n = 1$. Furthermore, we denote by $C$ the heat capacity of the whole system (all oscillators together). It is the same as the molar heat capacity $C_m$ since we always look at one mole of atoms[^molar].
 
 The quote is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures, in violation of the Dulong–Petit law. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
 
@@ -90,7 +90,7 @@ $$
 \end{align*}
 $$ <eq:energy-classic>
 
-This is exactly the equipartition result. With $N = 3 N_A$, we have $E = 3 N_A k_B T$, and thus for the heat capacity
+This is exactly the equipartition result. For one mole of atoms, i.e. $N = 3 N_A$, we have $E = 3 N_A k_B T$, and thus for the (molar) heat capacity of the whole system
 
 $$
 \begin{align*}
@@ -429,5 +429,8 @@ We have seen how Einstein's model of a solid as a collection of independent harm
 However, the Einstein model predicts an exponential decay of the heat capacity at low temperatures, which does not match experimental observations. In reality, the lattice heat capacity of solids follows a $T^3$ law at low temperatures. Einstein's model is wrong in its assumption of independent oscillators with a single frequency. In a real solid, the atoms are coupled to their neighbors, so they don't vibrate independently. Instead, they move collectively as waves through the crystal, and these waves have a whole range of frequencies.
 
 This shortcoming was later resolved by Peter Debye in 1912, who introduced the Debye model, which considers a continuous spectrum of vibrational modes (phonons) and correctly predicts the $T^3$ law at low temperatures. But that's for another blog post ;)
+
+
+[^molar]: The heat capacity $C = \partial E / \partial T$ of a system grows with the amount of material, e.g. for 42 moles, you get 42 times the heat capacity of one mole. To compare materials, one divides by the number of moles $n_\text{mol}$, which gives the molar heat capacity $C_m \coloneqq C / n_\text{mol}$. For exactly one mole, $C$ and $C_m$ are the same. So setting $n_\text{mol} = 1$ is just a convenient choice to simplify the notation.
 
 [^semiclassical]: This is a semiclassical argument where we count one state per phase-space area $h$. A quantum state is not sharply bounded in phase space, but rather smeared out (uncertainty principle). This means every state accounts for an area of $h$ only on average, i.e. when counting many states. For the harmonic oscillator, this is even exact in the sense that each ring between $\mathcal{H} = n \hbar \omega$ and $\mathcal{H} = (n + 1) \hbar \omega$ has an area of exactly $\Omega((n + 1) \hbar \omega) - \Omega(n \hbar \omega) = 2 \pi \hbar = h$ (with $\Omega(E) = 2 \pi E / \omega$) and contains exactly one energy level $\epsilon_n$.
