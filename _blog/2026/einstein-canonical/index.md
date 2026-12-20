@@ -348,7 +348,7 @@ $$
 \begin{align*}
 C = \pdv{E}{T}
   &= \partial_T
-    \left(N \hbar \omega \left(\frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} - 1}\right)\right)\\
+    \left\{N \hbar \omega \left(\frac{1}{2} + \frac{1}{e^{\beta \hbar \omega} - 1}\right)\right\}\\
   &= N \hbar \omega \, \partial_\beta
     \left(\frac{1}{e^{\beta \hbar \omega} - 1}\right) \, \pdv{\beta}{T} \\
   &= -\frac{N \hbar \omega}{k_B T^2} \, \partial_\beta
@@ -363,19 +363,32 @@ $$
 
 Cf. Einstein's equation <span class="no-ligatures">(8)</span> in his [paper](https://zenodo.org/records/1424081). The quantity $\theta \coloneqq \hbar \omega / k_B$ is called the Einstein temperature (Einstein's $\beta \nu$). It has the dimension of a temperature, so $C / (N k_B)$ only depends on the dimensionless ratio $\theta / T$.
 
-For the temperature limits, let's just work with the previous results for the mean energy $E$ (to leading order):
+Now onto the temperature limits. With $x = \beta \hbar \omega = \theta / T$ from before, the specific heat reads $C = N k_B \, x^2 e^x / (e^x - 1)^2$. For **low temperatures** $T \to 0$, we have $x \to \infty$, so the $1$ in $e^x - 1$ becomes negligible:
 
 $$
-\begin{aligned}
-T \to 0
-&\quad \implies \quad E \to \frac{N \hbar \omega}{2}
-&&\quad \implies \quad C = \pdv{E}{T} \to 0\\[0.8em]
-%
-T \to \infty
-&\quad \implies \quad E \to N k_B T
-&&\quad \implies \quad C = \pdv{E}{T} \to N k_B
-\end{aligned}
+\begin{align*}
+C \approx N k_B \frac{x^2 e^x}{(e^x)^2}
+= N k_B \, x^2 e^{-x}
+\to 0
+\end{align*}
 $$
+
+since $e^{-x}$ decays faster than any power of $x$ grows.
+
+For **high temperatures** $T \to \infty$, we have $x \to 0$, so we use the same Taylor expansion $e^x = 1 + x + \mathcal{O}(x^2)$ as for the energy $E$:
+
+$$
+\begin{align*}
+C &= N k_B \frac{x^2 e^x}{(e^x - 1)^2}
+  = N k_B \frac{x^2 \bigl(1 + \mathcal{O}(x)\bigr)}{\bigl(x + \mathcal{O}(x^2)\bigr)^2} \\
+  &\explain{\text{factor out } x \text{ in the denominator: } x + \mathcal{O}(x^2) = x \bigl(1 + \mathcal{O}(x)\bigr)} \\
+  &= N k_B \frac{x^2 \bigl(1 + \mathcal{O}(x)\bigr)}{x^2 \bigl(1 + \mathcal{O}(x)\bigr)^2}
+  = N k_B \frac{1 + \mathcal{O}(x)}{\bigl(1 + \mathcal{O}(x)\bigr)^2}
+  \to N k_B
+\end{align*}
+$$
+
+So at low temperatures, $C \approx N k_B (\theta / T)^2 e^{-\theta / T}$ decays exponentially. For high temperatures, we recover the Dulong–Petit law $C = 3 N_A k_B$ for $N = 3 N_A$.
 
 <figure class="ec-plot" data-plot="heat" aria-label="Plot of the specific heat C over N k_B against T over theta. The Einstein curve is zero at T = 0, rises steeply around T of about theta / 4 and approaches the classical value C = N k_B at high temperatures."></figure>
 
