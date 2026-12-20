@@ -236,18 +236,7 @@ The first term $N \hbar \omega / 2$ is the zero-point energy, which does not dep
 
 ### Comparison with Einstein's original result
 
-With his spiky $\omega(E)$, Einstein evaluates the mean energy on p.&nbsp;183 just like we did, only without the zero-point energy. Each spike contributes its weight $A$ times the Boltzmann factor, and $A$ cancels:
-
-$$
-\begin{align*}
-  \bar{E}
-  = \frac{\int E \, e^{-E / k_B T} \omega(E) \,\mathrm{d}E}{\int e^{-E / k_B T} \omega(E) \,\mathrm{d}E}
-  = \frac{0 + A \varepsilon e^{-\varepsilon / k_B T} + A \cdot 2 \varepsilon e^{-2 \varepsilon / k_B T} + \dots}{A + A e^{-\varepsilon / k_B T} + A e^{-2 \varepsilon / k_B T} + \dots}
-  = \frac{\varepsilon}{e^{\varepsilon / k_B T} - 1}
-\end{align*}
-$$
-
-The denominator is $A$ times our sum $z$ (with levels $n \varepsilon$). Then he plugs in the quantum hypothesis for $\varepsilon$ to get his equation <span class="no-ligatures">(7)</span> in his [paper](https://zenodo.org/records/1424081) from 1907:
+With his spiky $\omega(E)$, Einstein evaluates the mean energy on p.&nbsp;183 just like we did, only without the zero-point energy. Plugging in the quantum hypothesis, he gets equation <span class="no-ligatures">(7)</span>:
 
 <figure class="image clickable">
   <img src="{{'/blog/2026/einstein-canonical/einstein-equation-7.png' | relative_url }}"
