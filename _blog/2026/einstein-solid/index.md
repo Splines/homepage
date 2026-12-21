@@ -440,7 +440,7 @@ However, the Einstein model predicts an exponential decay of the heat capacity a
 
 The wrong low-temperature behavior was resolved by Peter Debye in 1912, who introduced the Debye model, which considers a continuous spectrum of vibrational modes and correctly predicts the $T^3$ law at low temperatures. But that's for another blog post ;)
 
-<small>_Thanks a lot for the in-depth review by Amelie Olivia Rürup. She suggested many improvements and corrections._</small>
+<small>_Thanks a lot for the in-depth review by Amelie Olivia Rürup and Martin Dermendzhiev. They suggested many improvements and corrections._</small>
 
 [^molar]: The heat capacity $C = \partial E / \partial T$ of a system grows with the amount of material, e.g. for 42 moles, you get 42 times the heat capacity of one mole. To compare materials, one divides by the number of moles $n_\text{mol}$, which gives the molar heat capacity $C_m \coloneqq C / n_\text{mol}$. For exactly one mole, $C$ and $C_m$ are the same. So setting $n_\text{mol} = 1$ is just a convenient choice to simplify the notation.
 
