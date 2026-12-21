@@ -11,7 +11,7 @@ export default defineConfig({
     // port 4000). Without `clientPort`, Vite infers the websocket target
     // from `location`, which picks up Jekyll's port here since Jekyll and
     // Vite run as separate, unproxied servers.
-    hmr: {
+    ws: {
       host: "localhost",
       clientPort: 3036,
     },
