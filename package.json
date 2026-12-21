@@ -1,7 +1,8 @@
 {
   "scripts": {
     "lint": "eslint --config ./.config/eslint.mjs --max-warnings 0 .",
-    "lint:fix": "eslint --config ./.config/eslint.mjs --max-warnings 0 --fix ."
+    "lint:fix": "eslint --config ./.config/eslint.mjs --max-warnings 0 --fix .",
+    "test": "bundle exec rspec"
   },
   "devDependencies": {
     "@eslint/css": "^2.0.0",

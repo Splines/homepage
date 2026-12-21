@@ -1,6 +1,8 @@
 source "https://rubygems.org"
 
 gem "jekyll", "~> 4.4"
+# Liquid 4 requires bigdecimal, which is no longer a default gem since Ruby 3.4
+gem "bigdecimal", "~> 4.1"
 
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.18"
