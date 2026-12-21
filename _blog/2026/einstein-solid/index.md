@@ -45,7 +45,7 @@ Einstein's "specific heat" here is per mole, i.e. what we nowadays call the mola
 
 The quote is to be understood as a critique of the Dulong–Petit law, which states that the molar heat capacity of a solid is $C = 3 N_A k_B = 3R \approx 5.96\,\mathrm{cal} / (\mathrm{mol} \cdot \mathrm{K}) = \text{const.}$ (Einstein's $5.94$ reflects the less precise constants of his time). But in experiments, the heat capacity of solids was observed to decrease at low temperatures (for stiff solids like diamond, this already happens at room temperature), in violation of the Dulong–Petit law. **With Einstein's model, we find a temperature dependence of the heat capacity and recover the Dulong–Petit law in the high-temperature limit**.
 
-Yet, the Einstein solid still doesn't give the correct low-temperature behavior, which was later explained by Debye's model in 1912. But here, we focus on Einstein's original 1906 paper. Einstein himself wrote (p. 188):
+Yet, the Einstein solid still doesn't give the correct low-temperature behavior, which was later explained by Debye's model in 1912. But here, we focus on Einstein's original 1906 paper. Einstein himself wrote (p.&nbsp;188):
 
 > [!de] Die beiden oben genannten Schwierigkeiten werden durch die neue Auffassung [sein neues Modell] beseitigt, und ich halte es für wahrscheinlich, daß letzere sich im Prinzip bewähren wird. Daran, daß sie den Tatsachen exakt entspreche, ist natürlich nicht zu denken.
 >
