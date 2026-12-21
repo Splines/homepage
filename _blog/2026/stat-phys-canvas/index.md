@@ -240,7 +240,7 @@ Solving for $e$ gives the same $E(T)$: for large $N$, the ensembles agree (§2.8
 #### Links
 
 - Einstein took the quantization from Planck's oscillators: [Black-body radiation](#spc:group/black-body).
-- The derivation in full detail is in my post [How Einstein quantized the solid](/blog/drafts/8ab6f615d8b3).
+- The derivation in full detail is in my post [How Einstein quantized the solid](/blog/2026/einstein-solid).
 
 </div>
 
@@ -549,7 +549,7 @@ Note: every energy interval of width $\hbar \omega$ holds exactly one state, spr
 
 #### Links
 
-- [How Einstein quantized the solid](/blog/drafts/8ab6f615d8b3) explains this step by step.
+- [How Einstein quantized the solid](/blog/2026/einstein-solid) explains this step by step.
 
 </div>
 
@@ -601,7 +601,7 @@ Curves have no area, so we would get $z = 0$. It is not enough to say _which_ en
 
 #### Links
 
-- [How Einstein quantized the solid](/blog/drafts/8ab6f615d8b3) follows Einstein's 1906 paper on this.
+- [How Einstein quantized the solid](/blog/2026/einstein-solid) follows Einstein's 1906 paper on this.
 
 </div>
 
