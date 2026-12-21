@@ -15,16 +15,32 @@ export const RATING_LABELS: Record<Rating, string> = {
 const KEY = "stat-phys-canvas:ratings";
 const listeners: (() => void)[] = [];
 
-function load(): Record<string, Rating> {
+const isRating = (value: unknown): value is Rating =>
+  (RATINGS as readonly unknown[]).includes(value);
+
+/** The stored ratings by card id, without anything that is not one. */
+function load(): Map<string, Rating> {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-    return typeof parsed === "object" && parsed !== null ? parsed as Record<string, Rating> : {};
+    const entries = Object.entries(parsed ?? {});
+    return new Map(entries.filter((e): e is [string, Rating] => isRating(e[1])));
   } catch {
-    return {};
+    return new Map();
   }
 }
 
-const ratings = new Map(Object.entries(load()));
+let ratings = load();
+
+const notify = () => {
+  for (const listener of listeners) listener();
+};
+
+// Another tab rated a card: take it over, or the next rating in this tab would drop it.
+window.addEventListener("storage", (e) => {
+  if (e.key !== KEY && e.key !== null) return;
+  ratings = load();
+  notify();
+});
 
 export function getRating(card: string): Rating | undefined {
   return ratings.get(card);
@@ -38,7 +54,7 @@ export function setRating(card: string, rating: Rating | undefined) {
   } catch {
     // Private mode or full storage: keep the ratings for this visit only.
   }
-  for (const listener of listeners) listener();
+  notify();
 }
 
 export function onRatingsChange(listener: () => void) {

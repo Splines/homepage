@@ -95,9 +95,19 @@ document.addEventListener("click", (e) => {
   }
 });
 
-/** A click on the background closes the panel. */
-world.addEventListener("click", (e) => {
-  if (!(e.target as Element).closest(".spc-panel, [data-hotspot], a, button")) panel.close();
+/**
+ * A click on the background closes the panel. Listens on the viewport, since the world itself
+ * has no size: between the groups, clicks go past it. The press counts too, so that selecting
+ * text in the panel and letting go outside of it does not close it.
+ */
+const onBackground = (e: Event) =>
+  !(e.target as Element).closest(".spc-panel, [data-hotspot], a, button");
+let pressedBackground = false;
+viewport.addEventListener("pointerdown", (e) => {
+  pressedBackground = onBackground(e);
+});
+viewport.addEventListener("click", (e) => {
+  if (pressedBackground && onBackground(e)) panel.close();
 });
 
 // --- Start -------------------------------------------------------------------------------

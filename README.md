@@ -25,6 +25,15 @@ jekyll s -Il
 The site is then reachable at both [`localhost:4000`](http://localhost:4000) and `127.0.0.1:4000`
 (on-site assets use `relative_url`, so no host-mismatch / CORS issues).
 
+## Tests
+
+```sh
+bundle exec rspec    # the Jekyll plugins
+npm run test:e2e     # Playwright end-to-end tests, on a production build of the site
+```
+
+The Playwright tests need a browser, once: `npx playwright install --only-shell chromium`.
+
 ## How to publish drafts for others to review
 
 Add this to the frontmatter of the post:

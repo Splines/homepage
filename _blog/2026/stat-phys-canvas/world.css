@@ -121,7 +121,7 @@
   /* eslint-disable-next-line css/use-baseline */
   backdrop-filter: blur(calc(2.4px / var(--canvas-zoom)));
 
-  > :is(.spc-plot-card, .spc-note) {
+  > :is(.spc-plot-card, .spc-note-stack) {
     position: absolute;
   }
 
@@ -186,6 +186,14 @@
     font-size: 19px;
     color: var(--spc-heading);
   }
+}
+
+/* The heights and the gap are also in groups/slots.ts, which fits the groups to them. */
+.spc-note-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 680px;
 }
 
 .spc-note {

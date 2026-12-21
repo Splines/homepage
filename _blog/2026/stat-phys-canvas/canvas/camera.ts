@@ -15,8 +15,9 @@ export interface Rect {
   h: number;
 }
 
-export const MIN_ZOOM = 0.08;
-export const MAX_ZOOM = 4;
+/** Low enough that a phone can show a world of ten thousand px at once. */
+const MIN_ZOOM = 0.02;
+const MAX_ZOOM = 4;
 /** Factor of one zoom step (toolbar buttons, Ctrl +/−). */
 export const ZOOM_STEP = 1.25;
 

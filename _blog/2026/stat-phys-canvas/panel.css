@@ -13,6 +13,11 @@
   z-index: 1;
   animation: spc-appear 250ms ease;
 
+  /* Only a starting point for the Tab key, see panel.ts. */
+  &:focus {
+    outline: none;
+  }
+
   h3 {
     margin: 0 2em 0.2em 0;
     font-size: 23px;

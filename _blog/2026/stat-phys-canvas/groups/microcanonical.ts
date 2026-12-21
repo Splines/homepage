@@ -1,8 +1,8 @@
 /** §2 The microcanonical ensemble, with the canonical view on the same systems. */
 
 import { mixingEntropy, twoStateHeat } from "../physics";
-import type { GroupContent } from "../topics";
-import { notesIn, SLOT } from "./slots";
+import type { GroupContent } from "../types";
+import { SLOT } from "./slots";
 
 /** Ω_1 Ω_2 ∝ E_1^(3N/4) E_2^(3N/4) for two ideal gases of N/2 atoms, relative to its maximum. */
 const sharing = (n: number) => (x: number) => (4 * x * (1 - x)) ** ((3 * n) / 4);
@@ -31,11 +31,10 @@ const equilibrium: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.topRight, [
-    "equilibrium/postulate",
-    "equilibrium/boltzmann",
-    "equilibrium/equipartition",
-  ]),
+  notes: [{
+    ...SLOT.topRight,
+    ids: ["equilibrium/postulate", "equilibrium/boltzmann", "equilibrium/equipartition"],
+  }],
 };
 
 const idealGas: GroupContent = {
@@ -66,7 +65,7 @@ const idealGas: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.topRight, ["ideal-gas/states", "ideal-gas/gibbs"]),
+  notes: [{ ...SLOT.topRight, ids: ["ideal-gas/states", "ideal-gas/gibbs"] }],
 };
 
 const twoState: GroupContent = {
@@ -122,7 +121,7 @@ const twoState: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.bottomRight, ["two-state/pressure"]),
+  notes: [{ ...SLOT.bottomRight, ids: ["two-state/pressure"] }],
 };
 
 const polymer: GroupContent = {
@@ -150,7 +149,7 @@ const polymer: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.topRight, ["polymer/entropy", "polymer/bundle"]),
+  notes: [{ ...SLOT.topRight, ids: ["polymer/entropy", "polymer/bundle"] }],
 };
 
 export const microcanonical = { equilibrium, idealGas, twoState, polymer };

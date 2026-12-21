@@ -1,8 +1,8 @@
 /** §4 The grandcanonical ensemble and §5 Quantum fluids. */
 
-import { boseHeat, condensateFraction, fermiFunction, fermiHeat } from "../physics";
-import type { GroupContent } from "../topics";
-import { notesIn, SLOT } from "./slots";
+import { boseHeat, condensateFraction, fermiFunction, fermiHeat, fermiLevel } from "../physics";
+import type { GroupContent } from "../types";
+import { SLOT } from "./slots";
 
 const grandCanonical: GroupContent = {
   id: "grand-canonical",
@@ -29,12 +29,14 @@ const grandCanonical: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.topRight, [
-    "grand-canonical/ensemble",
-    "grand-canonical/mass-action",
-    "grand-canonical/fermi-trap",
-  ]),
+  notes: [{
+    ...SLOT.topRight,
+    ids: ["grand-canonical/ensemble", "grand-canonical/mass-action", "grand-canonical/fermi-trap"],
+  }],
 };
+
+/** k_B T / ε_F of the smeared-out Fermi function. */
+const WARM = 0.1;
 
 const fermi: GroupContent = {
   id: "fermi",
@@ -50,11 +52,11 @@ const fermi: GroupContent = {
       xTicks: [0, 0.5, 1, 1.5, 2],
       yTicks: [0, 0.25, 0.5, 0.75, 1],
       curves: [
-        { id: "warm", f: x => fermiFunction(x, 0.1), style: "main", legend: "T > 0" },
+        { id: "warm", f: x => fermiFunction(x, WARM), style: "main", legend: "T > 0" },
         { id: "cold", f: x => fermiFunction(x, 0), style: "dashed", legend: "T = 0" },
         {
           id: "boltzmann",
-          f: x => Math.exp(-(x - 1 + (Math.PI ** 2 / 12) * 0.01) / 0.1),
+          f: x => Math.exp((fermiLevel(WARM) - x) / WARM),
           style: "classical",
           legend: "classical",
         },
@@ -86,8 +88,8 @@ const fermi: GroupContent = {
     },
   ],
   notes: [
-    ...notesIn(SLOT.bottomLeft, ["fermi/counting", "fermi/occupation-numbers"]),
-    ...notesIn(SLOT.bottomRight, ["fermi/pressure"]),
+    { ...SLOT.bottomLeft, ids: ["fermi/counting", "fermi/occupation-numbers"] },
+    { ...SLOT.bottomRight, ids: ["fermi/pressure"] },
   ],
 };
 
@@ -134,8 +136,8 @@ const bose: GroupContent = {
     },
   ],
   notes: [
-    ...notesIn(SLOT.bottomLeft, ["bose/trap"]),
-    ...notesIn(SLOT.bottomRight, ["bose/classical-limit"]),
+    { ...SLOT.bottomLeft, ids: ["bose/trap"] },
+    { ...SLOT.bottomRight, ids: ["bose/classical-limit"] },
   ],
 };
 

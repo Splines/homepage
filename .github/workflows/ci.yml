@@ -31,6 +31,9 @@ jobs:
       - name: Run ESLint
         run: npx eslint --config ./.config/eslint.mjs --max-warnings 0 .
 
+      - name: Check types
+        run: npm run typecheck
+
   rspec:
     name: RSpec
     runs-on: ubuntu-latest
@@ -46,3 +49,31 @@ jobs:
 
       - name: Run RSpec
         run: bundle exec rspec
+
+  playwright:
+    name: Playwright
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Ruby # builds the site that the tests run against
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+          cache-version: 0 # increment to re-download cached gems
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Run Playwright
+        run: npm run test:e2e

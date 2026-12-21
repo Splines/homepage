@@ -1,8 +1,8 @@
 /** §1 Introduction to probability theory. */
 
 import { binomial, gauss, randomWalk } from "../physics";
-import type { GroupContent } from "../topics";
-import { notesIn, SLOT } from "./slots";
+import type { GroupContent } from "../types";
+import { SLOT } from "./slots";
 
 const N = 20;
 const P = 0.3;
@@ -52,7 +52,7 @@ export const probability: GroupContent = {
     },
   ],
   notes: [
-    ...notesIn(SLOT.bottomLeft, ["probability/poisson", "probability/bayes"]),
-    ...notesIn(SLOT.bottomRight, ["probability/entropy", "probability/clt"]),
+    { ...SLOT.bottomLeft, ids: ["probability/poisson", "probability/bayes"] },
+    { ...SLOT.bottomRight, ids: ["probability/entropy", "probability/clt"] },
   ],
 };

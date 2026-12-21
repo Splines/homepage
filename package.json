@@ -2,15 +2,19 @@
   "scripts": {
     "lint": "eslint --config ./.config/eslint.mjs --max-warnings 0 .",
     "lint:fix": "eslint --config ./.config/eslint.mjs --max-warnings 0 --fix .",
-    "test": "bundle exec rspec"
+    "typecheck": "tsc --noEmit && tsc --noEmit --project tests",
+    "test": "bundle exec rspec",
+    "test:e2e": "playwright test --config .config/playwright.config.mts"
   },
   "devDependencies": {
     "@eslint/css": "^2.0.0",
     "@eslint/js": "^10.0.1",
     "@html-eslint/eslint-plugin": "^0.70.0",
     "@html-eslint/parser": "^0.70.0",
+    "@playwright/test": "^1.65.2",
     "@stylistic/eslint-plugin": "^6.0.0",
     "@types/d3": "^7.4.3",
+    "@types/node": "^26.6.11",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",
     "typescript": "~6.0.3",

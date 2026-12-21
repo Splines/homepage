@@ -26,6 +26,9 @@ Notes for agents working on this repository.
 
 ```sh
 npx eslint --config ./.config/eslint.mjs --max-warnings 0 .
-npx tsc --noEmit
+npm run typecheck
 bundle exec rspec
+npm run test:e2e
 ```
+
+The last one are Playwright end-to-end tests in `tests/`, configured in `.config/playwright.config.mts`. They build the site for production into `tmp/e2e-site` and serve it on port 4173, independent of a running `bin/dev`. Find things by role and accessible name, not by CSS class.

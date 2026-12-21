@@ -178,12 +178,13 @@ const fermiTable = (() => {
 export const fermiHeat = (t: number) =>
   interpolate(fermiTable.ts, fermiTable.cs, t) ?? (t < 0.05 ? (Math.PI ** 2 / 2) * t : 1.5);
 
+/** Sommerfeld: μ / ε_F = 1 − π²/12 t², with t = k_B T / ε_F. */
+export const fermiLevel = (t: number) => 1 - (Math.PI ** 2 / 12) * t * t;
+
 /** Fermi function 1 / (e^((ε − μ) / k_B T) + 1), with x = ε / ε_F, t = k_B T / ε_F. */
 export function fermiFunction(x: number, t: number) {
   if (t === 0) return x < 1 ? 1 : 0;
-  // Sommerfeld: μ = ε_F [1 − π²/12 (k_B T / ε_F)²].
-  const mu = 1 - (Math.PI ** 2 / 12) * t * t;
-  return 1 / (Math.exp((x - mu) / t) + 1);
+  return 1 / (Math.exp((x - fermiLevel(t)) / t) + 1);
 }
 
 // --- Ideal Bose fluid ---------------------------------------------------------------------
@@ -198,10 +199,19 @@ function zetaAbove1(s: number) {
 }
 
 /** ζ at half-integers: the functional equation for s < 1/2. */
-function zeta(s: number): number {
+function zetaAtHalfInteger(s: number): number {
   if (s > 1) return zetaAbove1(s);
   if (s === 0.5) return -1.4603545088095868;
   return 2 ** s * Math.PI ** (s - 1) * Math.sin((Math.PI * s) / 2) * gamma(1 - s) * zeta(1 - s);
+}
+
+const zetas = new Map<number, number>();
+
+/** `zetaAtHalfInteger`, remembered: `bose` asks for the same few values all the time. */
+function zeta(s: number) {
+  let value = zetas.get(s);
+  if (value === undefined) zetas.set(s, value = zetaAtHalfInteger(s));
+  return value;
 }
 
 /**
@@ -247,6 +257,3 @@ export function boseHeat(t: number) {
   const g52 = bose(2.5, alpha);
   return (15 / 4) * (g52 / g32) - (9 / 4) * (g32 / g12);
 }
-
-/** C at T_c: 15/4 ζ(5/2) / ζ(3/2), the tip of the cusp. */
-export const BOSE_CUSP = (15 / 4) * (ZETA_5_2 / ZETA_3_2);

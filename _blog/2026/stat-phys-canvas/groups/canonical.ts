@@ -12,8 +12,8 @@ import {
   planck,
   rotorHeat,
 } from "../physics";
-import type { GroupContent } from "../topics";
-import { notesIn, SLOT } from "./slots";
+import type { GroupContent } from "../types";
+import { SLOT } from "./slots";
 
 const einstein: GroupContent = {
   id: "einstein",
@@ -75,7 +75,7 @@ const einstein: GroupContent = {
       ],
     },
   ],
-  notes: [{ id: "einstein/recipe", ...SLOT.bottomRight, w: 680, card: "einstein/recipe" }],
+  notes: [{ ...SLOT.bottomRight, ids: ["einstein/recipe"] }],
 };
 
 const debye: GroupContent = {
@@ -145,7 +145,7 @@ const debye: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.bottomRight, ["debye/phonons", "debye/optical"]),
+  notes: [{ ...SLOT.bottomRight, ids: ["debye/phonons", "debye/optical"] }],
 };
 
 /** H₂: θ_vib / θ_rot ≈ 6100 K / 87 K. */
@@ -212,7 +212,7 @@ const molecularGases: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.bottomRight, ["molecular-gases/anharmonic"]),
+  notes: [{ ...SLOT.bottomRight, ids: ["molecular-gases/anharmonic"] }],
 };
 
 const blackBody: GroupContent = {
@@ -241,7 +241,10 @@ const blackBody: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.topRight, ["black-body/stefan-boltzmann", "black-body/photons", "black-body/pressure"]),
+  notes: [{
+    ...SLOT.topRight,
+    ids: ["black-body/stefan-boltzmann", "black-body/photons", "black-body/pressure"],
+  }],
 };
 
 export const canonical = { einstein, debye, molecularGases, blackBody };
