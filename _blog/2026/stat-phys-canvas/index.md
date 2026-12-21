@@ -17,8 +17,8 @@ excerpt: >
 ---
 
 <!--
-  Words for the canvas (see SPECS.md). main.ts moves .spc-intro and [data-note] onto the
-  canvas and uses [data-card] as templates for the side panel. In a card, "#### Question",
+  Words for the canvas (see SPECS.md). world.ts puts .spc-intro and [data-note] onto the
+  canvas, quiz.ts turns a [data-card] into the questions of the side panel. In a card, "#### Question",
   "#### Hint", "#### Answer" and "#### Links" split the content into steps. The paragraph
   marked {: .spc-pill-label} is the text of the card's pill on the plot.
 -->
@@ -84,7 +84,7 @@ $E / \hbar \omega$
 
 </div>
 
-<div class="spc-note" data-note="einstein/recipe" data-open="einstein/recipe" markdown="1">
+<div class="spc-note" data-note="einstein/recipe" markdown="1">
 
 ### The canonical recipe
 

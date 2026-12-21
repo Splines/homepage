@@ -16,17 +16,26 @@ An exam-prep tool for the owner's statistical physics lecture: a full-viewport, 
 
 Words live in `index.md`, geometry in TypeScript. KaTeX renders server-side as for every post, so cards can use `$...$`, `$$...$$` and the front matter macros.
 
+The UI is rendered with Lit templates (`lit` in `dependencies`; Vite bundles the ~4 KB runtime). There are no custom elements and no shadow DOM, only `html`/`svg` templates and `render()` into plain elements, so the post's global CSS applies. State is plain data: `main.ts` holds the hovered card, the panel the open card and its quiz progress, and anything that changes rerenders from it. Lit then patches only what changed.
+
 | File | Role |
 |---|---|
-| `index.md` | Intro (`.spc-intro`), axis labels (`.spc-axis-labels[data-plot]` with a `.spc-x-label` and a `.spc-y-label` paragraph), notes (`[data-note]`) and cards (`[data-card]`). Uses `layout: canvas`. |
+| `index.md` | Intro (`.spc-intro`, with a `.spc-progress` placeholder), axis labels (`.spc-axis-labels[data-plot]` with a `.spc-x-label` and a `.spc-y-label` paragraph), notes (`[data-note]`) and cards (`[data-card]`). Uses `layout: canvas`. |
 | `/_layouts/canvas.html` | Minimal layout: viewport, world, back button, toolbar; puts the content into hidden `#canvas-source`. Reusable for other canvas pages. |
-| `topics.ts` | Data: groups, their plots (curves, axes, hotspots), notes, and planned (dashed) groups. All coordinates are world px. |
-| `plots.ts` | Draws a plot card with D3 (SVG, style of the Einstein solid post) and its hotspots: band (limits) or wide invisible stroke (curves), plus a pill. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
-| `panel.ts` | Side panel: in world space right of or below the plot, or docked to the screen as a sheet on phones (see Decisions). Splits a card by `#### Question / Hint / Answer / Links` into steps. |
-| `camera.ts` | Pan/zoom state, one CSS transform on `#canvas-world`, flights via `d3.interpolateZoom`. |
-| `input.ts` | Drag/Space-drag pan, Ctrl+Space scrubby zoom, Ctrl/Alt+wheel and pinch zoom, Ctrl +/−/0, F (= Ctrl+0), Esc. One finger pans everywhere, also over a panel. Swallows the click after a drag. |
+| `content.ts` | The only reader of `#canvas-source`. Copies content (pill labels, axis labels, card titles), or moves it if it appears once (intro, notes), so that ids stay unique. |
+| `topics.ts` | Data: groups, their plots (curves, axes, hotspots), notes (with the card their button opens), and planned (dashed) groups. All coordinates are world px. |
+| `world.ts` | Template of everything on the canvas except the panel: intro (with progress), groups, plots, notes, planned groups. Also finds rendered elements (`anchorOf(card)` via `data-cards`, groups, intro). |
+| `plot.ts` | A plot card: geometry computed once with D3 scales/shapes, drawn as a Lit SVG template in the style of the Einstein solid post. Hotspots are a band (limits) or wide invisible stroke (curves), plus a pill, all marked with `data-hotspot`. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
+| `progress.ts` | "Your progress" in the intro: rating counts and links to cards worth another look. |
+| `quiz.ts` | Splits a card by `#### Question / Hint / Answer / Links` into steps and renders them step by step, then the rating. Each opening starts a fresh quiz. |
+| `panel.ts` | The side panel around a quiz: in world space right of or below its anchor, or docked to the screen as a sheet on phones (see Decisions); frames the camera on it. |
+| `toolbar.ts` | Zoom buttons, Overview, Intro. |
 | `ratings.ts` | Ratings ("knew", "partly", "not-yet") in `localStorage` under `stat-phys-canvas:ratings`. |
-| `main.ts` | Wires it up: builds the world, in-canvas links, intro progress, toolbar. |
+| `canvas/camera.ts` | Pan/zoom state, one CSS transform on `#canvas-world`, fits and flights via `d3.interpolateZoom`. Knows nothing about statistical physics, like everything in `canvas/`. |
+| `canvas/input.ts` | Drag/Space-drag pan, Ctrl+Space scrubby zoom, Ctrl/Alt+wheel and pinch zoom, Ctrl +/−/0, F (= Ctrl+0), Esc. One finger pans everywhere, also over a panel. Swallows the click after a drag. |
+| `main.ts` | State and wiring: renders world and toolbar, opens cards, navigation (overview, intro, in-canvas links), closing the panel on a background click. |
+
+No file in this folder may be called `main.ts` except the entrypoint: Vite treats every `_blog/**/main.ts` as one.
 
 Card format (in `index.md`, inside `<div class="spc-card" data-card="<group>/<id>" markdown="1">`):
 

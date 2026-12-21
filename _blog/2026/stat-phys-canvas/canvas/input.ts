@@ -11,24 +11,30 @@
  * - two fingers pinch-zoom on touch screens
  * - Ctrl +/−/0 zoom the canvas instead of the browser page, F (like Ctrl+0) shows everything
  *
- * A drag never counts as a click, so dragging across a hotspot does not open it.
+ * A drag never counts as a click, so dragging across a hotspot does not open it. Neither
+ * does Space press a button that the mouse left focused.
  */
 
-import type { Camera } from "./camera";
+import { type Camera, ZOOM_STEP } from "./camera";
 
 /** Pointer travel (px) after which a press becomes a drag. */
 const DRAG_THRESHOLD = 4;
 /** The same for fingers and pens, which wobble more during a tap. */
 const TOUCH_DRAG_THRESHOLD = 10;
-/** Where a plain drag must not pan, so that text can be selected. */
-const NO_PAN = ".spc-panel, .spc-chrome";
+/** Zoom factor of a click with the zoom tool (Ctrl+Space). */
+const CLICK_ZOOM = 1.6;
 
 type Mode = "idle" | "pending" | "pan" | "zoom" | "pinch";
 
-export function setUpInput(viewport: HTMLElement, camera: Camera, actions: {
+export interface InputOptions {
+  /** Where a plain mouse drag selects text instead of panning. */
+  noPan: string;
+  /** F and Ctrl+0. */
   fitAll: () => void;
   escape: () => void;
-}) {
+}
+
+export function setUpInput(viewport: HTMLElement, camera: Camera, options: InputOptions) {
   let mode: Mode = "idle";
   let spaceDown = false;
   let suppressClick = false;
@@ -91,7 +97,7 @@ export function setUpInput(viewport: HTMLElement, camera: Camera, actions: {
       mode = spaceDown && (e.ctrlKey || e.metaKey) ? "zoom" : "pan";
       capture(e.pointerId);
       e.preventDefault();
-    } else if (e.pointerType !== "mouse" || !target.closest(NO_PAN)) {
+    } else if (e.pointerType !== "mouse" || !target.closest(options.noPan)) {
       // Fingers pan everywhere: touch screens select text with a long press instead, and a
       // panel on the canvas would otherwise be impossible to scroll.
       mode = "pending";
@@ -138,7 +144,7 @@ export function setUpInput(viewport: HTMLElement, camera: Camera, actions: {
   const end = (e: PointerEvent) => {
     if (!pointers.delete(e.pointerId)) return;
     if (mode === "zoom" && !suppressClick) {
-      camera.zoomAt(start.x, start.y, e.altKey ? 1 / 1.6 : 1.6);
+      camera.zoomAt(start.x, start.y, e.altKey ? 1 / CLICK_ZOOM : CLICK_ZOOM);
       suppressClick = true;
     }
     if (pointers.size === 0) mode = "idle";
@@ -228,19 +234,19 @@ export function setUpInput(viewport: HTMLElement, camera: Camera, actions: {
     }
 
     if (e.key === "Escape") {
-      actions.escape();
+      options.escape();
       return;
     }
 
     if ((e.key === "f" || e.key === "F") && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      actions.fitAll();
+      options.fitAll();
       return;
     }
 
     if (e.ctrlKey || e.metaKey) {
-      if (e.key === "+" || e.key === "=") camera.zoomCenter(1.25);
-      else if (e.key === "-") camera.zoomCenter(1 / 1.25);
-      else if (e.key === "0") actions.fitAll();
+      if (e.key === "+" || e.key === "=") camera.zoomCenter(ZOOM_STEP);
+      else if (e.key === "-") camera.zoomCenter(1 / ZOOM_STEP);
+      else if (e.key === "0") options.fitAll();
       else return;
       e.preventDefault();
     }

@@ -33,6 +33,7 @@ export type Hotspot = {
   | { kind: "limit"; from: number; to: number; emphasize?: string }
 );
 
+/** A plot. Its axis labels are `.spc-axis-labels[data-plot="<id>"]` in index.md. */
 export interface PlotSpec {
   id: string;
   title: string;
@@ -45,15 +46,16 @@ export interface PlotSpec {
   yTicks: number[];
   curves: Curve[];
   hotspots: Hotspot[];
-  // Axis labels: `.spc-axis-labels[data-plot="<id>"]` in index.md.
 }
 
-/** A text card from index.md (`data-note="..."`), placed inside a group. */
+/** A text block from index.md (`data-note="<id>"`), placed inside a group. */
 export interface NoteSpec {
   id: string;
   x: number;
   y: number;
   w: number;
+  /** The card that the note's button opens. */
+  card?: string;
 }
 
 export interface GroupSpec {
@@ -158,7 +160,7 @@ const einstein: GroupSpec = {
       ],
     },
   ],
-  notes: [{ id: "einstein/recipe", x: 760, y: 640, w: 680 }],
+  notes: [{ id: "einstein/recipe", x: 760, y: 640, w: 680, card: "einstein/recipe" }],
 };
 
 export const GROUPS: GroupSpec[] = [einstein];

@@ -2,8 +2,8 @@
  * The camera of the canvas: which part of the world is visible, and at which zoom.
  *
  * A screen point p and a world point w relate as p = w · k + (x, y). The world element is
- * moved with one CSS transform, so its HTML (KaTeX, panels) stays crisp text. Flights use
- * D3's `interpolateZoom` (van Wijk & Nuij), which zooms out a bit on long trips.
+ * moved with one CSS transform, so its HTML stays crisp text. Flights use D3's
+ * `interpolateZoom` (van Wijk & Nuij), which zooms out a bit on long trips.
  */
 
 import { easeCubicInOut, interpolateZoom } from "d3";
@@ -17,8 +17,12 @@ export interface Rect {
 
 export const MIN_ZOOM = 0.08;
 export const MAX_ZOOM = 4;
+/** Factor of one zoom step (toolbar buttons, Ctrl +/−). */
+export const ZOOM_STEP = 1.25;
 
 const clampZoom = (k: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, k));
+
+export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export class Camera {
   x = 0;
@@ -27,19 +31,13 @@ export class Camera {
   private frame = 0;
   private readonly listeners: (() => void)[] = [];
 
-  constructor(
-    private readonly viewport: HTMLElement,
-    private readonly world: HTMLElement,
-  ) {
-    // Keep the world point in the middle of the screen in place when the viewport changes
-    // size (window resize, phone rotation).
-    let width = this.width;
-    let height = this.height;
+  constructor(private readonly viewport: HTMLElement, private readonly world: HTMLElement) {
+    // On resize (or phone rotation), the world point in the middle of the screen stays put.
+    let { width, height } = this;
     window.addEventListener("resize", () => {
       const dx = (this.width - width) / 2;
       const dy = (this.height - height) / 2;
-      width = this.width;
-      height = this.height;
+      ({ width, height } = this);
       if (dx || dy) this.set(this.x + dx, this.y + dy, this.k);
     });
   }
@@ -52,6 +50,7 @@ export class Camera {
     return this.viewport.clientHeight;
   }
 
+  /** Calls `listener` after every move. */
   onChange(listener: () => void) {
     this.listeners.push(listener);
   }
@@ -62,7 +61,7 @@ export class Camera {
     this.k = k;
     this.world.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
 
-    // Dot grid in the background, thinned out when zoomed out far.
+    // The dot grid in the background, thinned out when zoomed out far.
     let size = 40 * k;
     while (size < 20) size *= 2;
     this.viewport.style.backgroundSize = `${size}px ${size}px`;
@@ -98,7 +97,7 @@ export class Camera {
     return { x: (px - this.x) / this.k, y: (py - this.y) / this.k };
   }
 
-  /** The world rectangle of an element, measured from its current position on screen. */
+  /** The world rectangle of an element, measured from where it is on screen. */
   worldRect(el: Element): Rect {
     const r = el.getBoundingClientRect();
     const v = this.viewport.getBoundingClientRect();
@@ -106,36 +105,31 @@ export class Camera {
     return { x, y, w: r.width / this.k, h: r.height / this.k };
   }
 
-  /** The zoom at which `rect` plus `padding` (screen pixels) fits into the viewport. */
-  fitZoom(rect: Rect, padding: number, maxZoom = MAX_ZOOM) {
-    const k = Math.min(
-      (this.width - 2 * padding) / rect.w,
-      (this.height - 2 * padding) / rect.h,
-    );
-    return clampZoom(Math.min(k, maxZoom));
-  }
-
-  /** Flies to show `rect` centered. */
-  fit(rect: Rect, { padding = 48, maxZoom = 1.25, instant = false } = {}) {
-    const k = this.fitZoom(rect, padding, maxZoom);
-    this.flyTo(rect.x + rect.w / 2, rect.y + rect.h / 2, k, instant);
-  }
-
-  /** Flies to show `rect` centered in `region`, a part of the viewport (screen pixels). */
-  fitInto(rect: Rect, region: Rect, { padding = 16, maxZoom = 1.25 } = {}) {
-    const k = clampZoom(Math.min(
+  /** The zoom at which `rect` plus `padding` (screen px) fits into `region` (default: all). */
+  fitZoom(rect: Rect, padding: number, maxZoom = MAX_ZOOM, region = this.screen()) {
+    return clampZoom(Math.min(
       Math.max(1, region.w - 2 * padding) / rect.w,
       Math.max(1, region.h - 2 * padding) / rect.h,
       maxZoom,
     ));
-    // The world point that ends up in the middle of the screen when rect's center sits in
-    // the middle of the region.
-    const cx = rect.x + rect.w / 2 + (this.width / 2 - (region.x + region.w / 2)) / k;
-    const cy = rect.y + rect.h / 2 + (this.height / 2 - (region.y + region.h / 2)) / k;
-    this.flyTo(cx, cy, k);
   }
 
-  /** Pans (at the current zoom) just enough that `rect` is visible, top edge first. */
+  /** Flies to show `rect` centered in `region`, a part of the screen (default: all). */
+  fit(rect: Rect, { padding = 48, maxZoom = 1.25, region = this.screen(), instant = false } = {}) {
+    const k = this.fitZoom(rect, padding, maxZoom, region);
+    // The world point that lands in the middle of the screen when the middle of `rect` sits
+    // in the middle of `region`.
+    const cx = rect.x + rect.w / 2 + (this.width / 2 - (region.x + region.w / 2)) / k;
+    const cy = rect.y + rect.h / 2 + (this.height / 2 - (region.y + region.h / 2)) / k;
+    this.flyTo(cx, cy, k, instant);
+  }
+
+  /** Flies to zoom `k` with the top of `rect` `top` screen px below the screen's top. */
+  fitTop(rect: Rect, k: number, top: number, instant = false) {
+    this.flyTo(rect.x + rect.w / 2, rect.y - top / k + this.height / k / 2, k, instant);
+  }
+
+  /** Pans (at the current zoom) just enough that `rect` is visible, its top edge first. */
   reveal(rect: Rect, margin = 32) {
     const top = rect.y * this.k + this.y;
     const bottom = (rect.y + rect.h) * this.k + this.y;
@@ -150,11 +144,11 @@ export class Camera {
   /** Smoothly moves the camera to center the world point (cx, cy) at zoom k. */
   flyTo(cx: number, cy: number, k: number, instant = false) {
     this.stop();
-    const target = () => {
-      this.set(this.width / 2 - cx * k, this.height / 2 - cy * k, k);
+    const show = (x: number, y: number, zoom: number) => {
+      this.set(this.width / 2 - x * zoom, this.height / 2 - y * zoom, zoom);
     };
-    if (instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      target();
+    if (instant || reducedMotion()) {
+      show(cx, cy, k);
       return;
     }
 
@@ -168,10 +162,13 @@ export class Camera {
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
       const [x, y, w] = interpolate(easeCubicInOut(t));
-      const zoom = this.width / w;
-      this.set(this.width / 2 - x * zoom, this.height / 2 - y * zoom, zoom);
+      show(x, y, this.width / w);
       this.frame = t < 1 ? requestAnimationFrame(step) : 0;
     };
     this.frame = requestAnimationFrame(step);
+  }
+
+  private screen(): Rect {
+    return { x: 0, y: 0, w: this.width, h: this.height };
   }
 }
