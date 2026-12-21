@@ -7,7 +7,7 @@
 import { html } from "lit";
 import { styleMap } from "lit/directives/style-map.js";
 
-import { introContent, noteContent } from "./content";
+import { headingContent, introContent, noteContent } from "./content";
 import { type Highlight, type HotspotActions, plotTemplate } from "./plot";
 import { progressTemplate } from "./progress";
 import { GROUPS, HEADINGS, type NoteSpec, PLANNED, PLANNED_SIZE } from "./topics";
@@ -22,6 +22,7 @@ export interface WorldState extends Highlight {
 // Taken once: renders keep these nodes.
 const intro = introContent();
 const notes = new Map(GROUPS.flatMap(g => g.notes).map(n => [n.id, noteContent(n.id)]));
+const subtitles = new Map(HEADINGS.map(h => [h.id, headingContent(h.id)]));
 
 const box = ({ x, y, w, h }: { x: number; y: number; w?: number; h?: number }) => styleMap({
   left: `${x}px`,
@@ -36,7 +37,7 @@ export function worldTemplate(state: WorldState, actions: HotspotActions) {
     ${HEADINGS.map(h => html`
       <header class="spc-cluster ${h.side ? "is-side" : ""}" style=${box(h)}>
         <h2>${h.title}</h2>
-        <p>${h.subtitle}</p>
+        <p>${subtitles.get(h.id)}</p>
       </header>`)}
     ${GROUPS.map(g => groupTemplate(g, "", [
       ...g.plots.map(p => plotTemplate(p, state, actions)),

@@ -45,4 +45,5 @@ export const pillLabel = (card: string) => contentOf(`[data-card="${card}"] .spc
 export const axisLabel = (plot: string, axis: "x" | "y") =>
   contentOf(`.spc-axis-labels[data-plot="${plot}"] .spc-${axis}-label`);
 export const noteContent = (id: string) => takeContent(`[data-note="${id}"]`);
+export const headingContent = (id: string) => takeContent(`[data-heading="${id}"]`);
 export const introContent = () => takeContent(".spc-intro");

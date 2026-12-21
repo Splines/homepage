@@ -106,8 +106,9 @@ export interface PlannedGroup {
 
 /** The title of a cluster of groups, e.g. one ensemble, above its first group. */
 export interface Heading {
+  /** Its subtitle is `[data-heading="<id>"]` in index.md. */
+  id: string;
   title: string;
-  subtitle: string;
   x: number;
   y: number;
   w: number;
@@ -146,16 +147,16 @@ const ising: PlannedContent = {
  */
 const MAIN: Item[][] = [
   [
-    { title: "Foundations", subtitle: "Probability, equilibrium, equipartition" },
+    { id: "foundations", title: "Foundations" },
     probability,
     equilibrium,
   ],
-  [{ title: "Microcanonical ensemble", subtitle: "§2: fixed E, V, N" }, idealGas, twoState],
-  [{ title: "Canonical ensemble", subtitle: "§3: fixed T, V, N" }, einstein, debye, ising],
+  [{ id: "microcanonical", title: "Microcanonical ensemble" }, idealGas, twoState],
+  [{ id: "canonical", title: "Canonical ensemble" }, einstein, debye, ising],
   [
-    { title: "Grandcanonical ensemble", subtitle: "§4: fixed T, V, μ" },
+    { id: "grandcanonical", title: "Grandcanonical ensemble" },
     grandCanonical,
-    { title: "Quantum fluids", subtitle: "§5: Fermi–Dirac and Bose–Einstein statistics" },
+    { id: "quantum-fluids", title: "Quantum fluids" },
     fermi,
     bose,
   ],
@@ -163,7 +164,7 @@ const MAIN: Item[][] = [
 
 /** Right of the main columns, apart: applications the course touched on only briefly. */
 const SIDE: Item[] = [
-  { title: "Further topics", subtitle: "Applications, less in focus in the course" },
+  { id: "further", title: "Further topics" },
   polymer,
   molecularGases,
   blackBody,

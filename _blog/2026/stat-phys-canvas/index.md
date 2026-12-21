@@ -52,6 +52,30 @@ While I love understanding every single step, the horizontal view matters too. T
 
 </div>
 
+<!-- Subtitles of the cluster headings in topics.ts, by heading id. -->
+
+<div class="spc-headings" markdown="1">
+
+Probability, equilibrium, equipartition
+{: data-heading="foundations"}
+
+§2: fixed $E, V, N$
+{: data-heading="microcanonical"}
+
+§3: fixed $T, V, N$
+{: data-heading="canonical"}
+
+§4: fixed $T, V, \mu$
+{: data-heading="grandcanonical"}
+
+§5: Fermi–Dirac and Bose–Einstein statistics
+{: data-heading="quantum-fluids"}
+
+Applications, less in focus in the course
+{: data-heading="further"}
+
+</div>
+
 <!-- Axis labels of the plots in topics.ts, by plot id. -->
 
 <div class="spc-axis-labels" data-plot="einstein-energy" markdown="1">
