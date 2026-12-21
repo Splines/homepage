@@ -9,8 +9,10 @@ An exam-prep tool for the owner's statistical physics lecture: a full-viewport, 
 - Answers give the **gist and the decisive step**, not every line of algebra, and point to the script section by number and name (e.g. "§2.8 Einstein model").
 - Questions need no input from the reader, they are just shown.
 - The canvas should also reveal **links between topics** (the "Connections" at the end of a card, the dashed frames of planned topics).
-- Source of the physics: the lecture script, `/home/domin/dev/uni/stat-phys/knowledge-base/StatPhys.mmd/StatPhys.mmd` (Mathpix Markdown, ~6300 lines; `grep -n 'section\*' StatPhys.mmd` gives the outline). Section numbers in cards refer to it.
-- Status: draft (`draft: true`, hidden permalink). Prototype with the Einstein solid only.
+- Source of the physics: the lecture script, `/home/splines/dev/uni/stat-phys/knowledge-base/Script_Statistical_Physics-2026-12-17.mmd/Script_Statistical_Physics-2026-12-17.mmd` (Mathpix Markdown, ~4900 lines; `grep -n 'section\*'` gives the outline). Section numbers in cards refer to it.
+- What the course stressed: the owner's notes and exercise sheets in `/home/splines/dev/uni/stat-phys/stat.typ`. Cards marked "Sheet n" follow an exercise from there. Conventions follow the notes where the script differs (e.g. $\theta_r = \hbar^2 / (2 I k_B)$).
+- Scope: everything the lecture has covered, §1 to §5.6. The Ising model (§6) comes next and is still a planned group.
+- Status: draft (`draft: true`, hidden permalink). 12 groups, 93 cards.
 
 ## Architecture
 
@@ -23,9 +25,12 @@ The UI is rendered with Lit templates (`lit` in `dependencies`; Vite bundles the
 | `index.md` | Intro (`.spc-intro`, with a `.spc-progress` placeholder), axis labels (`.spc-axis-labels[data-plot]` with a `.spc-x-label` and a `.spc-y-label` paragraph), notes (`[data-note]`) and cards (`[data-card]`). Uses `layout: canvas`. |
 | `/_layouts/canvas.html` | Minimal layout: viewport, world, back button, toolbar; puts the content into hidden `#canvas-source`. Reusable for other canvas pages. |
 | `content.ts` | The only reader of `#canvas-source`. Copies content (pill labels, axis labels, card titles), or moves it if it appears once (intro, notes), so that ids stay unique. |
-| `topics.ts` | Data: groups, their plots (curves, axes, hotspots), notes (with the card their button opens), and planned (dashed) groups. All coordinates are world px. |
+| `topics.ts` | Types (`GroupSpec`, `PlotSpec`, `Curve`, `Hotspot`, ...) and the layout: `ROWS` places the groups in a grid of 4 columns, each row as tall as its tallest group; `PLANNED` (dashed) groups go below. All coordinates are world px. |
+| `groups/*.ts` | The groups' content, one file per part of the lecture (`probability`, `microcanonical`, `canonical`, `quantum`): plots (curves, axes, hotspots) and notes (with the card their button opens), without position. |
+| `groups/slots.ts` | The four slots of a group (two plots or note stacks per row) and `notesIn(slot, ids)`, which stacks notes whose card has the same id. |
+| `physics.ts` | The numerics behind the curves: Debye, Einstein, rotor and hydrogen heat capacities, Planck, Fermi–Dirac and Bose–Einstein integrals, a seeded random walk. In units where the plots need no constants. |
 | `world.ts` | Template of everything on the canvas except the panel: intro (with progress), groups, plots, notes, planned groups. Also finds rendered elements (`anchorOf(card)` via `data-cards`, groups, intro). |
-| `plot.ts` | A plot card: geometry computed once with D3 scales/shapes, drawn as a Lit SVG template in the style of the Einstein solid post. Hotspots are a band (limits) or wide invisible stroke (curves), plus a pill, all marked with `data-hotspot`. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
+| `plot.ts` | A plot card: geometry computed once with D3 scales/shapes (linear or log on either axis, `xMin`/`yMin`, curves clipped to the axes), drawn as a Lit SVG template in the style of the Einstein solid post. A curve is a function `f`, `spikes` (arrows, delta peaks) or `stems` (discrete distributions); its `style` is one of `main`, `alt`, `dashed`, `classical`, `guide` (`plot.css`), and an empty `legend` hides it from the legend. Hotspots are a band (limits) or wide invisible stroke (curves), plus a pill, all marked with `data-hotspot`. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
 | `progress.ts` | "Your progress" in the intro: rating counts and links to cards worth another look. |
 | `quiz.ts` | Splits a card by `#### Question / Hint / Answer / Links` into steps and renders them step by step, then the rating. Each opening starts a fresh quiz. |
 | `panel.ts` | The side panel around a quiz: in world space right of or below its anchor, or docked to the screen as a sheet on phones (see Decisions); frames the camera on it. |
@@ -65,7 +70,7 @@ The `.spc-pill-label` paragraph is the text of the hotspot's pill on the plot (c
 
 In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens a card, `#spc:intro` returns to the intro.
 
-**Adding a topic:** add a `GroupSpec` to `GROUPS` in `topics.ts` (remove its entry from `PLANNED`, which are laid out in a grid right of the Einstein group), and in `index.md` the axis labels of each plot and one card per hotspot. A missing card or note logs a console warning.
+**Adding a topic:** write its group in `groups/*.ts`, put it into `ROWS` in `topics.ts` (and remove its entry from `PLANNED`), and in `index.md` add the axis labels of each plot, its notes and one card per hotspot. A missing card or note logs a console warning. Pills of one plot must not overlap: check in the browser, and move a pill onto a curve (`kind: "curve"`) where two limits are too close.
 
 ## Decisions
 
@@ -81,16 +86,9 @@ In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens
 
 ## Still to add (from the script)
 
-- §2.7, §3.3 Two-state system: Schottky hump; link to the Einstein solid via the sign in the denominator of $C$.
-- §3.6 Debye model: $C \propto T^3$, density of states $\propto \omega^2$, comparison with Einstein.
-- §3.5 Molecular gases: freezing out of rotations and vibrations, ortho/para hydrogen.
-- §3.7, §5.3 Black-body radiation: Planck spectrum, Stefan–Boltzmann, Wien.
-- §5.4 Ideal Fermi fluid: Fermi–Dirac occupation, $C \propto T$, Fermi pressure.
-- §5.5 Ideal Bose fluid: BEC, condensate fraction.
-- §2.6, §3.3, §4.4 Ideal gas; §5.6 classical limit of quantum fluids.
 - §6 Ising model: 1D (no transition), mean field magnetization and susceptibility, 2D Onsager.
 - §7 Classical fluids: van der Waals isotherms, Maxwell construction.
-- Possibly: §1 probability (binomial → Gauss → Poisson), §8 thermodynamic potentials, §9 stochastic thermodynamics.
+- Possibly: §8 thermodynamic potentials, §9 stochastic thermodynamics.
 
 ## Ideas not yet done
 
