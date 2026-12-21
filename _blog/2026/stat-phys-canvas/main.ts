@@ -47,8 +47,16 @@ const groupFrame = (id: string, title: string, script: string) => {
 // --- Build the world ---------------------------------------------------------------------
 
 const intro = source.querySelector<HTMLElement>(".spc-intro")!;
-place(intro, INTRO.x, INTRO.y, INTRO.w);
+/** On narrow screens, the intro gets narrower so that it can be read at 100%. */
+const placeIntro = () => {
+  const w = Math.min(INTRO.w, Math.max(300, viewport.clientWidth - 24));
+  // Keeps its right edge, so the gap to the plots stays the same.
+  place(intro, INTRO.x + INTRO.w - w, INTRO.y, w);
+  intro.classList.toggle("is-compact", w < 560);
+};
+placeIntro();
 world.append(intro);
+window.addEventListener("resize", placeIntro);
 
 const hotspots: HotspotView[] = [];
 /** Cards that open from a note instead of a hotspot. */
@@ -143,7 +151,16 @@ const fitAll = () => {
   camera.fit(worldBounds());
 };
 const fitIntro = (instant = false) => {
-  camera.fit(camera.worldRect(intro), { padding: 32, maxZoom: 1.1, instant });
+  const rect = camera.worldRect(intro);
+  if (camera.fitZoom(rect, 32, 1.1) >= 0.75) {
+    camera.fit(rect, { padding: 32, maxZoom: 1.1, instant });
+    return;
+  }
+  // Too tall to fit readably (phones): fit its width and start at its top, below the back
+  // button. The rest is a drag away.
+  const k = camera.fitZoom({ ...rect, h: 1 }, 12, 1.1);
+  const top = rect.y - 68 / k;
+  camera.flyTo(rect.x + rect.w / 2, top + camera.height / k / 2, k, instant);
 };
 
 // In-canvas links: #spc:group/<id> flies to a group, #spc:card/<id> opens a card.

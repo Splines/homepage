@@ -22,9 +22,9 @@ Words live in `index.md`, geometry in TypeScript. KaTeX renders server-side as f
 | `/_layouts/canvas.html` | Minimal layout: viewport, world, back button, toolbar; puts the content into hidden `#canvas-source`. Reusable for other canvas pages. |
 | `topics.ts` | Data: groups, their plots (curves, axes, hotspots), notes, and planned (dashed) groups. All coordinates are world px. |
 | `plots.ts` | Draws a plot card with D3 (SVG, style of the Einstein solid post) and its hotspots: band (limits) or wide invisible stroke (curves), plus a pill. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
-| `panel.ts` | Side panel in world space, right of the plot. Splits a card by `#### Question / Hint / Answer / Links` into steps. |
+| `panel.ts` | Side panel: in world space right of or below the plot, or docked to the screen as a sheet on phones (see Decisions). Splits a card by `#### Question / Hint / Answer / Links` into steps. |
 | `camera.ts` | Pan/zoom state, one CSS transform on `#canvas-world`, flights via `d3.interpolateZoom`. |
-| `input.ts` | Drag/Space-drag pan, Ctrl+Space scrubby zoom, Ctrl/Alt+wheel and pinch zoom, Ctrl +/−/0, F (= Ctrl+0), Esc. Swallows the click after a drag. |
+| `input.ts` | Drag/Space-drag pan, Ctrl+Space scrubby zoom, Ctrl/Alt+wheel and pinch zoom, Ctrl +/−/0, F (= Ctrl+0), Esc. One finger pans everywhere, also over a panel. Swallows the click after a drag. |
 | `ratings.ts` | Ratings ("knew", "partly", "not-yet") in `localStorage` under `stat-phys-canvas:ratings`. |
 | `main.ts` | Wires it up: builds the world, in-canvas links, intro progress, toolbar. |
 
@@ -60,6 +60,8 @@ In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens
 
 - World-space HTML (not `<canvas>`), so KaTeX and text stay crisp and selectable. Drag selects text inside a panel; Space+drag pans there too.
 - The panel moves with the canvas instead of being docked to the screen, so it stays visually attached to its plot. Opening it flies the camera to frame plot + panel; other content fades.
+- Small screens: the panel goes right of the plot if both fit at ≥ 75% zoom (desktop, tablets in landscape), else below it if that fits (tablets in portrait). Otherwise (phones) it is docked to the screen as a sheet that scrolls on its own, at the bottom in portrait and on the right in landscape, and the camera frames the plot in the rest. The layout is chosen again when the viewport width changes (rotation), not on height-only changes (address bar).
+- Narrow screens get a narrower intro (`.is-compact`), fitted to the width at about 100% and aligned to its top. Touch screens (`hover: none` and `pointer: coarse`) see `.spc-controls-touch` instead of `.spc-controls-mouse` in the intro, bigger hit areas for pills and curves, and no hover styles.
 - Each opening starts the quiz fresh (cards are cloned); only ratings persist.
 - Math is always rendered by KaTeX at build time, never imitated in SVG text: anything with math that the scripts show (pill labels, axis labels, cards) comes from index.md. Unlike the Einstein solid post, whose axis labels are still SVG tspans in KaTeX fonts.
 - Legends must not give away answers (e.g. "classical", not "E = N k_B T").
@@ -83,4 +85,4 @@ In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens
 
 - Connection lines drawn between related plots across groups.
 - A minimap; deep links (`#card/...` in the URL) to reopen a card after reload.
-- Touch: panels are not optimized for small screens yet.
+- Touch: swipe down to close a bottom sheet; double tap to zoom.

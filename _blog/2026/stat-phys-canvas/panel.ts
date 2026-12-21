@@ -11,7 +11,10 @@
  *   #### Links      (once, at the end) connections to other topics, always shown
  *
  * After the last answer, the panel asks how well the reader knew it (see ratings.ts).
- * The panel lives in world space, so it moves and zooms with the canvas.
+ *
+ * Where the panel goes depends on the room on screen (see `Layout`): in world space right
+ * of or below its plot, so that it moves and zooms with the canvas, as long as both fit at
+ * a readable zoom; otherwise (phones) docked to the screen as a sheet.
  */
 
 import type { Camera } from "./camera";
@@ -59,6 +62,23 @@ function parse(source: HTMLElement): Parsed {
   return parsed;
 }
 
+/**
+ * - side: in world space, right of the anchor (wide screens)
+ * - below: in world space, below the anchor (e.g. tablets in portrait)
+ * - sheet-bottom / sheet-side: docked to the bottom / right edge of the screen (phones in
+ *   portrait / landscape); the camera frames the anchor in the rest of the screen
+ */
+type Layout = "side" | "below" | "sheet-bottom" | "sheet-side";
+
+/** Width of the panel in world px, as in the CSS. */
+const PANEL_WIDTH = 500;
+/** World px between anchor and panel. */
+const GAP = 24;
+/** Below this zoom, text in world space is too small to read comfortably. */
+const READABLE_ZOOM = 0.75;
+/** Screen px kept free at the top for the back button. */
+const TOP_CHROME = 64;
+
 const el = <K extends keyof HTMLElementTagNameMap>(
   tag: K,
   className: string,
@@ -85,12 +105,32 @@ export class Panel {
   readonly el = el("aside", "spc-panel");
   cardId: string | undefined;
   private anchor: HTMLElement | undefined;
+  private layout: Layout = "side";
   private readonly closeListeners: (() => void)[] = [];
 
   constructor(private readonly world: HTMLElement, private readonly camera: Camera) {
     this.el.hidden = true;
     this.el.setAttribute("aria-live", "polite");
     world.append(this.el);
+
+    // Rotating a phone or resizing the window may call for another layout. Height-only
+    // changes (mobile browsers showing or hiding their address bar) keep it, so the
+    // camera doesn't jump around.
+    let width = camera.width;
+    let frame = 0;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!this.cardId || camera.width === width) return;
+        width = camera.width;
+        this.place();
+        this.frame();
+      });
+    });
+  }
+
+  private get docked() {
+    return this.layout === "sheet-bottom" || this.layout === "sheet-side";
   }
 
   onClose(listener: () => void) {
@@ -108,11 +148,10 @@ export class Panel {
     this.cardId = cardId;
     this.anchor = anchor;
     this.render(parse(source));
-
-    const rect = this.camera.worldRect(anchor);
-    this.el.style.left = `${rect.x + rect.w + 24}px`;
-    this.el.style.top = `${rect.y}px`;
+    this.place();
     this.el.hidden = false;
+    // A docked sheet scrolls itself; start each card at the top.
+    this.el.scrollTop = 0;
     anchor.classList.add("is-focused");
     this.world.classList.add("has-focus");
     this.frame();
@@ -129,19 +168,80 @@ export class Panel {
     for (const listener of this.closeListeners) listener();
   }
 
-  /** Moves the camera to show the anchor and the panel side by side. */
+  /** Picks the layout for the current anchor and screen, and puts the panel there. */
+  private place() {
+    const a = this.camera.worldRect(this.anchor!);
+    const fits = (w: number, h: number) =>
+      this.camera.fitZoom({ x: 0, y: 0, w, h: h + 40 }, 40, 1.4) >= READABLE_ZOOM;
+    if (fits(a.w + GAP + PANEL_WIDTH, a.h)) this.layout = "side";
+    // Below: the anchor and at least the first question.
+    else if (fits(Math.max(a.w, PANEL_WIDTH), a.h + GAP + 160)) this.layout = "below";
+    else this.layout = this.camera.width > this.camera.height ? "sheet-side" : "sheet-bottom";
+
+    this.el.classList.toggle("is-docked", this.docked);
+    this.el.classList.toggle("is-docked-bottom", this.layout === "sheet-bottom");
+    this.el.classList.toggle("is-docked-side", this.layout === "sheet-side");
+    if (this.docked) {
+      // Outside the viewport, so it scrolls natively and the canvas input leaves it alone.
+      if (this.el.parentElement !== document.body) document.body.append(this.el);
+      this.el.style.left = this.el.style.top = "";
+      return;
+    }
+    if (this.el.parentElement !== this.world) this.world.append(this.el);
+    const below = this.layout === "below";
+    // Below a wider anchor, the panel takes its width, so both line up.
+    this.el.style.width = below && a.w > PANEL_WIDTH ? `${a.w}px` : "";
+    this.el.style.left = `${below ? a.x : a.x + a.w + GAP}px`;
+    this.el.style.top = `${below ? a.y + a.h + GAP : a.y}px`;
+  }
+
+  /** Moves the camera to show the anchor together with the panel. */
   private frame() {
     const a = this.camera.worldRect(this.anchor!);
+    const { width, height } = this.camera;
+
+    if (this.docked) {
+      // The anchor goes into the part of the screen that the sheet leaves free. A bottom
+      // sheet is measured at its full height, so the anchor stays put as the sheet grows.
+      const sheet = this.layout === "sheet-bottom"
+        ? Math.min(height, parseFloat(getComputedStyle(this.el).maxHeight) || height / 2)
+        : this.el.offsetWidth;
+      const region = this.layout === "sheet-bottom"
+        ? { x: 0, y: TOP_CHROME, w: width, h: height - sheet - TOP_CHROME }
+        : { x: 0, y: TOP_CHROME, w: width - sheet, h: height - TOP_CHROME };
+      this.camera.fitInto(a, region, { padding: 12, maxZoom: 1.4 });
+      return;
+    }
+
     const p = this.camera.worldRect(this.el);
-    const x = a.x;
+    const x = Math.min(a.x, p.x);
     const y = Math.min(a.y, p.y);
-    const w = p.x + p.w - x;
-    // Long panels: fit the anchor's height, the rest is a wheel away.
-    const h = Math.max(a.h, Math.min(p.h, a.h * 1.3));
+    const w = Math.max(a.x + a.w, p.x + p.w) - x;
+    // Long panels: show the anchor and the beginning of the panel, the rest is a scroll away.
+    const h = this.layout === "below"
+      ? a.h + GAP + Math.min(p.h, a.h * 0.6)
+      : Math.max(a.h, Math.min(p.h, a.h * 1.3));
     // Extra room at the top for the back button.
     const k = this.camera.fitZoom({ x, y, w, h: h + 40 }, 40, 1.4);
     const top = y - 80 / k;
-    this.camera.flyTo(x + w / 2, top + this.camera.height / k / 2, k);
+    this.camera.flyTo(x + w / 2, top + height / k / 2, k);
+  }
+
+  /** Brings a newly shown step into view: pans the canvas, or scrolls a docked sheet. */
+  private reveal(element: HTMLElement) {
+    if (!this.docked) {
+      this.camera.reveal(this.camera.worldRect(element));
+      return;
+    }
+    const panel = this.el.getBoundingClientRect();
+    const r = element.getBoundingClientRect();
+    const margin = 16;
+    let dy = 0;
+    if (r.bottom > panel.bottom - margin) dy = r.bottom - panel.bottom + margin;
+    if (r.top - dy < panel.top + margin) dy = r.top - panel.top - margin;
+    if (Math.abs(dy) < 1) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.el.scrollBy({ top: dy, behavior: smooth ? "smooth" : "instant" });
   }
 
   private render({ head, steps, links }: Parsed) {
@@ -161,7 +261,7 @@ export class Panel {
       if (revealingAll) return;
       next.classList.add("is-new");
       requestAnimationFrame(() => {
-        this.camera.reveal(this.camera.worldRect(next));
+        this.reveal(next);
       });
     }));
     for (const [i, item] of items.entries()) item.hidden = i > 0;

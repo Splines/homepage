@@ -11,9 +11,9 @@ katex:
 custom_css: /blog/2026/stat-phys-canvas/stat-phys-canvas.css
 vite_entrypoint: main.ts
 description: >
-  An interactive canvas of the curves and limits from statistical physics. Click a limit and try to re-derive it from first principles, step by step.
+  An interactive canvas of statistical physics to get the big picture, but also drill down into the derivations.
 excerpt: >
-  An interactive canvas of the curves and limits from my statistical physics lecture. Click a limit or a curve and try to re-derive it from first principles, with hints if you get stuck.
+  An interactive canvas of statistical physics to get the big picture, but also drill down into the derivations.
 ---
 
 <!--
@@ -43,7 +43,12 @@ While I love understanding every single step, the horizontal view matters too. T
 - **Pan:** drag the background, or hold <kbd>Space</kbd> and drag anywhere
 - **Zoom:** <kbd>Ctrl</kbd> or <kbd>Alt</kbd> + wheel, pinch, or hold <kbd>Ctrl</kbd>+<kbd>Space</kbd> and drag left/right
 - <kbd>F</kbd> or <kbd>Ctrl</kbd>+<kbd>0</kbd> shows everything, <kbd>Esc</kbd> closes a panel
-{: .spc-controls}
+{: .spc-controls .spc-controls-mouse}
+
+- **Pan:** drag with one finger
+- **Zoom:** pinch with two fingers
+- **Overview** in the toolbar shows everything, tap the background to close a panel
+{: .spc-controls .spc-controls-touch}
 
 </div>
 

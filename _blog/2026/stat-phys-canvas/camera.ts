@@ -30,7 +30,19 @@ export class Camera {
   constructor(
     private readonly viewport: HTMLElement,
     private readonly world: HTMLElement,
-  ) {}
+  ) {
+    // Keep the world point in the middle of the screen in place when the viewport changes
+    // size (window resize, phone rotation).
+    let width = this.width;
+    let height = this.height;
+    window.addEventListener("resize", () => {
+      const dx = (this.width - width) / 2;
+      const dy = (this.height - height) / 2;
+      width = this.width;
+      height = this.height;
+      if (dx || dy) this.set(this.x + dx, this.y + dy, this.k);
+    });
+  }
 
   get width() {
     return this.viewport.clientWidth;
@@ -107,6 +119,20 @@ export class Camera {
   fit(rect: Rect, { padding = 48, maxZoom = 1.25, instant = false } = {}) {
     const k = this.fitZoom(rect, padding, maxZoom);
     this.flyTo(rect.x + rect.w / 2, rect.y + rect.h / 2, k, instant);
+  }
+
+  /** Flies to show `rect` centered in `region`, a part of the viewport (screen pixels). */
+  fitInto(rect: Rect, region: Rect, { padding = 16, maxZoom = 1.25 } = {}) {
+    const k = clampZoom(Math.min(
+      Math.max(1, region.w - 2 * padding) / rect.w,
+      Math.max(1, region.h - 2 * padding) / rect.h,
+      maxZoom,
+    ));
+    // The world point that ends up in the middle of the screen when rect's center sits in
+    // the middle of the region.
+    const cx = rect.x + rect.w / 2 + (this.width / 2 - (region.x + region.w / 2)) / k;
+    const cy = rect.y + rect.h / 2 + (this.height / 2 - (region.y + region.h / 2)) / k;
+    this.flyTo(cx, cy, k);
   }
 
   /** Pans (at the current zoom) just enough that `rect` is visible, top edge first. */

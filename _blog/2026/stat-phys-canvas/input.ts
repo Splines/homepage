@@ -1,7 +1,8 @@
 /**
  * Mouse, touch and keyboard navigation, modeled after Photoshop and Figma:
  *
- * - drag (left or middle button) pans, except inside a side panel, where it selects text
+ * - drag (left or middle button) pans, except inside a side panel, where it selects text;
+ *   one finger pans everywhere
  * - hold Space and drag pans everywhere, also inside a side panel
  * - hold Ctrl+Space and drag right/left zooms in/out around the point where the drag
  *   started; a click zooms in a step, with Alt a step out
@@ -17,6 +18,8 @@ import type { Camera } from "./camera";
 
 /** Pointer travel (px) after which a press becomes a drag. */
 const DRAG_THRESHOLD = 4;
+/** The same for fingers and pens, which wobble more during a tap. */
+const TOUCH_DRAG_THRESHOLD = 10;
 /** Where a plain drag must not pan, so that text can be selected. */
 const NO_PAN = ".spc-panel, .spc-chrome";
 
@@ -29,6 +32,7 @@ export function setUpInput(viewport: HTMLElement, camera: Camera, actions: {
   let mode: Mode = "idle";
   let spaceDown = false;
   let suppressClick = false;
+  let dragThreshold = DRAG_THRESHOLD;
   const start = { x: 0, y: 0, k: 1 };
   const last = { x: 0, y: 0 };
   const pointers = new Map<number, { x: number; y: number }>();
@@ -87,9 +91,12 @@ export function setUpInput(viewport: HTMLElement, camera: Camera, actions: {
       mode = spaceDown && (e.ctrlKey || e.metaKey) ? "zoom" : "pan";
       capture(e.pointerId);
       e.preventDefault();
-    } else if (!target.closest(NO_PAN)) {
+    } else if (e.pointerType !== "mouse" || !target.closest(NO_PAN)) {
+      // Fingers pan everywhere: touch screens select text with a long press instead, and a
+      // panel on the canvas would otherwise be impossible to scroll.
       mode = "pending";
     }
+    dragThreshold = e.pointerType === "mouse" ? DRAG_THRESHOLD : TOUCH_DRAG_THRESHOLD;
     updateCursor(e);
   });
 
@@ -108,7 +115,7 @@ export function setUpInput(viewport: HTMLElement, camera: Camera, actions: {
       return;
     }
 
-    if (mode === "pending" && Math.hypot(p.x - start.x, p.y - start.y) > DRAG_THRESHOLD) {
+    if (mode === "pending" && Math.hypot(p.x - start.x, p.y - start.y) > dragThreshold) {
       mode = "pan";
       capture(e.pointerId);
       // Ends a text selection that the press may have started.
