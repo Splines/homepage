@@ -1,0 +1,81 @@
+---
+---
+{% comment %}
+A full-viewport, pannable and zoomable canvas instead of a text column (first used by
+_blog/2026/stat-phys-canvas). The page's content goes into the hidden #canvas-source,
+from where the page's own script (`vite_entrypoint`) moves it onto the canvas.
+{% endcomment %}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <title>{{ page.title }}</title>
+  {% vite_client_tag %}
+  <meta content="{{ page.title }}" property="og:title">
+
+  {% assign canonical_url = page.url | absolute_url %}
+  <meta content="{{ canonical_url }}" property="og:url">
+  <meta content="{{ site.title }}" property="og:site_name">
+  <meta content="en_US" property="og:locale">
+  <meta content="article" property="og:type">
+
+  {% if page.draft %}
+  <!-- Drafts live under a hidden URL. Keep them out of search engines in case it leaks. -->
+  <meta content="noindex" name="robots">
+  {% else %}
+  <link href="{{ canonical_url }}" rel="canonical">
+  {% endif %}
+
+  {% assign description = page.description | default: page.excerpt | default: site.description
+  | strip_html | strip_newlines | strip | truncate: 160 | escape %}
+  <meta content="{{ description }}" name="description">
+  <meta content="{{ description }}" property="og:description">
+
+  {% include font-preload.html %}
+  <link href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+
+  {% if page.custom_css %}
+  <link href="{{ page.custom_css | relative_url }}" rel="stylesheet">
+  {% endif %}
+
+  {% if page.katex.enabled %}
+  <link href="{{ '/assets/katex/katex.min.css' | relative_url }}" rel="stylesheet">
+  {% vite_typescript_tag math-selection %}
+  {% if page.katex_site_macros contains '\explain' %}
+  <link href="{{ '/assets/css/explain.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+  {% endif %}
+  {% endif %}
+
+  {% if page.vite_entrypoint %}
+  {% assign post_dir_length = page.relative_path.size | minus: page.name.size %}
+  {% assign post_entrypoint = page.relative_path | slice: 0, post_dir_length | append: page.vite_entrypoint | prepend: '/' %}
+  {% vite_typescript_tag {{ post_entrypoint }} %}
+  {% endif %}
+</head>
+
+<body class="canvas-page">
+  <main id="canvas-viewport" class="canvas-viewport">
+    <div id="canvas-world" class="canvas-world"></div>
+  </main>
+
+  <a class="canvas-back spc-chrome" href="{{ '/' | relative_url }}">
+    <svg aria-hidden="true">
+      <use xlink:href="/assets/icons/basics.svg#icon-back"></use>
+    </svg>
+    <span>Back</span>
+  </a>
+  <nav id="canvas-toolbar" class="canvas-toolbar spc-chrome" aria-label="Canvas view"></nav>
+
+  <noscript>
+    <p class="canvas-noscript">This page is an interactive canvas and needs JavaScript.</p>
+  </noscript>
+
+  <div id="canvas-source" hidden>
+    {{ content }}
+  </div>
+</body>
+
+</html>

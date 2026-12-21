@@ -1,0 +1,86 @@
+# Statistical Physics Canvas
+
+Notes for agents working on this post. Repo-wide conventions are in `/SPECS.md`.
+
+## Goal
+
+An exam-prep tool for the owner's statistical physics lecture: a full-viewport, pannable and zoomable canvas with the lecture's plots, grouped by topic. Every curve and every limit ($T \to 0$, $T \to \infty$, ...) is a hotspot. Clicking one opens a side panel next to the plot that **asks questions step by step** ("State the Dulong–Petit law", then "Where does it come from?"). The reader thinks first, can reveal hints one at a time and then the answer. At the end, they rate how well they knew it. The ratings mark what to revisit.
+
+- Answers give the **gist and the decisive step**, not every line of algebra, and point to the script section by number and name (e.g. "§2.8 Einstein model").
+- Questions need no input from the reader, they are just shown.
+- The canvas should also reveal **links between topics** (the "Connections" at the end of a card, the dashed frames of planned topics).
+- Source of the physics: the lecture script, `/home/domin/dev/uni/stat-phys/knowledge-base/StatPhys.mmd/StatPhys.mmd` (Mathpix Markdown, ~6300 lines; `grep -n 'section\*' StatPhys.mmd` gives the outline). Section numbers in cards refer to it.
+- Status: draft (`draft: true`, hidden permalink). Prototype with the Einstein solid only.
+
+## Architecture
+
+Words live in `index.md`, geometry in TypeScript. KaTeX renders server-side as for every post, so cards can use `$...$`, `$$...$$` and the front matter macros.
+
+| File | Role |
+|---|---|
+| `index.md` | Intro (`.spc-intro`), axis labels (`.spc-axis-labels[data-plot]` with a `.spc-x-label` and a `.spc-y-label` paragraph), notes (`[data-note]`) and cards (`[data-card]`). Uses `layout: canvas`. |
+| `/_layouts/canvas.html` | Minimal layout: viewport, world, back button, toolbar; puts the content into hidden `#canvas-source`. Reusable for other canvas pages. |
+| `topics.ts` | Data: groups, their plots (curves, axes, hotspots), notes, and planned (dashed) groups. All coordinates are world px. |
+| `plots.ts` | Draws a plot card with D3 (SVG, style of the Einstein solid post) and its hotspots: band (limits) or wide invisible stroke (curves), plus a pill. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
+| `panel.ts` | Side panel in world space, right of the plot. Splits a card by `#### Question / Hint / Answer / Links` into steps. |
+| `camera.ts` | Pan/zoom state, one CSS transform on `#canvas-world`, flights via `d3.interpolateZoom`. |
+| `input.ts` | Drag/Space-drag pan, Ctrl+Space scrubby zoom, Ctrl/Alt+wheel and pinch zoom, Ctrl +/−/0, F (= Ctrl+0), Esc. Swallows the click after a drag. |
+| `ratings.ts` | Ratings ("knew", "partly", "not-yet") in `localStorage` under `stat-phys-canvas:ratings`. |
+| `main.ts` | Wires it up: builds the world, in-canvas links, intro progress, toolbar. |
+
+Card format (in `index.md`, inside `<div class="spc-card" data-card="<group>/<id>" markdown="1">`):
+
+```md
+$T \gg \theta$
+{: .spc-pill-label}
+
+### Title, may contain $math$
+Script: §x.y Name · §x.z Name
+{: .spc-script}
+
+#### Question
+...
+#### Hint        (zero or more, revealed one by one)
+...
+#### Answer
+...
+#### Question    (next step, shown after the previous answer)
+...
+#### Links       (optional, once at the end)
+- [Debye model](#spc:group/debye)
+```
+
+The `.spc-pill-label` paragraph is the text of the hotspot's pill on the plot (cards opened from a note need none). It is left out of the panel.
+
+In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens a card, `#spc:intro` returns to the intro.
+
+**Adding a topic:** add a `GroupSpec` to `GROUPS` in `topics.ts` (remove its entry from `PLANNED`, which are laid out in a grid right of the Einstein group), and in `index.md` the axis labels of each plot and one card per hotspot. A missing card or note logs a console warning.
+
+## Decisions
+
+- World-space HTML (not `<canvas>`), so KaTeX and text stay crisp and selectable. Drag selects text inside a panel; Space+drag pans there too.
+- The panel moves with the canvas instead of being docked to the screen, so it stays visually attached to its plot. Opening it flies the camera to frame plot + panel; other content fades.
+- Each opening starts the quiz fresh (cards are cloned); only ratings persist.
+- Math is always rendered by KaTeX at build time, never imitated in SVG text: anything with math that the scripts show (pill labels, axis labels, cards) comes from index.md. Unlike the Einstein solid post, whose axis labels are still SVG tspans in KaTeX fonts.
+- Legends must not give away answers (e.g. "classical", not "E = N k_B T").
+- The viewport's `scroll` is turned into camera pans, since focusing elements scrolls even `overflow: hidden` containers.
+- D3 (`d3` in `dependencies`, tree-shaken by Vite) is used for scales, paths and `interpolateZoom`. Pan/zoom input is custom, as `d3-zoom` doesn't fit the Photoshop-style controls.
+
+## Still to add (from the script)
+
+- §2.7, §3.3 Two-state system: Schottky hump; link to the Einstein solid via the sign in the denominator of $C$.
+- §3.6 Debye model: $C \propto T^3$, density of states $\propto \omega^2$, comparison with Einstein.
+- §3.5 Molecular gases: freezing out of rotations and vibrations, ortho/para hydrogen.
+- §3.7, §5.3 Black-body radiation: Planck spectrum, Stefan–Boltzmann, Wien.
+- §5.4 Ideal Fermi fluid: Fermi–Dirac occupation, $C \propto T$, Fermi pressure.
+- §5.5 Ideal Bose fluid: BEC, condensate fraction.
+- §2.6, §3.3, §4.4 Ideal gas; §5.6 classical limit of quantum fluids.
+- §6 Ising model: 1D (no transition), mean field magnetization and susceptibility, 2D Onsager.
+- §7 Classical fluids: van der Waals isotherms, Maxwell construction.
+- Possibly: §1 probability (binomial → Gauss → Poisson), §8 thermodynamic potentials, §9 stochastic thermodynamics.
+
+## Ideas not yet done
+
+- Connection lines drawn between related plots across groups.
+- A minimap; deep links (`#card/...` in the URL) to reopen a card after reload.
+- Touch: panels are not optimized for small screens yet.
