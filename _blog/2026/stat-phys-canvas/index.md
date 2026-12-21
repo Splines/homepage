@@ -688,6 +688,26 @@ $F a / k_B T$
 
 </div>
 
+<div class="spc-axis-labels" data-plot="toy-models-zipper" markdown="1">
+
+$\langle n \rangle$
+{: .spc-y-label}
+
+$k_B T / \epsilon$
+{: .spc-x-label}
+
+</div>
+
+<div class="spc-axis-labels" data-plot="toy-models-paramagnet" markdown="1">
+
+$\langle M \rangle / N \mu$
+{: .spc-y-label}
+
+$\mu h / k_B T$
+{: .spc-x-label}
+
+</div>
+
 <div class="spc-axis-labels" data-plot="debye-heat" markdown="1">
 
 $C / 3 N k_B$
@@ -830,11 +850,41 @@ How do you update a probability when new data comes in?
 
 </div>
 
+<div class="spc-note" data-note="probability/characteristic-function" markdown="1">
+
+### Characteristic function
+
+How do you get all moments from one function, and when are there none?
+
+<button type="button" class="spc-quiz">Quiz me</button>
+
+</div>
+
+<div class="spc-note" data-note="probability/fokker-planck" markdown="1">
+
+### Fokker–Planck equation
+
+Sheet 2: why must diffusion and friction be related?
+
+<button type="button" class="spc-quiz">Quiz me</button>
+
+</div>
+
 <div class="spc-note" data-note="probability/entropy" markdown="1">
 
 ### Information entropy
 
 Which distribution is the least biased, and how does it lead to $S = k_B \ln \Omega$?
+
+<button type="button" class="spc-quiz">Quiz me</button>
+
+</div>
+
+<div class="spc-note" data-note="probability/mutual-information" markdown="1">
+
+### Mutual information
+
+Sheet 3: how much does the fruit tell you about the box?
 
 <button type="button" class="spc-quiz">Quiz me</button>
 
@@ -895,6 +945,16 @@ What goes wrong without the $1 / N!$, and when does mixing raise the entropy?
 ### Pressure of a two-state system
 
 Sheet 5: what if the excitation energy depends on the volume?
+
+<button type="button" class="spc-quiz">Quiz me</button>
+
+</div>
+
+<div class="spc-note" data-note="two-state/lattice" markdown="1">
+
+### Atoms on a lattice
+
+Sheet 4: what is the chemical potential of a few atoms on many sites?
 
 <button type="button" class="spc-quiz">Quiz me</button>
 
@@ -1050,6 +1110,16 @@ Why does a Fermi gas push back even at $T = 0$, and what does it hold up?
 
 </div>
 
+<div class="spc-note" data-note="fermi/holes" markdown="1">
+
+### Particle–hole symmetry
+
+Sheet 9: why may you count the empty states instead of the particles?
+
+<button type="button" class="spc-quiz">Quiz me</button>
+
+</div>
+
 <div class="spc-note" data-note="bose/trap" markdown="1">
 
 ### Condensates in atom traps
@@ -1118,17 +1188,47 @@ so $\sigma^2 = N p q$. Shortcut: $i$ is a sum of $N$ independent 0/1 variables w
 
 #### Question
 
-The plot shows $N = 20$, $p = 0.3$: slightly lopsided. How skewed is a binomial distribution, and when does that vanish?
+Sheet 1: and the third moment $\langle i^3 \rangle$?
+
+#### Hint
+
+One more $p \, \partial_p$. Or start from the factorial moment $\langle i (i - 1) (i - 2) \rangle$.
 
 #### Answer
 
-The third cumulant is $\kappa_3 = N p q (q - p)$ (sheet 3), so the skewness is
+$$
+\langle i^3 \rangle = N p + 3 N (N - 1) p^2 + N (N - 1) (N - 2) p^3
+$$
+
+Factorial moments are simpler, since each factor cancels against the binomial coefficient: $\langle i (i - 1) (i - 2) \rangle = N (N - 1) (N - 2) p^3$. With $i^3 = i (i - 1) (i - 2) + 3 i (i - 1) + i$, the rest follows.
+
+#### Question
+
+Sheet 3: calculate the third cumulant $\kappa_3 = \langle (i - \mu)^3 \rangle$.
+
+#### Hint
+
+Expand it and insert the moments. Or shorter: cumulants of independent variables add.
+
+#### Answer
+
+$i$ is a sum of $N$ independent 0/1 variables. One of them has $\langle i \rangle = \langle i^2 \rangle = \langle i^3 \rangle = p$, so its third cumulant is $p - 3 p^2 + 2 p^3 = p q (q - p)$, and
+
+$$
+\kappa_3 = \langle i^3 \rangle - 3 \langle i^2 \rangle \langle i \rangle + 2 \langle i \rangle^3 = N p q (q - p)
+$$
+
+#### Question
+
+The plot shows $N = 20$, $p = 0.3$: slightly lopsided. How does the skewness $\kappa_3 / \sigma^3$ depend on $p$ and $N$?
+
+#### Answer
 
 $$
 \frac{\kappa_3}{\sigma^3} = \frac{q - p}{\sqrt{N p q}}
 $$
 
-Zero for $p = \frac{1}{2}$, and it falls like $1 / \sqrt{N}$: here $0.4 / \sqrt{4.2} \approx 0.2$, the tail towards large $i$ is the longer one.
+Positive for $p < \frac{1}{2}$, zero for $p = \frac{1}{2}$, negative for $p > \frac{1}{2}$. It diverges for $p \to 0$ and $p \to 1$, where the distribution is squeezed against its edge. And it falls like $1 / \sqrt{N}$: here $0.4 / \sqrt{4.2} \approx 0.2$, the tail towards large $i$ is the longer one.
 
 #### Links
 
@@ -1144,7 +1244,7 @@ Gauss
 
 ### From binomial to Gauss
 
-Script: §1.9 Gauss distribution · Sheet 1, Exercise 1.2 · Sheet 2, Exercise 1.1
+Script: §1.9 Gauss distribution · Sheet 1, Exercise 1.2 · Sheet 2, Exercise 1.1 · Sheet 2, Exercise A
 {: .spc-script}
 
 #### Question
@@ -1182,6 +1282,44 @@ and normalization fixes the prefactor. Higher orders are suppressed by powers of
 
 #### Question
 
+Sheet 1: show that $\mu$ and $\sigma^2$ in the Gaussian really are its mean and variance.
+
+#### Hint
+
+Substitute $y = x - \mu$. For $\langle y^2 \rangle$, differentiate $\int_{-\infty}^\infty e^{-a y^2} \, \mathrm{d} y = \sqrt{\pi / a}$ with respect to $a$.
+
+#### Answer
+
+$\langle y \rangle = 0$, since the integrand is odd, so $\langle x \rangle = \mu$. The derivative gives $\int y^2 e^{-a y^2} \, \mathrm{d} y = \frac{1}{2a} \sqrt{\pi / a}$, so $\langle y^2 \rangle = \frac{1}{2a} = \sigma^2$ with $a = 1 / 2 \sigma^2$. Then $\langle x^2 \rangle = \langle (y + \mu)^2 \rangle = \sigma^2 + \mu^2$.
+
+#### Question
+
+Sheet 2: where does Stirling's formula come from? Derive it with its next term, $\ln n! \approx n \ln n - n + \frac{1}{2} \ln (2 \pi n)$.
+
+#### Hint
+
+Start from $n! = \int_0^\infty x^n e^{-x} \, \mathrm{d} x$ and substitute $x = n y$.
+
+#### Hint
+
+The integrand becomes $e^{n f(y)}$. For large $n$, only the surroundings of the maximum of $f$ count (saddle point).
+
+#### Answer
+
+$$
+n! = n^{n + 1} \int_0^\infty e^{n f(y)} \, \mathrm{d} y, \qquad f(y) = \ln y - y
+$$
+
+$f' = \frac{1}{y} - 1$ vanishes at $y = 1$, where $f = -1$ and $f'' = -1$. So $f(y) \approx -1 - \frac{1}{2} (y - 1)^2$, and the integral is a Gaussian of width $1 / \sqrt{n}$:
+
+$$
+n! \approx n^{n + 1} e^{-n} \sqrt{\frac{2 \pi}{n}} = \sqrt{2 \pi n} \; n^n e^{-n}
+$$
+
+Its narrow width allows extending the limits to $\pm \infty$. Already for $n = 10$, $\ln n!$ is off by only $0.01$.
+
+#### Question
+
 Why does this matter so much for statistical physics?
 
 #### Answer
@@ -1215,6 +1353,23 @@ With $i$ steps to the right, $x = (2 i - N) a$, and $i$ is binomial with $p = \f
 
 #### Question
 
+Sheet 2: write down the probability $p(N, m)$ to be at $x = m a$ after $N$ steps, and its limit for large $N$.
+
+#### Hint
+
+How many steps to the right does it take to get to $m$? And which $m$ can be reached at all?
+
+#### Answer
+
+$$
+p(N, m) = \frac{1}{2^N} \, \frac{N!}{\left( \frac{N + m}{2} \right)! \, \left( \frac{N - m}{2} \right)!}
+\approx \frac{2}{\sqrt{2 \pi N}} \, e^{-m^2 / 2N}
+$$
+
+The 2 is easy to miss: $m$ has the same parity as $N$, so only every second $m$ can be reached, and those share the whole probability. The derivation is the one for the [binomial distribution](#spc:card/probability/gauss).
+
+#### Question
+
 The walk in the plot starts at $0$, and $\langle x \rangle = 0$. Why does it spend almost all its time above $0$ instead of oscillating around it?
 
 #### Hint
@@ -1238,7 +1393,7 @@ $\pm \sigma(t)$
 
 ### Diffusion
 
-Script: §1.11 Random walks · §1.13 Addition of random variables · Sheet 2, Exercise 1.2
+Script: §1.11 Random walks · §1.13 Addition of random variables · Sheet 2, Exercise 1, Part 2
 {: .spc-script}
 
 #### Question
@@ -1283,7 +1438,7 @@ $\alpha = 1$: a straight line of slope 1 in a log-log plot, and $D$ from the pre
 
 ### Poisson distribution
 
-Script: §1.10 Poisson distribution · Sheet 1, Exercise 1.3
+Script: §1.10 Poisson distribution · Sheet 1, Exercise 1.3 · Sheet 1, Exercise A
 {: .spc-script}
 
 #### Question
@@ -1318,6 +1473,52 @@ Mean and variance?
 
 Both $\mu$. From the binomial $N p q$ with $q \to 1$, or directly: $\langle i (i - 1) \rangle = \mu^2$, so $\langle i^2 \rangle = \mu + \mu^2$ and $\sigma^2 = \mu$.
 
+#### Question
+
+Sheet 1: and the fourth moment $\langle i^4 \rangle$?
+
+#### Hint
+
+What is $\langle i (i - 1) \cdots (i - k + 1) \rangle$?
+
+#### Answer
+
+The factorial moments are simply $\mu^k$: the factors cancel against $i!$, and the rest of the sum is $\mu^k e^\mu$. With $i^4 = i (i - 1) (i - 2) (i - 3) + 6 i (i - 1) (i - 2) + 7 i (i - 1) + i$:
+
+$$
+\langle i^4 \rangle = \mu^4 + 6 \mu^3 + 7 \mu^2 + \mu
+$$
+
+#### Question
+
+Sheet 1: how likely is it that two of $150$ students share a birthday? And from how many students on is it more likely than not?
+
+#### Hint
+
+Calculate the probability that all birthdays are different.
+
+#### Answer
+
+Student $k + 1$ has to avoid the $k$ days already taken:
+
+$$
+P(\text{all different}) = \prod_{k = 0}^{n - 1} \left( 1 - \frac{k}{365} \right)
+$$
+
+For $n = 150$ this is $\approx 2 \cdot 10^{-16}$, so a shared birthday is practically certain. It drops below $\frac{1}{2}$ at only $n = 23$.
+
+#### Question
+
+Why so few? Estimate it with the Poisson distribution.
+
+#### Hint
+
+Count pairs of students, not students.
+
+#### Answer
+
+There are $\frac{n (n - 1)}{2}$ pairs, and each coincides with the small probability $\frac{1}{365}$. So the number of coincidences is roughly Poisson-distributed with $\mu = \frac{n (n - 1)}{2 \cdot 365}$, and none happens with $e^{-\mu}$. That is $\frac{1}{2}$ for $\mu = \ln 2$, i.e. $n (n - 1) \approx 506 = 23 \cdot 22$. The number of pairs grows like $n^2$.
+
 #### Links
 
 - The particle number of an ideal gas fluctuates like this: $\sigma_N^2 = \langle N \rangle$, see [Grandcanonical ensemble](#spc:card/grand-canonical/ensemble).
@@ -1328,7 +1529,7 @@ Both $\mu$. From the binomial $N p q$ with $q \to 1$, or directly: $\langle i (i
 
 ### Bayes' theorem
 
-Script: §1.5 Joint, marginal and conditional probabilities · §1.6 Bayesian interpretation of probability · Sheet 1, Exercise B · Sheet 3, Exercise B
+Script: §1.5 Joint, marginal and conditional probabilities · §1.6 Bayesian interpretation of probability · Sheet 1, Exercise B
 {: .spc-script}
 
 #### Question
@@ -1359,6 +1560,26 @@ $p(H \vert D) \propto p(D \vert H) \, p(H)$: posterior $\propto$ likelihood $\ti
 
 #### Question
 
+Sheet 1: before 9/11, take $P(A) = 5 \cdot 10^{-5}$ for a terrorist attack on a given day. By accident, planes had hit a skyscraper in New York on two of the last $25\,000$ days. In an attack, a plane surely hits. How likely was an attack after the first plane, and after the second?
+
+#### Hint
+
+$P(B \vert \bar{A}) = 2 / 25\,000 = 8 \cdot 10^{-5}$ and $P(B \vert A) = 1$. For the second plane, start from the result for the first.
+
+#### Answer
+
+$$
+p_1 = \frac{p_0}{p_0 + P(B \vert \bar{A}) \, (1 - p_0)} \approx 0.38
+$$
+
+$$
+p_2 = \frac{p_1}{p_1 + P(B \vert \bar{A}) \, (1 - p_1)} \approx 0.9999
+$$
+
+Both explanations are about equally rare ($8 \cdot 10^{-5}$ against $5 \cdot 10^{-5}$), so one plane leaves it open, with an accident slightly ahead. After two, an accident is practically ruled out: two independent accidents would be needed.
+
+#### Question
+
 A coin with unknown bias $\mu$ and a flat prior shows $m$ heads in $N$ throws. What is the posterior?
 
 #### Answer
@@ -1378,6 +1599,148 @@ Frequentist versus Bayesian, in one sentence each. And what does statistical phy
 #### Answer
 
 Frequentist: probability is the limit of a relative frequency in many repetitions. Bayesian: probability is a degree of belief, updated with data, starting from a prior. Statistical physics needs neither many repetitions nor a free prior: one system with very many degrees of freedom provides the statistics.
+
+</div>
+
+<div class="spc-card" data-card="probability/characteristic-function" markdown="1">
+
+### Characteristic function
+
+Script: §1.7 Average and variance · §1.13 Addition of random variables · Sheet 3, Exercise 1.1–1.2
+{: .spc-script}
+
+#### Question
+
+What is the characteristic function of a random variable, and what is it good for?
+
+#### Answer
+
+$G(k) = \langle e^{i k x} \rangle$, the Fourier transform of the distribution. It generates the moments, $\langle x^m \rangle = (-i)^m \, G^{(m)}(0)$, and its logarithm generates the cumulants (mean, variance, ...). For a sum of independent variables, the characteristic functions multiply and the cumulants add.
+
+#### Question
+
+Sheet 3: an experiment succeeds with probability $q$. The first success comes in attempt $n = 1, 2, \dots$ with $p_n = q (1 - q)^{n - 1}$. Find $G(k)$ and the first two moments.
+
+#### Hint
+
+It is a geometric series in $(1 - q) \, e^{i k}$.
+
+#### Answer
+
+$$
+G(k) = \frac{q \, e^{i k}}{1 - (1 - q) \, e^{i k}}
+$$
+
+$$
+\langle n \rangle = \frac{1}{q}, \qquad
+\langle n^2 \rangle = \frac{2 - q}{q^2}
+$$
+
+So the variance is $\frac{1 - q}{q^2}$. Checks: $G(0) = 1$, and for $q = 1$ the first attempt always succeeds. With $q = \frac{1}{6}$, you wait six throws for a six on average.
+
+#### Question
+
+Sheet 3: normalize the Cauchy (Lorentz) distribution $f(x) = c \, \frac{\gamma}{(x - x_0)^2 + \gamma^2}$. What are its median and its moments?
+
+#### Hint
+
+How does $f(x)$ decay for large $\lvert x \rvert$? Compare the integrands of $\langle x \rangle$ and $\langle x^2 \rangle$.
+
+#### Answer
+
+$c = \frac{1}{\pi}$ (the integral is an $\arctan$), and the median is $x_0$ by symmetry. But the tails $\sim 1 / x^2$ are too heavy for moments: $\langle x \rangle$ is undefined ($\infty - \infty$, each half diverges logarithmically), and $\langle x^2 \rangle = \infty$.
+
+#### Question
+
+What does that mean for values far from the median, compared to a Gaussian?
+
+#### Answer
+
+They are far more common. For $\gamma = 1$, $P(\lvert x - x_0 \rvert > a) \approx \frac{2}{\pi a}$: about $6 \, \%$ of the values lie further away than $10 \gamma$. For a Gaussian, $10 \sigma$ has a probability of $\sim 10^{-23}$. A few huge values dominate every average, so the sample mean never settles down, but the sample median does.
+
+#### Links
+
+- The skewness, a normalized third cumulant: [Binomial distribution](#spc:card/probability/binomial).
+- Why sums become Gaussian, and why Cauchy variables don't: [Central limit theorem](#spc:card/probability/clt).
+
+</div>
+
+<div class="spc-card" data-card="probability/fokker-planck" markdown="1">
+
+### Fokker–Planck equation
+
+Script: §1.11 Random walks (rate equation approach) · Sheet 2, Exercise B
+{: .spc-script}
+
+#### Question
+
+A random walker has a drift velocity $v(x)$ and a diffusion constant $D(x)$. Which equation does $p(x, t)$ obey, and why does it have the form of a continuity equation?
+
+#### Answer
+
+$$
+\partial_t p = -\partial_x J, \qquad J = v(x) \, p - \partial_x \left( D(x) \, p \right)
+$$
+
+the Fokker–Planck equation. Probability is conserved: it only flows from one place to another, with a drift current and a diffusion current. Derivation: expand the balance of the jumps to second order in $\Delta x$, with the jump probabilities taken where the walker starts,
+
+$$
+\begin{aligned}
+p(x, t + \Delta t) = {} & (p_\text{right} \, p)(x - \Delta x, t) \\
+& + (p_\text{left} \, p)(x + \Delta x, t)
+\end{aligned}
+$$
+
+(plus a probability to stay, if $D$ depends on $x$).
+
+#### Question
+
+Sheet 2: an overdamped particle sits in a harmonic potential $U = \frac{1}{2} k x^2$, e.g. a colloid in an optical trap. What is its stationary distribution?
+
+#### Hint
+
+Overdamped means that friction balances the force: $\xi v = -\partial_x U = -k x$.
+
+#### Hint
+
+Stationary means that $J$ is constant. What is its value at $x = \pm \infty$?
+
+#### Answer
+
+$J$ vanishes at infinity, so everywhere: drift and diffusion balance at every point.
+
+$$
+-\frac{k x}{\xi} \, p_s = D \, \partial_x p_s
+\;\; \Rightarrow \;\;
+p_s = \sqrt{\frac{k}{2 \pi \xi D}} \; e^{-k x^2 / 2 \xi D}
+$$
+
+#### Question
+
+Compare with the Boltzmann distribution. What follows for $D$ and $\xi$?
+
+#### Answer
+
+$p_s \propto e^{-U / k_B T}$ requires
+
+$$
+D = \frac{k_B T}{\xi}
+$$
+
+the Einstein relation. Friction and diffusion both come from collisions with the same solvent molecules, so they can't be independent: the more friction, the less diffusion (a fluctuation–dissipation relation).
+
+#### Question
+
+What are the first two moments of $p_s$, and what do they mean?
+
+#### Answer
+
+$\langle x \rangle = 0$, the minimum of the potential, and $\langle x^2 \rangle = \xi D / k = k_B T / k$. So $\langle U \rangle = \frac{1}{2} k_B T$: equipartition. The friction only sets how fast this state is reached. In the lab, $\langle x^2 \rangle$ is used to measure the stiffness $k$ of an optical trap.
+
+#### Links
+
+- Without the trap, the spread grows forever: [Diffusion](#spc:card/probability/diffusion).
+- [Equipartition theorem](#spc:card/equilibrium/equipartition)
 
 </div>
 
@@ -1420,12 +1783,100 @@ $$
 p_i = \frac{e^{-\beta E_i}}{Z}
 $$
 
-the Boltzmann distribution, with $\beta$ fixed by $\langle E \rangle$ (it turns out to be $1 / k_B T$). Fixing $\langle N \rangle$ too gives the grandcanonical ensemble (sheet 3): $p_i \propto e^{-\beta (E_i - \mu N_i)}$, so the new multiplier is $-\beta \mu$, the chemical potential.
+the Boltzmann distribution, with $\beta$ fixed by $\langle E \rangle$ (it turns out to be $1 / k_B T$).
+
+#### Question
+
+Sheet 3: now the system also exchanges particles, and $\langle N \rangle$ is fixed too. What is $p_i$, and what does the new multiplier mean?
+
+#### Answer
+
+A third multiplier $\gamma$ gives $-\ln p_i - 1 - \lambda - \beta E_i - \gamma N_i = 0$, so
+
+$$
+p_i = \frac{1}{Z_G} \, e^{-\beta E_i - \gamma N_i} = \frac{1}{Z_G} \, e^{-\beta (E_i - \mu N_i)}
+$$
+
+with $\gamma = -\beta \mu$: the grandcanonical ensemble. As $\beta$ stands for the temperature of the energy reservoir, $\gamma$ stands for the chemical potential of the particle reservoir.
 
 #### Links
 
 - For two outcomes, $S$ is the entropy of the [Two-state system](#spc:card/two-state/entropy).
-- The physical derivation of the Boltzmann factor: [From microcanonical to canonical](#spc:card/equilibrium/boltzmann).
+- The physical derivation of the Boltzmann factor: [From microcanonical to canonical](#spc:card/equilibrium/boltzmann), and with particles: [The grandcanonical ensemble](#spc:card/grand-canonical/ensemble).
+
+</div>
+
+<div class="spc-card" data-card="probability/mutual-information" markdown="1">
+
+### Mutual information
+
+Script: §1.15 Mutual information · §1.5 Joint, marginal and conditional probabilities · Sheet 3, Exercise B
+{: .spc-script}
+
+#### Question
+
+Two random variables $x$ and $y$ have the joint distribution $p_{x, y}$. Define the joint entropy, the conditional entropy and the mutual information.
+
+#### Answer
+
+$$
+\begin{aligned}
+S(x, y) &= -\sum_{x, y} p_{x, y} \ln p_{x, y} \\
+S(x \vert y) &= -\sum_{x, y} p_{x, y} \ln p_{x \vert y} \\
+I(x; y) &= \sum_{x, y} p_{x, y} \ln \frac{p_{x, y}}{p_x \, p_y}
+\end{aligned}
+$$
+
+$S(x \vert y)$ is the uncertainty about $x$ that remains once $y$ is known, and $I$ is what the two have in common.
+
+#### Question
+
+How are they related?
+
+#### Hint
+
+Insert $p_{x, y} = p_{x \vert y} \, p_y$ into the logarithms.
+
+#### Answer
+
+$$
+\begin{aligned}
+S(x, y) &= S(y) + S(x \vert y) = S(x) + S(y \vert x) \\
+&= S(x \vert y) + S(y \vert x) + I(x; y)
+\end{aligned}
+$$
+
+so $I(x; y) = S(x) - S(x \vert y) = S(x) + S(y) - S(x, y)$: how much $y$ reduces the uncertainty about $x$, and vice versa. Think of two overlapping circles $S(x)$ and $S(y)$, with $I$ as the overlap.
+
+#### Question
+
+Sheet 3: a box $y$ is chosen, left or right with $p(l) = \frac{4}{10}$, $p(r) = \frac{6}{10}$, and a fruit $x$ is drawn from it: an apple with $p(a \vert l) = \frac{1}{4}$, $p(a \vert r) = \frac{3}{4}$, else an orange. Joint probabilities and mutual information?
+
+#### Answer
+
+$p_{a, l} = \frac{2}{20}$, $p_{o, l} = \frac{6}{20}$, $p_{a, r} = \frac{9}{20}$, $p_{o, r} = \frac{3}{20}$, with the sum 1. So $p_a = \frac{11}{20}$ and $p_o = \frac{9}{20}$. In units of nats (natural logarithm):
+
+- $S(x, y) = 1.235$, $S(x) = 0.688$, $S(y) = 0.673$
+- $S(x \vert y) = 0.562$, $S(y \vert x) = 0.547$
+- $I(x; y) = 0.688 + 0.673 - 1.235 = 0.126$
+
+The fruit gives away $0.126 / 0.673 \approx 19 \, \%$ of the information about the box.
+
+#### Question
+
+Why is $I \ge 0$, and when is it zero?
+
+#### Hint
+
+$I$ is a Kullback–Leibler divergence $D(p \Vert q) = \sum_x p_x \ln \frac{p_x}{q_x}$ between which two distributions?
+
+#### Answer
+
+Between $p_{x, y}$ and the product $p_x \, p_y$. By Jensen's inequality, $\langle -\ln \frac{q}{p} \rangle \ge -\ln \langle \frac{q}{p} \rangle = -\ln 1 = 0$. Equality holds only if $p_{x, y} = p_x \, p_y$, i.e. for independent variables. On average, knowing $y$ never increases the uncertainty about $x$.
+
+#### Links
+
+- [Information entropy](#spc:card/probability/entropy) · [Bayes' theorem](#spc:card/probability/bayes): from the fruit back to the box.
 
 </div>
 
@@ -1433,7 +1884,7 @@ the Boltzmann distribution, with $\beta$ fixed by $\langle E \rangle$ (it turns 
 
 ### Central limit theorem
 
-Script: §1.12 Computation with random variables · §1.13 Addition of random variables · Sheet 3, Exercise 1
+Script: §1.12 Computation with random variables · §1.13 Addition of random variables · Sheet 3, Exercise 1.2
 {: .spc-script}
 
 #### Question
@@ -1463,6 +1914,10 @@ When does it fail?
 #### Answer
 
 When the variance doesn't exist, as for the Cauchy distribution (sheet 3): the mean of $N$ Cauchy variables is again Cauchy, with the same width. And even when it holds, the Gaussian describes only the center, not the far tails (large deviations).
+
+#### Links
+
+- [Characteristic function](#spc:card/probability/characteristic-function)
 
 </div>
 
@@ -1865,6 +2320,53 @@ $S = N k_B \left[ \ln \frac{V}{\lambda^3} + \frac{3}{2} \right]$ has $\ln V$ ins
 
 #### Question
 
+Sheet 4: a box holds $N_1$ atoms of mass $m_1$ and $N_2$ of mass $m_2$, with the total energy $E$. What is $\Omega(E, V, N_1, N_2)$?
+
+#### Hint
+
+Rescale the momenta, $\vec{p} = \sqrt{m_i} \, \vec{u}$, so that the energy surface is a sphere again.
+
+#### Answer
+
+In the new variables, $E = \frac{1}{2} \sum \vec{u}^2$ is a sphere of radius $\sqrt{2 E}$ in $3N$ dimensions, $N = N_1 + N_2$, and each momentum component brings a factor $\sqrt{m_i}$:
+
+$$
+\Omega = \frac{V^N}{h^{3N} N_1! \, N_2!} \; m_1^{3 N_1 / 2} \, m_2^{3 N_2 / 2} \; \frac{(2 \pi E)^{3N / 2}}{(3N / 2)!}
+$$
+
+Only atoms of the same species are indistinguishable, so $N_1! \, N_2!$ and not $N!$. As usual, for large $N$ the thin shell counts like the whole ball.
+
+#### Question
+
+Sheet 4: split $S$ into an ideal gas of $N$ particles of one mass $m$ and a rest. What is the rest?
+
+#### Hint
+
+Multiply and divide $\Omega$ by $N!$ and by $m^{3N / 2}$.
+
+#### Answer
+
+With $x_i = N_i / N$:
+
+$$
+\begin{aligned}
+S = {} & S_\text{id}(E, V, N; m) - N k_B \sum_i x_i \ln x_i \\
+& + \frac{3}{2} N k_B \sum_i x_i \ln \frac{m_i}{m}
+\end{aligned}
+$$
+
+The rest has two terms, and both depend on the composition. The first is the mixing entropy, from $\frac{N!}{N_1! \, N_2!}$. The second still contains the masses, but it is only a constant per atom of each species: it drops out of $T$, $p$ and the entropy of mixing. The sheet takes the reduced mass $m = \frac{m_1 m_2}{m_1 + m_2}$ (and calls it $\mu$), but any $m$ would do, since $S$ itself doesn't depend on it.
+
+#### Question
+
+Sheet 4: what is the pressure of the mixture?
+
+#### Answer
+
+$p = (N_1 + N_2) \, k_B T / V = p_1 + p_2$ (Dalton): each species pushes as if it were alone. The masses don't enter, they only show up in $S$ and in the chemical potentials.
+
+#### Question
+
 Two different gases, $N_1$ and $N_2$ atoms at the same $T$ and $p$, mix. How does the entropy change?
 
 #### Hint
@@ -1878,14 +2380,6 @@ $$
 $$
 
 For identical gases there is nothing to mix, and with the $1 / N!$ the entropy indeed doesn't change.
-
-#### Question
-
-Sheet 4: what is the pressure of the mixture?
-
-#### Answer
-
-$p = (N_1 + N_2) \, k_B T / V = p_1 + p_2$ (Dalton): each species pushes as if it were alone. The masses don't enter, they only show up in $S$ and $\mu$.
 
 #### Links
 
@@ -2170,7 +2664,7 @@ Where else does this function appear?
 
 #### Answer
 
-It is Shannon's entropy of a coin with $p = \rho$: every atom is a binary choice. The same function describes the 1D polymer with $\rho_\pm = \frac{1}{2} (1 \pm L / L_0)$, lattice gases (sheet 4) and the entropy of mixing. Its maximum is $k_B \ln 2$ per atom, at $\rho = \frac{1}{2}$.
+It is Shannon's entropy of a coin with $p = \rho$: every atom is a binary choice. The same function describes the 1D polymer with $\rho_\pm = \frac{1}{2} (1 \pm L / L_0)$, [atoms on a lattice](#spc:card/two-state/lattice) and the entropy of mixing. Its maximum is $k_B \ln 2$ per atom, at $\rho = \frac{1}{2}$.
 
 #### Question
 
@@ -2235,7 +2729,7 @@ Script: §2.7 Two-state system · Sheet 5, Exercise B
 
 #### Question
 
-Let the excitation energy depend on the volume per atom, $\epsilon = a / v^\gamma$ with $v = V / N$. What does that change?
+Sheet 5: let the excitation energy depend on the volume per atom, $\epsilon = a / v^\gamma$ with $v = V / N$. What does that change?
 
 #### Answer
 
@@ -2275,6 +2769,63 @@ Only excited atoms push: they lower their energy when the volume grows. For $T \
 
 </div>
 
+<div class="spc-card" data-card="two-state/lattice" markdown="1">
+
+### Atoms on a lattice
+
+Script: §2.5 Equilibrium conditions (exchange of particle number) · §2.7 Two-state system · Sheet 4, Exercise B
+{: .spc-script}
+
+#### Question
+
+Sheet 4: $N$ atoms sit on a lattice with $N_0$ sites, at most one per site and without interaction. What is the entropy for $1 \ll N \ll N_0$?
+
+#### Hint
+
+Each site is a two-state system: empty or occupied.
+
+#### Answer
+
+$\Omega = \binom{N_0}{N}$, so with Stirling and $c = N / N_0$
+
+$$
+\begin{aligned}
+S &= -N_0 k_B \left[ c \ln c + (1 - c) \ln (1 - c) \right] \\
+&\approx N k_B \left( \ln \frac{N_0}{N} + 1 \right)
+\end{aligned}
+$$
+
+#### Question
+
+And the chemical potential?
+
+#### Hint
+
+$\frac{\mu}{T} = -\pdv{S}{N}$. There is no energy involved.
+
+#### Answer
+
+$$
+\mu = k_B T \ln \frac{N}{N_0 - N} \approx k_B T \ln \frac{N}{N_0}
+$$
+
+Negative for a dilute lattice: a further atom costs no energy, but gains entropy, since it has many free sites to choose from. At $N = N_0 / 2$ the entropy is maximal and $\mu = 0$, and for $N \to N_0$, $\mu \to \infty$: there is no room left.
+
+#### Question
+
+Where have you seen this $\mu$ before?
+
+#### Answer
+
+- For the ideal gas, $\mu = k_B T \ln (\rho \lambda^3)$: the same logarithm of a filling fraction, where the "sites" are cells of size $\lambda^3$.
+- Solved for the filling, $\frac{N}{N_0} = \frac{1}{e^{-\beta \mu} + 1}$: the Langmuir isotherm (or Fermi function) with $\epsilon = 0$. "At most one per site" acts like the Pauli principle.
+
+#### Links
+
+- [Entropy $S(E)$](#spc:card/two-state/entropy) · [Equations of state](#spc:card/ideal-gas/states) · [Langmuir isotherm](#spc:card/grand-canonical/langmuir)
+
+</div>
+
 <!-- Cards: Entropic elasticity -->
 
 <div class="spc-card" data-card="polymer/curve" markdown="1">
@@ -2299,7 +2850,7 @@ $$
 
 #### Question
 
-Derive it in the canonical ensemble.
+Sheet 6: derive it in the canonical ensemble.
 
 #### Hint
 
@@ -2445,11 +2996,11 @@ Script: §2.10 Entropic elasticity of polymers · Sheet 5, Exercise 1
 
 #### Question
 
-A 2D chain: segments point in $\pm x$ or $\pm y$, and each $y$ segment costs an energy $\epsilon$ (confinement). Find $L_x$ for a force $F_x$.
+Sheet 5: a 2D chain: segments point in $\pm x$ or $\pm y$, and each $y$ segment costs an energy $\epsilon$ (confinement). Find $L_x$ for a force $F_x$.
 
 #### Hint
 
-The sheet asks for the microcanonical route. The canonical one is two lines: each segment has the energies $-F_x a$, $+F_x a$, $\epsilon$ and $\epsilon$.
+The sheet takes the microcanonical route (next question). The canonical one is two lines: each segment has the energies $-F_x a$, $+F_x a$, $\epsilon$ and $\epsilon$.
 
 #### Answer
 
@@ -2460,6 +3011,52 @@ L_x = \frac{N}{\beta} \pdv{\ln z}{F_x} = N a \frac{\sinh (\beta F_x a)}{\cosh (\
 $$
 
 the result of the sheet after eliminating $E / \epsilon$.
+
+#### Question
+
+Sheet 5: now microcanonically: what is $S(E, N, L_x, L_y)$?
+
+#### Hint
+
+Four kinds of segments, $N_x^\pm$ and $N_y^\pm$, and four constraints: $N$, $L_x$, $L_y$ and $E$.
+
+#### Answer
+
+$E / \epsilon$ segments point along $y$, the others along $x$:
+
+$$
+N_x^\pm = \frac{1}{2} \left( N - \frac{E}{\epsilon} \pm \frac{L_x}{a} \right)
+$$
+
+$$
+N_y^\pm = \frac{1}{2} \left( \frac{E}{\epsilon} \pm \frac{L_y}{a} \right)
+$$
+
+and $\Omega = \frac{N!}{N_x^+! \, N_x^-! \, N_y^+! \, N_y^-!}$ gives $S = -k_B \sum_i N_i \ln \frac{N_i}{N}$ over the four kinds.
+
+#### Question
+
+Sheet 5: set $L_y = 0$. What are the two equations of state, and how do you eliminate $E / \epsilon$?
+
+#### Hint
+
+$\frac{F_x}{T} = -\pdv{S}{L_x}$ and $\frac{1}{T} = \pdv{S}{E}$. Keep the $N_i$ in the logarithms as long as you can.
+
+#### Answer
+
+The mechanical and the thermal one:
+
+$$
+\frac{F_x}{T} = \frac{k_B}{2a} \ln \frac{N_x^+}{N_x^-}
+= \frac{k_B}{2a} \ln \frac{N - E / \epsilon + L_x / a}{N - E / \epsilon - L_x / a}
+$$
+
+$$
+\frac{1}{T} = \frac{k_B}{2 \epsilon} \ln \frac{N_x^+ N_x^-}{N_y^+ N_y^-}
+= \frac{k_B}{2 \epsilon} \ln \frac{(N - \frac{E}{\epsilon})^2 - (\frac{L_x}{a})^2}{(E / \epsilon)^2}
+$$
+
+With $N_y^+ = N_y^-$, they combine to $N_x^\pm = N_y^+ \, e^{\beta \epsilon} e^{\pm \beta F_x a}$: just Boltzmann factors. In the ratio $\frac{L_x}{N a} = \frac{N_x^+ - N_x^-}{N_x^+ + N_x^- + 2 N_y^+}$, the unknown $N_y^+$ cancels, and the canonical result is back.
 
 #### Question
 
@@ -2480,6 +3077,277 @@ Check the limits $\epsilon \to \infty$ and $\epsilon \to 0$.
 #### Answer
 
 $\epsilon \to \infty$: the $y$ segments freeze out, and $k = k_B T / N a^2$ is the 1D chain. $\epsilon \to 0$: $k$ doubles, since on average only half of the segments lie along $x$. Confinement makes the chain softer along the channel.
+
+</div>
+
+<!-- Cards: Zipper and paramagnet -->
+
+<div class="spc-card" data-card="toy-models/zipper-curve" markdown="1">
+
+$\langle n \rangle$
+{: .spc-pill-label}
+
+### Molecular zipper
+
+Script: §3.1 Boltzmann distribution · Sheet 6, Exercise C
+{: .spc-script}
+
+#### Question
+
+Sheet 6: a zipper has $N$ units, each closed (energy $0$) or open (energy $\epsilon > 0$). It opens only from the left: a unit can open only if all units to its left are open. What is the partition sum?
+
+#### Hint
+
+How many microstates have exactly $n$ open units?
+
+#### Answer
+
+Just one: the first $n$ units are open. So there are only $N + 1$ states, with energies $n \epsilon$, and with $q = e^{-\beta \epsilon}$
+
+$$
+Z = \sum_{n = 0}^N q^n = \frac{1 - q^{N + 1}}{1 - q}
+$$
+
+#### Question
+
+Why is it not $Z = z^N$ with $z = 1 + e^{-\beta \epsilon}$?
+
+#### Answer
+
+That holds for independent units, with $\binom{N}{n}$ states for $n$ open ones: the two-state system. Here the units are coupled by the rule, although no interaction shows up in the energy.
+
+#### Question
+
+What is the mean number of open units?
+
+#### Hint
+
+$\langle n \rangle = -\frac{1}{\epsilon} \pdv{\ln Z}{\beta} = q \pdv{\ln Z}{q}$
+
+#### Answer
+
+$$
+\langle n \rangle = \frac{1}{e^{\beta \epsilon} - 1} - \frac{N + 1}{e^{(N + 1) \beta \epsilon} - 1}
+$$
+
+#### Question
+
+The dashed curve is $N \to \infty$. Where do you know it from?
+
+#### Answer
+
+The second term vanishes, and $\langle n \rangle = \frac{1}{e^{\beta \epsilon} - 1}$: the infinite zipper has the levels $n \epsilon$ of a harmonic oscillator, so open units are counted like its quanta. The finite zipper is an oscillator with a highest level.
+
+#### Links
+
+- [Mean energy of an oscillator](#spc:card/einstein/energy-curve) · [Two-state system](#spc:card/two-state/energy-curve)
+
+</div>
+
+<div class="spc-card" data-card="toy-models/zipper-low" markdown="1">
+
+$k_B T \ll \epsilon$
+{: .spc-pill-label}
+
+### A closed zipper
+
+Script: §3.1 Boltzmann distribution · Sheet 6, Exercise C
+{: .spc-script}
+
+#### Question
+
+Sheet 6: what is $\langle n \rangle$ for $\beta \epsilon \gg 1$?
+
+#### Answer
+
+$\langle n \rangle \approx e^{-\beta \epsilon} \ll 1$. The zipper is closed, and only its first unit opens now and then.
+
+#### Question
+
+It doesn't depend on $N$. Why, and how would that be for independent units?
+
+#### Answer
+
+Only the unit at the end can open first, however long the zipper is. With $N$ independent units, each of them could, and $\langle n \rangle \approx N e^{-\beta \epsilon}$.
+
+</div>
+
+<div class="spc-card" data-card="toy-models/zipper-high" markdown="1">
+
+$k_B T \gg N \epsilon$
+{: .spc-pill-label}
+
+### A hot zipper
+
+Script: §3.1 Boltzmann distribution · Sheet 6, Exercise C
+{: .spc-script}
+
+#### Question
+
+Where does $\langle n \rangle$ go for $T \to \infty$?
+
+#### Answer
+
+To $N / 2$: all $N + 1$ states become equally likely, so $\langle n \rangle$ is the mean of $0, 1, \dots, N$. The curve in the plot is for $N = 10$.
+
+#### Question
+
+Two-state atoms also end at $N / 2$ excited ones. Is it the same state?
+
+#### Answer
+
+No, only the mean is the same. The zipper has the entropy $k_B \ln (N + 1)$, and $n$ is spread evenly from $0$ to $N$. The atoms have $N k_B \ln 2$, and their $n$ is sharply peaked at $N / 2$.
+
+#### Links
+
+- [Half filled](#spc:card/two-state/energy-high)
+
+</div>
+
+<div class="spc-card" data-card="toy-models/paramagnet-curve" markdown="1">
+
+$\langle M \rangle$
+{: .spc-pill-label}
+
+### Classical paramagnet
+
+Script: §3.3 Non-interacting systems · Sheet 10, Exercise B
+{: .spc-script}
+
+#### Question
+
+Sheet 10: $N$ classical magnetic moments $\mu$ can point in any direction, with $\mathcal{H} = -h M$ and $M = \mu \sum_i \cos \theta_i$ in a field $h$. What is the partition sum?
+
+#### Hint
+
+The moments are independent. Integrate over the solid angle, $\mathrm{d} \Omega = 2 \pi \, \mathrm{d} (\cos \theta)$.
+
+#### Answer
+
+With $x = \beta \mu h$, one moment has
+
+$$
+z = 2 \pi \int_{-1}^1 e^{x \cos \theta} \, \mathrm{d} (\cos \theta) = 4 \pi \, \frac{\sinh x}{x}
+$$
+
+and $Z = z^N$.
+
+#### Question
+
+And the mean magnetization?
+
+#### Hint
+
+$h$ and $M$ are conjugate, so $\langle M \rangle = \frac{1}{\beta} \pdv{\ln Z}{h}$.
+
+#### Answer
+
+$$
+\langle M \rangle = N \mu \left( \coth x - \frac{1}{x} \right), \qquad x = \frac{\mu h}{k_B T}
+$$
+
+the Langevin function. Only the ratio of the magnetic energy to the thermal energy matters: the field aligns the moments, thermal motion disorders them.
+
+#### Question
+
+Where else does the same calculation appear?
+
+#### Answer
+
+For a freely jointed polymer chain in 3D: segments of length $a$ pulled by a force $F$ have the energy $-F a \cos \theta$, so $L = N a \left( \coth x - \frac{1}{x} \right)$ with $x = F a / k_B T$. If only two directions are allowed, both problems give $\tanh x$: the 1D polymer and the spin $\frac{1}{2}$.
+
+#### Links
+
+- [Force–extension curve](#spc:card/polymer/curve)
+- With an interaction between the moments, they can order even without a field: [Ising model](#spc:group/ising).
+
+</div>
+
+<div class="spc-card" data-card="toy-models/paramagnet-weak" markdown="1">
+
+$\mu h \ll k_B T$
+{: .spc-pill-label}
+
+### Weak field, high temperature
+
+Script: §3.3 Non-interacting systems · Sheet 10, Exercise B
+{: .spc-script}
+
+#### Question
+
+Sheet 10: how does the magnetization depend on $h$ and $T$ for a weak field or a high temperature?
+
+#### Hint
+
+$\coth x = \frac{1}{x} + \frac{x}{3} - \dots$
+
+#### Answer
+
+$$
+\langle M \rangle \approx \frac{N \mu^2}{3 k_B T} \, h
+$$
+
+Linear in the field, with the susceptibility $\chi = \pdv{\langle M \rangle}{h} \propto \frac{1}{T}$: Curie's law.
+
+#### Question
+
+Where does the $\frac{1}{3}$ come from?
+
+#### Answer
+
+From the average over all directions, $\langle \cos^2 \theta \rangle = \frac{1}{3}$. The response is the fluctuation without a field, $\chi = \beta \, \langle M^2 \rangle = \beta N \mu^2 \langle \cos^2 \theta \rangle$. A spin $\frac{1}{2}$ points only up or down, which gives $1$ instead of $\frac{1}{3}$.
+
+#### Links
+
+- Also linear, with a response $\propto 1 / T$: [Entropic spring](#spc:card/polymer/spring).
+
+</div>
+
+<div class="spc-card" data-card="toy-models/paramagnet-strong" markdown="1">
+
+$\mu h \gg k_B T$
+{: .spc-pill-label}
+
+### Strong field, low temperature
+
+Script: §3.3 Non-interacting systems · Sheet 10, Exercise B
+{: .spc-script}
+
+#### Question
+
+Sheet 10: what happens for a strong field or a low temperature?
+
+#### Answer
+
+The magnetization saturates, $\langle M \rangle \to N \mu$: all moments point along the field. With $\coth x \to 1$,
+
+$$
+\langle M \rangle \approx N \mu \left( 1 - \frac{k_B T}{\mu h} \right)
+$$
+
+#### Question
+
+The 1D polymer saturates exponentially, this magnet only like $1 / x$. Why?
+
+#### Hint
+
+What is the smallest energy that disturbs an aligned moment?
+
+#### Answer
+
+There is no gap: a classical moment can tilt by an arbitrarily small angle for an arbitrarily small energy. A polymer segment (or a spin $\frac{1}{2}$) has to flip completely, which costs a finite energy, so flips freeze out exponentially.
+
+#### Question
+
+Check the mean energy with the equipartition theorem.
+
+#### Answer
+
+$\langle E \rangle = -h \langle M \rangle \approx -N \mu h + N k_B T$. For small angles, $-\mu h \cos \theta \approx -\mu h + \frac{1}{2} \mu h \, \theta^2$, and $\vec{\theta}$ has two components: two quadratic terms, each with $\frac{1}{2} k_B T$.
+
+#### Links
+
+- [Fully stretched](#spc:card/polymer/stretched) · [Equipartition theorem](#spc:card/equilibrium/equipartition)
 
 </div>
 
@@ -2938,7 +3806,7 @@ Script: §3.6 Specific heat of a solid · Sheet 7, Exercise 1.2
 
 #### Question
 
-Write the mean number of phonons as an integral.
+Sheet 7: write the mean number of phonons as an integral.
 
 #### Hint
 
@@ -2984,7 +3852,7 @@ Script: §3.6 Specific heat of a solid (final comments) · Sheet 7, Exercise A
 
 #### Question
 
-NaCl has two atoms per unit cell. Model: $D(\omega) = D_D(\omega) + \delta(\omega - 2 \omega_D)$, with the Debye part $D_D$ for $N$ cells. What is $C$ at high $T$?
+Sheet 7: NaCl has two atoms per unit cell. Model: $D(\omega) = D_D(\omega) + \delta(\omega - 2 \omega_D)$, with the Debye part $D_D$ for $N$ cells. What is $C$ at high $T$?
 
 #### Answer
 
@@ -3156,7 +4024,7 @@ Script: §3.5 Molecular gases (rotational modes) · Sheet 6, Exercise 1
 
 #### Question
 
-Energy levels and partition sum of a rigid rotator, such as CO?
+Sheet 6: energy levels and partition sum of a rigid rotator, such as CO?
 
 #### Answer
 
@@ -3196,7 +4064,7 @@ Script: §3.5 Molecular gases · Sheet 6, Exercise 1.3
 
 #### Question
 
-Why do only the two lowest levels matter at low temperatures? Approximate $z$.
+Sheet 6: why do only the two lowest levels matter at low temperatures? Approximate $z$.
 
 #### Answer
 
@@ -3237,7 +4105,7 @@ Script: §3.5 Molecular gases · Sheet 6, Exercise 1.1–1.2
 
 #### Question
 
-Why may you replace the sum over $l$ by an integral at high temperatures?
+Sheet 6: why may you replace the sum over $l$ by an integral at high temperatures?
 
 #### Answer
 
@@ -3431,7 +4299,7 @@ Script: §3.5 Molecular gases (vibrational modes) · Sheet 8, Exercise 1
 
 #### Question
 
-Levels $\epsilon_n = \hbar \omega \left[ \left( n + \frac{1}{2} \right) - \alpha \left( n + \frac{1}{2} \right)^2 \right]$ with $\alpha \ll 1$. Find $z_\text{vib}$ to first order in $\alpha$.
+Sheet 8: a vibrating molecule has the levels $\epsilon_n = \hbar \omega \left[ \left( n + \frac{1}{2} \right) - \alpha \left( n + \frac{1}{2} \right)^2 \right]$ with $\alpha \ll 1$. Find $z_\text{vib}$ to first order in $\alpha$.
 
 #### Hint
 
@@ -3444,6 +4312,26 @@ With $q = e^{-\beta \hbar \omega}$:
 $$
 z_\text{vib} = \frac{e^{-\beta \hbar \omega / 2}}{1 - q} \left[ 1 + \alpha \frac{\beta \hbar \omega}{4} \, \frac{1 + 6q + q^2}{(1 - q)^2} \right]
 $$
+
+#### Question
+
+Sheet 8: what is the mean energy $E_\text{vib}$ of $N$ molecules?
+
+#### Hint
+
+Take the logarithm first: $\ln (1 + \alpha \dots) \approx \alpha \dots$. Then $E = -N \partial_\beta \ln z_\text{vib}$.
+
+#### Answer
+
+$$
+\begin{aligned}
+E_\text{vib} = N \hbar \omega \bigg[ & \frac{1}{2} + \frac{q}{1 - q} \\
+& - \frac{\alpha}{4} \, \frac{1 + 6q + q^2}{(1 - q)^2} \\
+& + 2 \alpha \beta \hbar \omega \, \frac{q (1 + q)}{(1 - q)^3} \bigg]
+\end{aligned}
+$$
+
+First the harmonic oscillator, then two corrections: all levels are lowered, and the higher ones get more populated because of that. For $q \to 0$, only the ground state is left, $\epsilon_0 = \hbar \omega \left( \frac{1}{2} - \frac{\alpha}{4} \right)$.
 
 #### Question
 
@@ -3757,6 +4645,26 @@ Sheet 5: why is $\Omega(E)$, the number of states in a thin shell, as good as th
 
 $\Phi \propto E^{3N}$: in high dimensions, almost all of the volume sits right below the surface. The shell $[E - \Delta E, E]$ holds the fraction $1 - (1 - \Delta E / E)^{3N} \to 1$, so $\ln \Omega = \ln \Phi$ up to negligible terms.
 
+#### Question
+
+Sheet 5: compute $\Phi(E)$ and get the equations of state from it.
+
+#### Hint
+
+The momentum integral over $\sum_i p_i \le E / c$ is given on the sheet: $\int p_1^2 \cdots p_N^2 \, \mathrm{d} p_1 \cdots \mathrm{d} p_N = \frac{2^N}{(3N)!} \left( \frac{E}{c} \right)^{3N}$.
+
+#### Answer
+
+$$
+\Phi(E) = \frac{1}{N!} \left( \frac{8 \pi V}{h^3 c^3} \right)^N \frac{E^{3N}}{(3N)!}
+$$
+
+$$
+S = N k_B \left[ \ln \left( \frac{8 \pi V}{N h^3 c^3} \left( \frac{E}{3N} \right)^3 \right) + 4 \right]
+$$
+
+So $\frac{1}{T} = \pdv{S}{E} = \frac{3 N k_B}{E}$ and $\frac{p}{T} = \pdv{S}{V} = \frac{N k_B}{V}$: $E = 3 N k_B T$ and $p V = N k_B T$, as in the canonical ensemble. Compared to the ideal gas, only the caloric equation of state changes.
+
 </div>
 
 <!-- Cards: Grandcanonical ensemble -->
@@ -3809,18 +4717,40 @@ $\langle n \rangle$ is the Fermi function. Why?
 
 Each site is a single state that holds at most one particle, just like a fermionic level. Same mathematics, different physics.
 
-
 #### Question
+
 Sheet 8: now a site holds up to two molecules, with energy $\epsilon_1$ for one and $\epsilon_2 + \nu \hbar \omega$ ($\nu = 0, 1, 2, \dots$, a vibration of the pair) for two. Mean occupation of a site?
+
 #### Hint
+
 The sites are still independent. Sum the vibrational states of the doubly occupied site first.
+
 #### Answer
+
 $$
-z_G = 1 + e^{-\beta (\epsilon_1 - \mu)} + \frac{e^{-\beta (\epsilon_2 - 2 \mu)}}{1 - e^{-\beta \hbar \omega}},
-\qquad
+z_G = 1 + e^{-\beta (\epsilon_1 - \mu)} + \frac{e^{-\beta (\epsilon_2 - 2 \mu)}}{1 - e^{-\beta \hbar \omega}}
+$$
+
+$$
 \langle n \rangle = p_1 + 2 p_2 = \frac{1}{\beta} \pdv{\ln z_G}{\mu}
 $$
-where $p_1$ and $p_2$ are the second and third terms divided by $z_G$. The derivative gives the same, since each power of $e^{\beta \mu}$ counts the molecules.
+
+where $p_1$ and $p_2$ are the second and third terms divided by $z_G$. The derivative gives the same, since each power of $e^{\beta \mu}$ counts the molecules. For the whole surface, $Z_G = z_G^N$ and $\Psi = -N k_B T \ln z_G$.
+
+#### Question
+
+And the probability to find a site with two molecules and $\nu = 3$?
+
+#### Answer
+
+A single microstate of the site, so just its Boltzmann factor over $z_G$:
+
+$$
+p_{2, \nu = 3} = \frac{e^{-\beta (\epsilon_2 + 3 \hbar \omega - 2 \mu)}}{z_G}
+= p_2 \left( 1 - e^{-\beta \hbar \omega} \right) e^{-3 \beta \hbar \omega}
+$$
+
+The second form reads: doubly occupied, times the probability that an oscillator is in level 3.
 
 #### Links
 
@@ -3888,7 +4818,7 @@ $\sigma_n^2 = \frac{1}{\beta} \partial_\mu \langle n \rangle = \langle n \rangle
 
 ### The grandcanonical ensemble
 
-Script: §4.1 Probability distribution · §4.2 Grandcanonical potential · §4.3 Fluctuations · §4.4 Ideal gas · Sheet 3, Exercise A
+Script: §4.1 Probability distribution · §4.2 Grandcanonical potential · §4.3 Fluctuations · §4.4 Ideal gas
 {: .spc-script}
 
 #### Question
@@ -3935,6 +4865,7 @@ $\langle E \rangle - \mu \langle N \rangle$, because $\beta$ also multiplies $\m
 #### Links
 
 - [Poisson distribution](#spc:card/probability/poisson)
+- The same $p_i$ from maximum entropy: [Information entropy](#spc:card/probability/entropy)
 
 </div>
 
@@ -3994,7 +4925,7 @@ Script: §5.1 Fermions versus bosons · Sheet 8, Exercise B
 
 #### Question
 
-A trap has two levels, $0$ and $\epsilon$, each holding at most one (spinless) fermion; a reservoir fixes $T$ and $\mu$. List the microstates and compute $Z_G$.
+Sheet 8: a trap has two levels, $0$ and $\epsilon$, each holding at most one (spinless) fermion; a reservoir fixes $T$ and $\mu$. List the microstates and compute $Z_G$.
 
 #### Answer
 
@@ -4092,7 +5023,7 @@ Fermi edge
 
 ### The Fermi edge at $T > 0$
 
-Script: §5.1 Fermions versus bosons · §5.4 The ideal Fermi fluid · Sheet 9, Exercise A
+Script: §5.1 Fermions versus bosons · §5.4 The ideal Fermi fluid
 {: .spc-script}
 
 #### Question
@@ -4122,6 +5053,10 @@ $$
 $$
 
 $D(\epsilon)$ grows with $\epsilon$: the symmetric smearing would put more particles above $\mu$ than it removes below, so $\mu$ must drop to keep $N$ fixed.
+
+#### Links
+
+- [Particle–hole symmetry](#spc:card/fermi/holes)
 
 </div>
 
@@ -4297,7 +5232,7 @@ Higher: Pauli exclusion acts like a repulsion, $E > \frac{3}{2} N k_B T$ and $p 
 
 ### Fermi pressure
 
-Script: §5.4 The ideal Fermi fluid (Fermi pressure)
+Script: §5.4 The ideal Fermi fluid (Fermi pressure) · Sheet 9, Exercise B
 {: .spc-script}
 
 #### Question
@@ -4329,6 +5264,107 @@ Where does it matter?
 #### Answer
 
 It makes matter incompressible. It holds up white dwarfs against gravity (electrons; the light mass gives a large pressure) and neutron stars (neutrons). Not the sun: there, ordinary thermal pressure at $\sim 10^7 \, \mathrm{K}$ does the job.
+
+#### Question
+
+Sheet 9: what are $\langle N \rangle$ and $\langle E \rangle$ of an ultrarelativistic Fermi fluid, $\epsilon = p c$, at $T = 0$?
+
+#### Hint
+
+All states with $p \le \mu / c$ are filled.
+
+#### Answer
+
+With the spin degeneracy $g_s$:
+
+$$
+\langle N \rangle = g_s \frac{V}{h^3} \int_0^{\mu / c} 4 \pi p^2 \, \mathrm{d} p = g_s \frac{4 \pi V}{3 h^3} \left( \frac{\mu}{c} \right)^3
+$$
+
+$$
+\langle E \rangle = g_s \frac{V}{h^3} \int_0^{\mu / c} 4 \pi p^2 \, p c \, \mathrm{d} p = \frac{3}{4} \langle N \rangle \, \mu
+$$
+
+$\frac{3}{4}$ instead of $\frac{3}{5}$: with $D(\epsilon) \propto \epsilon^2$ instead of $\sqrt{\epsilon}$, more of the states lie close to the Fermi energy.
+
+#### Question
+
+What does that change for the pressure, and for a heavy white dwarf?
+
+#### Answer
+
+Now $\epsilon \propto V^{-1/3}$, so $p = \frac{1}{3} E / V = \frac{1}{4} \rho \mu \propto \rho^{4/3}$, softer than $\rho^{5/3}$. In a heavy star, the electrons become relativistic, and this pressure grows no faster than gravity when the star shrinks. That sets a maximum mass for white dwarfs, the Chandrasekhar limit ($\approx 1.4$ solar masses).
+
+#### Links
+
+- [Radiation pressure and the ultrarelativistic gas](#spc:card/black-body/pressure)
+
+</div>
+
+<div class="spc-card" data-card="fermi/holes" markdown="1">
+
+### Particle–hole symmetry
+
+Script: §5.1 Fermions versus bosons · §5.2 Calculating with occupation numbers · Sheet 9, Exercise A
+{: .spc-script}
+
+#### Question
+
+Sheet 9: spin-$\frac{1}{2}$ fermions can occupy $M$ energy levels $\epsilon_i$. What is the grandcanonical partition sum?
+
+#### Hint
+
+How many states does each level have?
+
+#### Answer
+
+Each level has two states, spin up and down, and every state is independent:
+
+$$
+Z_G = \prod_{i = 1}^M \left( 1 + e^{-\beta (\epsilon_i - \mu)} \right)^2
+$$
+
+#### Question
+
+A hole is an empty state. How is it distributed?
+
+#### Answer
+
+$1 - n(\epsilon) = \frac{1}{e^{\beta (\mu - \epsilon)} + 1}$: again a Fermi function, for the energy $-\epsilon$ and the chemical potential $-\mu$. On average there are $2M - \langle N \rangle$ holes.
+
+#### Question
+
+Sheet 9: show that $\langle N \rangle$ particles have the same thermodynamics as $2M - \langle N \rangle$ holes with chemical potential $-\mu$ on the levels $-\epsilon_i$.
+
+#### Hint
+
+$1 + e^{-x} = e^{-x} \left( 1 + e^x \right)$
+
+#### Hint
+
+Insert it into $F = -k_B T \ln Z_G + \mu \langle N \rangle$.
+
+#### Answer
+
+Pulling out the factors gives $\ln Z_G = -2 \beta \sum_i (\epsilon_i - \mu) + \ln Z_G^\text{h}$, where $Z_G^\text{h}$ is the partition sum of the holes. So
+
+$$
+F = 2 \sum_i \epsilon_i \underbrace{- \, k_B T \ln Z_G^\text{h} + (-\mu) \left( 2M - \langle N \rangle \right)}_{F_\text{h}}
+$$
+
+$F$ and $F_\text{h}$ differ only by the energy of the completely filled levels, which is constant for given levels $\epsilon_i$. So $S = -\partial F / \partial T$ and $C$ are the same.
+
+#### Question
+
+Where is that useful?
+
+#### Answer
+
+When a band is almost full: a few holes are easier to describe than very many electrons. That is how one treats the valence band of a semiconductor, where holes carry the current like positive charges.
+
+#### Links
+
+- [Fermi edge](#spc:card/fermi/edge) · [Occupation numbers](#spc:card/fermi/occupation-numbers)
 
 </div>
 
@@ -4548,7 +5584,7 @@ What does $\mu$ do above $T_c$?
 
 #### Answer
 
-It is negative, with zero slope at $T_c$ (it starts like $-(T - T_c)^2$), and falls towards $-\infty$ at high $T$, where $z \approx \rho \lambda^3 \ll 1$: the classical gas. No condensate.
+It is negative and falls towards $-\infty$ at high $T$, where $z \approx \rho \lambda^3 \ll 1$: the classical gas. No condensate.
 
 #### Question
 
@@ -4558,16 +5594,68 @@ Is the pressure higher or lower than for a classical gas at the same $T$ and den
 
 Lower: bosons bunch together, as if they attracted each other.
 
+#### Question
+
+Sheet 10: which equation fixes $\mu(T)$ above $T_c$, at a fixed density $\rho$?
+
+#### Hint
+
+All particles are in excited states, $\rho \lambda^3 = g_{3/2}(z)$. Compare with the same equation at $T_c$.
+
+#### Answer
+
+At $T_c$, $z = 1$ and $\rho \lambda_c^3 = \zeta(3/2)$. With $\lambda^3 \propto T^{-3/2}$ and $\alpha = -\beta \mu \ge 0$:
+
+$$
+g_{3/2}(e^{-\alpha}) = \zeta(3/2) \left( \frac{T_c}{T} \right)^{3/2}
+$$
 
 #### Question
-Sheet 10: how exactly does $\mu$ go to $0$ as $T \to T_c^+$ at fixed density?
+
+Just above $T_c$, $\alpha$ is small. Why can't you simply Taylor-expand $g_{3/2}(e^{-\alpha})$ in $\alpha$?
+
 #### Hint
-Fixed $\rho$ means $g_{3/2}(e^{-\alpha}) = \zeta(3/2) \, (T_c / T)^{3/2}$ with $\alpha = -\beta \mu$. A Taylor expansion in $\alpha$ fails, since $\partial_\alpha g_{3/2} = -g_{1/2}$ diverges at $\alpha = 0$. Instead, $g_{3/2}(e^{-\alpha}) \approx \zeta(3/2) - 2 \sqrt{\pi \alpha}$.
+
+$z \, \partial_z \, g_\nu(z) = g_{\nu - 1}(z)$
+
 #### Answer
-With $t = (T - T_c) / T_c$ and $(T_c / T)^{3/2} \approx 1 - \frac{3}{2} t$: $2 \sqrt{\pi \alpha} = \frac{3}{2} \zeta(3/2) \, t$, so
+
+The slope is $\partial_\alpha g_{3/2}(e^{-\alpha}) = -g_{1/2}(e^{-\alpha})$, and at $\alpha = 0$ the sum $g_{1/2}(1) = \sum_k 1 / \sqrt{k}$ diverges. The function starts with an infinite slope, like a square root.
+
+#### Question
+
+How does $g_{1/2}(e^{-\alpha})$ diverge, and what does that give for $g_{3/2}$?
+
+#### Hint
+
+Use $g_{1/2}(e^{-\alpha}) = \frac{1}{\sqrt{\pi}} \int_0^\infty \frac{x^{-1/2}}{e^{x + \alpha} - 1} \, \mathrm{d} x$. Which $x$ make it large when $\alpha \to 0$?
+
+#### Answer
+
+Small $x \sim \alpha$: for $\alpha = 0$, the integrand would grow like $x^{-3/2}$ there, which is not integrable. So $e^{x + \alpha} - 1 \approx x + \alpha$, and
+
+$$
+g_{1/2}(e^{-\alpha}) \approx \frac{1}{\sqrt{\pi}} \int_0^\infty \frac{x^{-1/2}}{x + \alpha} \, \mathrm{d} x = \sqrt{\frac{\pi}{\alpha}}
+$$
+
+Integrating the slope from $0$ to $\alpha$ gives $g_{3/2}(e^{-\alpha}) = \zeta(3/2) - 2 \sqrt{\pi \alpha} + \mathcal{O}(\alpha)$.
+
+#### Question
+
+So how does $\mu$ go to $0$ as $T \to T_c^+$?
+
+#### Hint
+
+Combine the two results and expand in $t = (T - T_c) / T_c$.
+
+#### Answer
+
+With $(T_c / T)^{3/2} \approx 1 - \frac{3}{2} t$: $2 \sqrt{\pi \alpha} = \frac{3}{2} \zeta(3/2) \, t$, so
+
 $$
 \mu \approx -\frac{9 \, \zeta(3/2)^2}{16 \pi} \, k_B T_c \, t^2
 $$
+
 Quadratic in $t$: $\mu$ and its slope are continuous at $T_c$, but not its second derivative.
 
 </div>

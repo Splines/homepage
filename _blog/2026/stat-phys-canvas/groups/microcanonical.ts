@@ -121,7 +121,7 @@ const twoState: GroupContent = {
       ],
     },
   ],
-  notes: [{ ...SLOT.bottomRight, ids: ["two-state/pressure"] }],
+  notes: [{ ...SLOT.bottomRight, ids: ["two-state/pressure", "two-state/lattice"] }],
 };
 
 const polymer: GroupContent = {

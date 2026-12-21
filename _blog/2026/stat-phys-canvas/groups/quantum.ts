@@ -89,7 +89,7 @@ const fermi: GroupContent = {
   ],
   notes: [
     { ...SLOT.bottomLeft, ids: ["fermi/counting", "fermi/occupation-numbers"] },
-    { ...SLOT.bottomRight, ids: ["fermi/pressure"] },
+    { ...SLOT.bottomRight, ids: ["fermi/pressure", "fermi/holes"] },
   ],
 };
 

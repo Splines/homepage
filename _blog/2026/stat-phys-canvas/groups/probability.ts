@@ -12,7 +12,7 @@ const walk = randomWalk(400, 152);
 export const probability: GroupContent = {
   id: "probability",
   title: "Probability",
-  script: "§1.7 Average and variance · §1.8–1.10 Binomial, Gauss, Poisson · §1.11 Random walks · §1.14 Information entropy",
+  script: "§1.7 Average and variance · §1.8–1.10 Binomial, Gauss, Poisson · §1.11 Random walks · §1.14–1.15 Information entropy, mutual information",
   plots: [
     {
       id: "probability-binomial",
@@ -52,7 +52,18 @@ export const probability: GroupContent = {
     },
   ],
   notes: [
-    { ...SLOT.bottomLeft, ids: ["probability/poisson", "probability/bayes"] },
-    { ...SLOT.bottomRight, ids: ["probability/entropy", "probability/clt"] },
+    {
+      ...SLOT.bottomLeft,
+      ids: [
+        "probability/poisson",
+        "probability/bayes",
+        "probability/characteristic-function",
+        "probability/clt",
+      ],
+    },
+    {
+      ...SLOT.bottomRight,
+      ids: ["probability/fokker-planck", "probability/entropy", "probability/mutual-information"],
+    },
   ],
 };

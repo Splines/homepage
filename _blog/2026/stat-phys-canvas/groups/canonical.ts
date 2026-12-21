@@ -6,11 +6,13 @@ import {
   EINSTEIN_FOR_DEBYE,
   einsteinHeat,
   equilibriumHydrogenHeat,
+  langevin,
   nBar,
   normalHydrogenHeat,
   paraHeat,
   planck,
   rotorHeat,
+  zipperOpen,
 } from "../physics";
 import type { GroupContent } from "../types";
 import { SLOT } from "./slots";
@@ -148,6 +150,58 @@ const debye: GroupContent = {
   notes: [{ ...SLOT.bottomRight, ids: ["debye/phonons", "debye/optical"] }],
 };
 
+/** Units of the zipper in the plot. */
+const ZIPPER = 10;
+
+const toyModels: GroupContent = {
+  id: "toy-models",
+  title: "Zipper and paramagnet",
+  script: "§3.1 Boltzmann distribution · §3.3 Non-interacting systems · Sheets 6 and 10",
+  plots: [
+    {
+      id: "toy-models-zipper",
+      title: "Molecular zipper",
+      ...SLOT.topLeft,
+      xMin: 0.1,
+      xMax: 1000,
+      xLog: true,
+      yMax: 6,
+      xTicks: [0.1, 1, 10, 100, 1000],
+      yTicks: [0, 1, 2, 3, 4, 5, 6],
+      curves: [
+        { id: "zipper", f: t => zipperOpen(t, ZIPPER), style: "main", legend: "10 units" },
+        { id: "infinite", f: nBar, style: "dashed", legend: "infinitely many" },
+        { id: "half", f: () => ZIPPER / 2, style: "guide", legend: "asymptote" },
+      ],
+      hotspots: [
+        { kind: "limit", from: 0.1, to: 0.35, card: "toy-models/zipper-low" },
+        { kind: "curve", curve: "zipper", at: 10, dy: 36, card: "toy-models/zipper-curve" },
+        { kind: "limit", from: 100, to: 1000, emphasize: "half", card: "toy-models/zipper-high" },
+      ],
+    },
+    {
+      id: "toy-models-paramagnet",
+      title: "Paramagnet",
+      ...SLOT.topRight,
+      xMax: 10,
+      yMax: 1.2,
+      xTicks: [0, 2, 4, 6, 8, 10],
+      yTicks: [0, 0.25, 0.5, 0.75, 1],
+      curves: [
+        { id: "langevin", f: langevin, style: "main", legend: "classical moments" },
+        { id: "linear", f: x => x / 3, style: "dashed", legend: "linear response" },
+        { id: "aligned", f: () => 1, style: "guide", legend: "asymptote" },
+      ],
+      hotspots: [
+        { kind: "limit", from: 0, to: 1, emphasize: "linear", card: "toy-models/paramagnet-weak" },
+        { kind: "curve", curve: "langevin", at: 3.5, dy: 28, card: "toy-models/paramagnet-curve" },
+        { kind: "limit", from: 7, to: 10, emphasize: "aligned", card: "toy-models/paramagnet-strong" },
+      ],
+    },
+  ],
+  notes: [],
+};
+
 /** H₂: θ_vib / θ_rot ≈ 6100 K / 87 K. */
 const VIBRATION = 70;
 
@@ -247,4 +301,4 @@ const blackBody: GroupContent = {
   }],
 };
 
-export const canonical = { einstein, debye, molecularGases, blackBody };
+export const canonical = { einstein, debye, toyModels, molecularGases, blackBody };

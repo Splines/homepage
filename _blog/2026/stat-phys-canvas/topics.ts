@@ -10,7 +10,7 @@ import { quantum } from "./groups/quantum";
 import { fittedHeight } from "./groups/slots";
 import type { Cluster, Group, Heading, PlannedContent, PlannedGroup } from "./types";
 
-const { einstein, debye, molecularGases, blackBody } = canonical;
+const { einstein, debye, toyModels, molecularGases, blackBody } = canonical;
 const { equilibrium, idealGas, twoState, polymer } = microcanonical;
 const { grandCanonical, fermi, bose } = quantum;
 
@@ -42,7 +42,7 @@ const MAIN: Cluster[][] = [
 
 /** Right of the main columns, apart: applications the course touched on only briefly. */
 const SIDE: Cluster[] = [
-  { id: "further", title: "Further topics", groups: [polymer, molecularGases, blackBody] },
+  { id: "further", title: "Further topics", groups: [polymer, toyModels, molecularGases, blackBody] },
 ];
 
 // --- Layout ------------------------------------------------------------------------------

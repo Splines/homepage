@@ -54,6 +54,17 @@ export const twoStateHeat = (t: number) => {
 export const mixingEntropy = (p: number) =>
   p <= 0 || p >= 1 ? 0 : -p * Math.log(p) - (1 - p) * Math.log(1 - p);
 
+// --- Molecular zipper, paramagnet ---------------------------------------------------------
+
+/**
+ * Mean number of open units of a zipper with n units that opens from one end only, with
+ * t = k_B T / ε: like an oscillator with the highest level n.
+ */
+export const zipperOpen = (t: number, n: number) => nBar(t) - (n + 1) * nBar(t / (n + 1));
+
+/** Langevin function coth x − 1/x: mean cos θ of a classical moment, with x = μh / k_B T. */
+export const langevin = (x: number) => (Math.abs(x) < 1e-3 ? x / 3 : 1 / Math.tanh(x) - 1 / x);
+
 // --- Debye model --------------------------------------------------------------------------
 
 /** Debye heat capacity in units of 3 N k_B, with t = T / θ_D. */

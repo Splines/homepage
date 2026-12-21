@@ -12,7 +12,8 @@ An exam-prep tool for the owner's statistical physics lecture: a full-viewport, 
 - Source of the physics: the lecture script, `/home/splines/dev/uni/stat-phys/knowledge-base/Script_Statistical_Physics-2026-12-17.mmd/Script_Statistical_Physics-2026-12-17.mmd` (Mathpix Markdown, ~4900 lines; `grep -n 'section\*'` gives the outline). Section numbers in cards refer to it.
 - What the course stressed: the owner's notes and exercise sheets in `/home/splines/dev/uni/stat-phys/stat.typ`. The exercise sheets themselves are in `sheet1/` to `sheet10/` next to it. A card's script line names the sheets that worked on its topic ("Sheet 7, Exercise 1.2"), and questions taken from a sheet start with "Sheet n:". Conventions follow the notes where the script differs (e.g. $\theta_r = \hbar^2 / (2 I k_B)$).
 - Scope: everything the lecture has covered, §1 to §5.6. The Ising model (§6) comes next and is still a planned group.
-- Status: draft (`draft: true`, hidden permalink). 12 groups, 93 cards.
+- Every exercise of sheets 1 to 10 is covered, down to its sub-tasks. When a new sheet comes out, add its exercises too: as a question on the card of its topic if there is one, else as a new card.
+- Status: draft (`draft: true`, hidden permalink). 13 groups, 104 cards.
 
 ## Architecture
 
@@ -26,10 +27,10 @@ The UI is rendered with Lit templates (`lit` in `dependencies`; Vite bundles the
 | `/_layouts/canvas.html` | Minimal layout: viewport, world, back button, toolbar; puts the content into hidden `#canvas-source`. Reusable for other canvas pages. |
 | `content.ts` | The only reader of `#canvas-source`. Copies content (pill labels, axis labels, card titles), or moves it if it appears once (intro, notes), so that ids stay unique. |
 | `types.ts` | The vocabulary: `PlotSpec`, `Curve`, `Hotspot`, `NoteStack`, `GroupContent`, `Cluster`, ... Types only. All coordinates are world px. |
-| `topics.ts` | The layout: `MAIN` is a list of columns, each a stack of clusters (a heading with its groups and planned, dashed groups), in the order of the course: foundations, the three ensembles, quantum fluids. `SIDE` is one more column, set apart, for applications the course touched on only briefly (polymers, molecular gases, black-body radiation). A group is exactly as tall as its contents. |
+| `topics.ts` | The layout: `MAIN` is a list of columns, each a stack of clusters (a heading with its groups and planned, dashed groups), in the order of the course: foundations, the three ensembles, quantum fluids. `SIDE` is one more column, set apart, for applications the course touched on only briefly (polymers, zipper and paramagnet, molecular gases, black-body radiation). A group is exactly as tall as its contents. |
 | `groups/*.ts` | The groups' content, one file per part of the lecture (`probability`, `microcanonical`, `canonical`, `quantum`): plots (curves, axes, hotspots) and notes, without position on the canvas. The button of a note opens the card with the same id. |
 | `groups/slots.ts` | The four slots of a group (two plots or note stacks per row), and `fittedHeight`, the height of a group from its plots and notes. It assumes the rendered sizes of a plot card and of a one-line note. Notes stack in CSS, so a longer question never overlaps the next note, but it eats into the bottom padding of the group: keep it to one line where possible. |
-| `physics.ts` | The numerics behind the curves: Debye, Einstein, rotor and hydrogen heat capacities, Planck, Fermi–Dirac and Bose–Einstein integrals, a seeded random walk. In units where the plots need no constants. |
+| `physics.ts` | The numerics behind the curves: Debye, Einstein, rotor and hydrogen heat capacities, zipper, Langevin function, Planck, Fermi–Dirac and Bose–Einstein integrals, a seeded random walk. In units where the plots need no constants. |
 | `world.ts` | Template of everything on the canvas except the panel: intro (with progress), cluster headings (subtitles from `[data-heading]` in index.md), groups, plots, notes, planned groups. Also finds rendered elements (`anchorOf(card)` via `data-cards`, groups, intro). |
 | `plot-geometry.ts` | Turns a `PlotSpec` into paths and positions with D3 scales/shapes (linear or log on either axis, `xMin`/`yMin`). No DOM, no words. A curve is a function `f`, `spikes` (arrows, delta peaks) or `stems` (discrete distributions). |
 | `plot.ts` | A plot card: draws the geometry (computed once) as a Lit SVG template in the style of the Einstein solid post. Curves and their click areas are clipped to the axes. The `style` of a curve is one of `main`, `alt`, `dashed`, `classical`, `guide` (`plot.css`), and an empty `legend` hides it from the legend. Hotspots are a band (limits) or wide invisible stroke (curves), plus a pill, all marked with `data-hotspot`. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
@@ -69,6 +70,8 @@ Script: §x.y Name · §x.z Name
 ```
 
 The `.spc-pill-label` paragraph is the text of the hotspot's pill on the plot (cards opened from a note need none). It is left out of the panel.
+
+In a `$$` block, no line may start with `- `, `+ ` or `* `: kramdown reads it as a list item, and the page shows raw TeX without any KaTeX error. Break the line after the operator, or use `aligned` with `& -`.
 
 In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens a card, `#spc:intro` returns to the intro.
 
