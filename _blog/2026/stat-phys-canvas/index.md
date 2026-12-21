@@ -916,7 +916,7 @@ Sheet 7: what changes for a crystal with two atoms per unit cell?
 
 </div>
 
-<div class="spc-note" data-note="molecular-gases/equipartition" markdown="1">
+<div class="spc-note" data-note="equilibrium/equipartition" markdown="1">
 
 ### Equipartition theorem
 
@@ -1056,7 +1056,7 @@ $p_i$
 
 ### Binomial distribution
 
-Script: §1.8 Binomial distribution · §1.7 Average and variance
+Script: §1.8 Binomial distribution · §1.7 Average and variance · Sheet 1, Exercise 1.1 · Sheet 3, Exercise 1.3
 {: .spc-script}
 
 #### Question
@@ -1120,7 +1120,7 @@ Gauss
 
 ### From binomial to Gauss
 
-Script: §1.9 Gauss distribution
+Script: §1.9 Gauss distribution · Sheet 1, Exercise 1.2 · Sheet 2, Exercise 1.1
 {: .spc-script}
 
 #### Question
@@ -1178,7 +1178,7 @@ $x(t)$
 
 ### One random walk
 
-Script: §1.11 Random walks
+Script: §1.11 Random walks · Sheet 2, Exercise 1
 {: .spc-script}
 
 #### Question
@@ -1214,7 +1214,7 @@ $\pm \sigma(t)$
 
 ### Diffusion
 
-Script: §1.11 Random walks · §1.13 Addition of random variables
+Script: §1.11 Random walks · §1.13 Addition of random variables · Sheet 2, Exercise 1.2
 {: .spc-script}
 
 #### Question
@@ -1259,7 +1259,7 @@ $\alpha = 1$: a straight line of slope 1 in a log-log plot, and $D$ from the pre
 
 ### Poisson distribution
 
-Script: §1.10 Poisson distribution
+Script: §1.10 Poisson distribution · Sheet 1, Exercise 1.3
 {: .spc-script}
 
 #### Question
@@ -1304,7 +1304,7 @@ Both $\mu$. From the binomial $N p q$ with $q \to 1$, or directly: $\langle i (i
 
 ### Bayes' theorem
 
-Script: §1.5 Joint, marginal and conditional probabilities · §1.6 Bayesian interpretation of probability
+Script: §1.5 Joint, marginal and conditional probabilities · §1.6 Bayesian interpretation of probability · Sheet 1, Exercise B · Sheet 3, Exercise B
 {: .spc-script}
 
 #### Question
@@ -1361,7 +1361,7 @@ Frequentist: probability is the limit of a relative frequency in many repetition
 
 ### Information entropy
 
-Script: §1.14 Information entropy · §1.16 Connections between information theory and statistical physics
+Script: §1.14 Information entropy · §1.16 Connections between information theory and statistical physics · Sheet 3, Exercise A
 {: .spc-script}
 
 #### Question
@@ -1396,7 +1396,7 @@ $$
 p_i = \frac{e^{-\beta E_i}}{Z}
 $$
 
-the Boltzmann distribution, with $\beta$ fixed by $\langle E \rangle$ (it turns out to be $1 / k_B T$). Fixing $\langle N \rangle$ too gives the grandcanonical ensemble.
+the Boltzmann distribution, with $\beta$ fixed by $\langle E \rangle$ (it turns out to be $1 / k_B T$). Fixing $\langle N \rangle$ too gives the grandcanonical ensemble (sheet 3): $p_i \propto e^{-\beta (E_i - \mu N_i)}$, so the new multiplier is $-\beta \mu$, the chemical potential.
 
 #### Links
 
@@ -1409,7 +1409,7 @@ the Boltzmann distribution, with $\beta$ fixed by $\langle E \rangle$ (it turns 
 
 ### Central limit theorem
 
-Script: §1.12 Computation with random variables · §1.13 Addition of random variables
+Script: §1.12 Computation with random variables · §1.13 Addition of random variables · Sheet 3, Exercise 1
 {: .spc-script}
 
 #### Question
@@ -1649,7 +1649,7 @@ $f(v)$
 
 ### Maxwell distribution
 
-Script: §3.3 Non-interacting systems (example: Maxwell distribution)
+Script: §3.3 Non-interacting systems (example: Maxwell distribution) · Sheet 4, Exercise A
 {: .spc-script}
 
 #### Question
@@ -1824,7 +1824,7 @@ $Z = \frac{1}{N!} (V / \lambda^3)^N$ gives $F = -N k_B T \left[ \ln \frac{V}{N \
 
 ### Gibbs factor and mixing
 
-Script: §2.6 Equations of state for ideal gas · §3.3 Non-interacting systems · §4.6 Chemical reactions (mixtures)
+Script: §2.6 Equations of state for ideal gas · §3.3 Non-interacting systems · §4.6 Chemical reactions (mixtures) · Sheet 4, Exercise 1 · Sheet 4, Exercise A
 {: .spc-script}
 
 #### Question
@@ -2306,7 +2306,7 @@ $F a \ll k_B T$
 
 ### Entropic spring
 
-Script: §2.10 Entropic elasticity of polymers
+Script: §2.10 Entropic elasticity of polymers · Sheet 5, Exercise 1.5 · Sheet 6, Exercise A
 {: .spc-script}
 
 #### Question
@@ -3349,7 +3349,7 @@ As a weighted average of two gases, $C = \frac{3}{4} C_\text{ortho} + \frac{1}{4
 
 </div>
 
-<div class="spc-card" data-card="molecular-gases/equipartition" markdown="1">
+<div class="spc-card" data-card="equilibrium/equipartition" markdown="1">
 
 ### Equipartition theorem
 
@@ -3744,7 +3744,7 @@ $\langle n \rangle$
 
 ### Langmuir isotherm
 
-Script: §4.5 Molecular adsorption onto a surface
+Script: §4.5 Molecular adsorption onto a surface · Sheet 8, Exercise A
 {: .spc-script}
 
 #### Question
@@ -3784,6 +3784,19 @@ $\langle n \rangle$ is the Fermi function. Why?
 #### Answer
 
 Each site is a single state that holds at most one particle, just like a fermionic level. Same mathematics, different physics.
+
+
+#### Question
+Sheet 8: now a site holds up to two molecules, with energy $\epsilon_1$ for one and $\epsilon_2 + \nu \hbar \omega$ ($\nu = 0, 1, 2, \dots$, a vibration of the pair) for two. Mean occupation of a site?
+#### Hint
+The sites are still independent. Sum the vibrational states of the doubly occupied site first.
+#### Answer
+$$
+z_G = 1 + e^{-\beta (\epsilon_1 - \mu)} + \frac{e^{-\beta (\epsilon_2 - 2 \mu)}}{1 - e^{-\beta \hbar \omega}},
+\qquad
+\langle n \rangle = p_1 + 2 p_2 = \frac{1}{\beta} \pdv{\ln z_G}{\mu}
+$$
+where $p_1$ and $p_2$ are the second and third terms divided by $z_G$. The derivative gives the same, since each power of $e^{\beta \mu}$ counts the molecules.
 
 #### Links
 
@@ -3851,7 +3864,7 @@ $\sigma_n^2 = \frac{1}{\beta} \partial_\mu \langle n \rangle = \langle n \rangle
 
 ### The grandcanonical ensemble
 
-Script: §4.1 Probability distribution · §4.2 Grandcanonical potential · §4.3 Fluctuations · §4.4 Ideal gas
+Script: §4.1 Probability distribution · §4.2 Grandcanonical potential · §4.3 Fluctuations · §4.4 Ideal gas · Sheet 3, Exercise A
 {: .spc-script}
 
 #### Question
@@ -4055,7 +4068,7 @@ Fermi edge
 
 ### The Fermi edge at $T > 0$
 
-Script: §5.1 Fermions versus bosons · §5.4 The ideal Fermi fluid
+Script: §5.1 Fermions versus bosons · §5.4 The ideal Fermi fluid · Sheet 9, Exercise A
 {: .spc-script}
 
 #### Question
@@ -4438,7 +4451,7 @@ $T_c$
 
 ### Critical temperature
 
-Script: §5.5 The ideal Bose fluid
+Script: §5.5 The ideal Bose fluid · Sheet 10, Exercise A
 {: .spc-script}
 
 #### Question
@@ -4479,6 +4492,20 @@ Where does $g_{3/2}$ come from?
 
 Expand $\frac{1}{e^x - 1} = \sum_{l \ge 1} e^{-l x}$. Each term gives a Gaussian momentum integral $\frac{V}{\lambda^3 l^{3/2}} z^l$.
 
+
+#### Question
+Sheet 10: is there a condensate in two dimensions, for $\epsilon = p^2 / 2m$ and for $\epsilon = c p$?
+#### Hint
+Is the number of particles in excited states still bounded as $z \to 1$? In 2D, $\frac{A}{h^2} \, \mathrm{d}^2 p = \frac{2 \pi A}{h^2} \, p \, \mathrm{d} p$.
+#### Answer
+For $\epsilon = p^2 / 2m$: $N = \frac{A}{\lambda^2} g_1(z) = -\frac{A}{\lambda^2} \ln(1 - z)$, which diverges as $z \to 1$. Any density fits into the excited states, so there is no condensate at $T > 0$.
+
+For $\epsilon = c p$: $N = 2 \pi A \left( \frac{k_B T}{h c} \right)^2 g_2(z)$, and $g_2(1) = \zeta(2) = \pi^2 / 6$ is finite. So there is a condensate below
+$$
+k_B T_c = h c \sqrt{\frac{\rho}{2 \pi \, \zeta(2)}}
+$$
+What matters is whether the density of states $D(\epsilon)$ vanishes fast enough at $\epsilon \to 0$.
+
 </div>
 
 <div class="spc-card" data-card="bose/above" markdown="1">
@@ -4488,7 +4515,7 @@ $T > T_c$
 
 ### Above $T_c$
 
-Script: §5.5 The ideal Bose fluid · §5.6 Classical limit
+Script: §5.5 The ideal Bose fluid · §5.6 Classical limit · Sheet 10, Exercise 1
 {: .spc-script}
 
 #### Question
@@ -4506,6 +4533,18 @@ Is the pressure higher or lower than for a classical gas at the same $T$ and den
 #### Answer
 
 Lower: bosons bunch together, as if they attracted each other.
+
+
+#### Question
+Sheet 10: how exactly does $\mu$ go to $0$ as $T \to T_c^+$ at fixed density?
+#### Hint
+Fixed $\rho$ means $g_{3/2}(e^{-\alpha}) = \zeta(3/2) \, (T_c / T)^{3/2}$ with $\alpha = -\beta \mu$. A Taylor expansion in $\alpha$ fails, since $\partial_\alpha g_{3/2} = -g_{1/2}$ diverges at $\alpha = 0$. Instead, $g_{3/2}(e^{-\alpha}) \approx \zeta(3/2) - 2 \sqrt{\pi \alpha}$.
+#### Answer
+With $t = (T - T_c) / T_c$ and $(T_c / T)^{3/2} \approx 1 - \frac{3}{2} t$: $2 \sqrt{\pi \alpha} = \frac{3}{2} \zeta(3/2) \, t$, so
+$$
+\mu \approx -\frac{9 \, \zeta(3/2)^2}{16 \pi} \, k_B T_c \, t^2
+$$
+Quadratic in $t$: $\mu$ and its slope are continuous at $T_c$, but not its second derivative.
 
 </div>
 
@@ -4666,7 +4705,7 @@ With $\hbar \omega \approx 10^{-8} \, k_B \mathrm{K}$ and $N = 4 \cdot 10^4$: $T
 
 ### Classical limit
 
-Script: §5.6 Classical limit
+Script: §5.6 Classical limit · Sheet 9, Exercise 1
 {: .spc-script}
 
 #### Question
@@ -4692,6 +4731,18 @@ What does the boundary $z \approx 1$ mean physically, and what does it say about
 #### Answer
 
 $\rho \lambda^3 \approx 1$: the particles are as close as their thermal wavelength, so their wave packets overlap. At lower density or higher $T$, the gas is classical, and it agrees with the quantum result only with the corrected counting $1 / N!$.
+
+
+#### Question
+Sheet 9: what is the first quantum correction to $p V = N k_B T$?
+#### Hint
+Expand $\ln \left( 1 \pm z e^{-\beta p^2 / 2m} \right)$ in $\Psi$ to second order in $z$, compute $N = -\partial_\mu \Psi$, and eliminate $z$ in favor of $u = \rho \lambda^3 / g_s$.
+#### Answer
+$p V = -\Psi = g_s \frac{V}{\lambda^3} k_B T \left( z \mp \frac{z^2}{2^{5/2}} \right)$ and $u = z \mp \frac{z^2}{2^{3/2}}$, so $z = u \pm \frac{u^2}{2^{3/2}}$ and
+$$
+p V = N k_B T \left( 1 \pm \frac{\rho \lambda^3}{2^{5/2} \, g_s} + \dots \right)
+$$
+(upper sign fermions). Fermions push harder (Pauli), bosons less. The correction is small in $\rho \lambda^3$, and the spin degeneracy $g_s$ weakens it: more internal states, fewer particles per state.
 
 #### Links
 

@@ -1,7 +1,7 @@
 /**
- * Everything on the canvas except the panel: the intro, the topic groups with their plots
- * and notes, and the dashed frames of planned topics. Positions come from topics.ts, words
- * from index.md.
+ * Everything on the canvas except the panel: the intro, the headings of the clusters, the
+ * topic groups with their plots and notes, and the dashed frames of planned topics.
+ * Positions come from topics.ts, words from index.md.
  */
 
 import { html } from "lit";
@@ -10,7 +10,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { introContent, noteContent } from "./content";
 import { type Highlight, type HotspotActions, plotTemplate } from "./plot";
 import { progressTemplate } from "./progress";
-import { GROUPS, type NoteSpec, PLANNED, PLANNED_SIZE } from "./topics";
+import { GROUPS, HEADINGS, type NoteSpec, PLANNED, PLANNED_SIZE } from "./topics";
 
 const INTRO = { x: -760, y: 0, w: 640, minW: 300, compactW: 560 };
 
@@ -33,6 +33,11 @@ const box = ({ x, y, w, h }: { x: number; y: number; w?: number; h?: number }) =
 export function worldTemplate(state: WorldState, actions: HotspotActions) {
   return html`
     ${introTemplate(state.viewportWidth)}
+    ${HEADINGS.map(h => html`
+      <header class="spc-cluster ${h.side ? "is-side" : ""}" style=${box(h)}>
+        <h2>${h.title}</h2>
+        <p>${h.subtitle}</p>
+      </header>`)}
     ${GROUPS.map(g => groupTemplate(g, "", [
       ...g.plots.map(p => plotTemplate(p, state, actions)),
       ...g.notes.map(n => noteTemplate(n, state, actions)),
@@ -100,7 +105,9 @@ export const introElement = () => document.getElementById("canvas-intro")!;
 
 export const groupElement = (id: string) => document.getElementById(`group-${id}`) ?? undefined;
 
-/** The intro and all groups: what the overview shows. */
+/** The intro, all groups and their headings: what the overview shows. */
 export const worldParts = () => [
-  ...document.querySelectorAll<HTMLElement>(".canvas-world :is(#canvas-intro, .spc-group)"),
+  ...document.querySelectorAll<HTMLElement>(
+    ".canvas-world :is(#canvas-intro, .spc-group, .spc-cluster)",
+  ),
 ];

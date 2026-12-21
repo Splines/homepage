@@ -2,7 +2,7 @@
 
 import { mixingEntropy, twoStateHeat } from "../physics";
 import type { GroupContent } from "../topics";
-import { notesIn, ONE_ROW, SLOT, TWO_ROWS } from "./slots";
+import { notesIn, SLOT } from "./slots";
 
 /** Ω_1 Ω_2 ∝ E_1^(3N/4) E_2^(3N/4) for two ideal gases of N/2 atoms, relative to its maximum. */
 const sharing = (n: number) => (x: number) => (4 * x * (1 - x)) ** ((3 * n) / 4);
@@ -10,8 +10,7 @@ const sharing = (n: number) => (x: number) => (4 * x * (1 - x)) ** ((3 * n) / 4)
 const equilibrium: GroupContent = {
   id: "equilibrium",
   title: "Equilibrium",
-  script: "§2.4 Fundamental postulate · §2.5 Equilibrium conditions · §2.11 Statistical deviation · §3.1 Boltzmann distribution",
-  h: ONE_ROW,
+  script: "§2.4 Fundamental postulate · §2.5 Equilibrium conditions · §2.11 Statistical deviation · §3.1 Boltzmann distribution · §3.4 Equipartition",
   plots: [
     {
       id: "equilibrium-sharing",
@@ -32,14 +31,17 @@ const equilibrium: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.topRight, ["equilibrium/postulate", "equilibrium/boltzmann"]),
+  notes: notesIn(SLOT.topRight, [
+    "equilibrium/postulate",
+    "equilibrium/boltzmann",
+    "equilibrium/equipartition",
+  ]),
 };
 
 const idealGas: GroupContent = {
   id: "ideal-gas",
   title: "Ideal gas",
   script: "§2.6 Equations of state · §3.3 Non-interacting systems · §4.4 Ideal gas · §4.6 Mixtures",
-  h: ONE_ROW,
   plots: [
     {
       id: "ideal-gas-maxwell",
@@ -71,7 +73,6 @@ const twoState: GroupContent = {
   id: "two-state",
   title: "Two-state system",
   script: "§2.7 Two-state system · §3.3 Non-interacting systems",
-  h: TWO_ROWS,
   plots: [
     {
       id: "two-state-energy",
@@ -128,7 +129,6 @@ const polymer: GroupContent = {
   id: "polymer",
   title: "Entropic elasticity",
   script: "§2.10 Entropic elasticity of polymers · §3.3 Non-interacting systems",
-  h: ONE_ROW,
   plots: [
     {
       id: "polymer-extension",

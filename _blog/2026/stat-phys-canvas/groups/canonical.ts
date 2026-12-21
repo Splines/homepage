@@ -13,13 +13,12 @@ import {
   rotorHeat,
 } from "../physics";
 import type { GroupContent } from "../topics";
-import { notesIn, ONE_ROW, SLOT, TWO_ROWS } from "./slots";
+import { notesIn, SLOT } from "./slots";
 
 const einstein: GroupContent = {
   id: "einstein",
   title: "Einstein solid",
   script: "§2.8 Einstein model · §3.3 Non-interacting systems · §3.6 Specific heat of a solid",
-  h: TWO_ROWS,
   plots: [
     {
       id: "einstein-energy",
@@ -83,7 +82,6 @@ const debye: GroupContent = {
   id: "debye",
   title: "Debye model",
   script: "§3.6 Specific heat of a solid · §3.7 Black body radiation",
-  h: TWO_ROWS,
   plots: [
     {
       id: "debye-heat",
@@ -156,8 +154,7 @@ const VIBRATION = 70;
 const molecularGases: GroupContent = {
   id: "molecular-gases",
   title: "Molecular gases",
-  script: "§3.4 Equipartition theorem · §3.5 Molecular gases",
-  h: TWO_ROWS,
+  script: "§3.5 Molecular gases",
   plots: [
     {
       id: "molecular-staircase",
@@ -215,14 +212,13 @@ const molecularGases: GroupContent = {
       ],
     },
   ],
-  notes: notesIn(SLOT.bottomRight, ["molecular-gases/equipartition", "molecular-gases/anharmonic"]),
+  notes: notesIn(SLOT.bottomRight, ["molecular-gases/anharmonic"]),
 };
 
 const blackBody: GroupContent = {
   id: "black-body",
   title: "Black-body radiation",
   script: "§3.7 Black body radiation · §5.3 The photon gas",
-  h: ONE_ROW,
   plots: [
     {
       id: "black-body-planck",

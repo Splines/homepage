@@ -2,7 +2,7 @@
 
 import { binomial, gauss, randomWalk } from "../physics";
 import type { GroupContent } from "../topics";
-import { notesIn, SLOT, TWO_ROWS } from "./slots";
+import { notesIn, SLOT } from "./slots";
 
 const N = 20;
 const P = 0.3;
@@ -13,7 +13,6 @@ export const probability: GroupContent = {
   id: "probability",
   title: "Probability",
   script: "§1.7 Average and variance · §1.8–1.10 Binomial, Gauss, Poisson · §1.11 Random walks · §1.14 Information entropy",
-  h: TWO_ROWS,
   plots: [
     {
       id: "probability-binomial",

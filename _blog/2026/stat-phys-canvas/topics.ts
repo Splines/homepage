@@ -11,6 +11,7 @@ import { canonical } from "./groups/canonical";
 import { microcanonical } from "./groups/microcanonical";
 import { probability } from "./groups/probability";
 import { quantum } from "./groups/quantum";
+import { fittedHeight } from "./groups/slots";
 
 /**
  * How a curve is drawn: `main` (solid blue) for the model of the plot, `alt` (solid plum) for
@@ -90,8 +91,8 @@ export interface GroupSpec {
   notes: NoteSpec[];
 }
 
-/** A group as `groups/` defines it: the layout below places it. */
-export type GroupContent = Omit<GroupSpec, "x" | "y" | "w">;
+/** A group as `groups/` defines it: the layout below places it and fits its height. */
+export type GroupContent = Omit<GroupSpec, "x" | "y" | "w" | "h">;
 
 /** A topic that is not on the canvas yet: a dashed frame, so that links can point to it. */
 export interface PlannedGroup {
@@ -103,41 +104,95 @@ export interface PlannedGroup {
   y: number;
 }
 
+/** The title of a cluster of groups, e.g. one ensemble, above its first group. */
+export interface Heading {
+  title: string;
+  subtitle: string;
+  x: number;
+  y: number;
+  w: number;
+  /** Off the main thread of the course. */
+  side?: boolean;
+}
+
 export const PLANNED_SIZE = { w: 460, h: 220 };
 
 // --- Layout ------------------------------------------------------------------------------
 
 const GROUP_WIDTH = 1480;
 const GAP = 120;
+/** Between the main columns and the side column. */
+const SIDE_GAP = 480;
+const HEADING_HEIGHT = 170;
 
 const { einstein, debye, molecularGases, blackBody } = canonical;
 const { equilibrium, idealGas, twoState, polymer } = microcanonical;
 const { grandCanonical, fermi, bose } = quantum;
 
-/** Rows of groups in the order of the script, read left to right and top to bottom. */
-const ROWS: GroupContent[][] = [
-  [probability, equilibrium, idealGas, twoState],
-  [polymer, einstein, debye, molecularGases],
-  [blackBody, grandCanonical, fermi, bose],
+type HeadingContent = Omit<Heading, "x" | "y" | "w" | "side">;
+type PlannedContent = Omit<PlannedGroup, "x" | "y">;
+type Item = HeadingContent | GroupContent | PlannedContent;
+
+const ising: PlannedContent = {
+  id: "ising",
+  title: "Ising model",
+  script: "§6",
+  teaser: "Phase transitions, mean-field theory",
+};
+
+/**
+ * The main columns, read left to right and each top to bottom: one cluster per ensemble,
+ * after the foundations and before the quantum fluids.
+ */
+const MAIN: Item[][] = [
+  [
+    { title: "Foundations", subtitle: "Probability, equilibrium, equipartition" },
+    probability,
+    equilibrium,
+  ],
+  [{ title: "Microcanonical ensemble", subtitle: "§2: fixed E, V, N" }, idealGas, twoState],
+  [{ title: "Canonical ensemble", subtitle: "§3: fixed T, V, N" }, einstein, debye, ising],
+  [
+    { title: "Grandcanonical ensemble", subtitle: "§4: fixed T, V, μ" },
+    grandCanonical,
+    { title: "Quantum fluids", subtitle: "§5: Fermi–Dirac and Bose–Einstein statistics" },
+    fermi,
+    bose,
+  ],
 ];
 
-const rowHeight = (row: GroupContent[]) => Math.max(...row.map(g => g.h));
-const rowTops = ROWS.map((_, i) =>
-  ROWS.slice(0, i).reduce((top, row) => top + rowHeight(row) + GAP, 0));
+/** Right of the main columns, apart: applications the course touched on only briefly. */
+const SIDE: Item[] = [
+  { title: "Further topics", subtitle: "Applications, less in focus in the course" },
+  polymer,
+  molecularGases,
+  blackBody,
+];
+
+export const GROUPS: GroupSpec[] = [];
+export const PLANNED: PlannedGroup[] = [];
+export const HEADINGS: Heading[] = [];
+
+/** Stacks the items of a column at `x`, each `GAP` below the previous. */
+function stack(items: Item[], x: number, side = false) {
+  let y = 0;
+  for (const item of items) {
+    if ("plots" in item) {
+      const h = fittedHeight(item);
+      GROUPS.push({ ...item, x, y, w: GROUP_WIDTH, h });
+      y += h + GAP;
+    } else if ("teaser" in item) {
+      PLANNED.push({ ...item, x, y });
+      y += PLANNED_SIZE.h + GAP;
+    } else {
+      HEADINGS.push({ ...item, x, y: y === 0 ? 0 : y + GAP, w: GROUP_WIDTH, side });
+      y += (y === 0 ? 0 : GAP) + HEADING_HEIGHT;
+    }
+  }
+}
+
 const column = (i: number) => i * (GROUP_WIDTH + GAP);
-
-export const GROUPS: GroupSpec[] = ROWS.flatMap((row, i) =>
-  row.map((g, j) => ({ ...g, x: column(j), y: rowTops[i], w: GROUP_WIDTH })));
-
-const belowLastRow = rowTops.at(-1)! + rowHeight(ROWS.at(-1)!) + GAP;
-
-export const PLANNED: PlannedGroup[] = [
-  {
-    id: "ising",
-    title: "Ising model",
-    script: "§6",
-    teaser: "Phase transitions, mean-field theory",
-    x: column(0),
-    y: belowLastRow,
-  },
-];
+MAIN.forEach((items, i) => {
+  stack(items, column(i));
+});
+stack(SIDE, column(MAIN.length) - GAP + SIDE_GAP, true);

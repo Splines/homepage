@@ -10,7 +10,7 @@ An exam-prep tool for the owner's statistical physics lecture: a full-viewport, 
 - Questions need no input from the reader, they are just shown.
 - The canvas should also reveal **links between topics** (the "Connections" at the end of a card, the dashed frames of planned topics).
 - Source of the physics: the lecture script, `/home/splines/dev/uni/stat-phys/knowledge-base/Script_Statistical_Physics-2026-12-17.mmd/Script_Statistical_Physics-2026-12-17.mmd` (Mathpix Markdown, ~4900 lines; `grep -n 'section\*'` gives the outline). Section numbers in cards refer to it.
-- What the course stressed: the owner's notes and exercise sheets in `/home/splines/dev/uni/stat-phys/stat.typ`. Cards marked "Sheet n" follow an exercise from there. Conventions follow the notes where the script differs (e.g. $\theta_r = \hbar^2 / (2 I k_B)$).
+- What the course stressed: the owner's notes and exercise sheets in `/home/splines/dev/uni/stat-phys/stat.typ`. The exercise sheets themselves are in `sheet1/` to `sheet10/` next to it. A card's script line names the sheets that worked on its topic ("Sheet 7, Exercise 1.2"), and questions taken from a sheet start with "Sheet n:". Conventions follow the notes where the script differs (e.g. $\theta_r = \hbar^2 / (2 I k_B)$).
 - Scope: everything the lecture has covered, §1 to §5.6. The Ising model (§6) comes next and is still a planned group.
 - Status: draft (`draft: true`, hidden permalink). 12 groups, 93 cards.
 
@@ -25,11 +25,11 @@ The UI is rendered with Lit templates (`lit` in `dependencies`; Vite bundles the
 | `index.md` | Intro (`.spc-intro`, with a `.spc-progress` placeholder), axis labels (`.spc-axis-labels[data-plot]` with a `.spc-x-label` and a `.spc-y-label` paragraph), notes (`[data-note]`) and cards (`[data-card]`). Uses `layout: canvas`. |
 | `/_layouts/canvas.html` | Minimal layout: viewport, world, back button, toolbar; puts the content into hidden `#canvas-source`. Reusable for other canvas pages. |
 | `content.ts` | The only reader of `#canvas-source`. Copies content (pill labels, axis labels, card titles), or moves it if it appears once (intro, notes), so that ids stay unique. |
-| `topics.ts` | Types (`GroupSpec`, `PlotSpec`, `Curve`, `Hotspot`, ...) and the layout: `ROWS` places the groups in a grid of 4 columns, each row as tall as its tallest group; `PLANNED` (dashed) groups go below. All coordinates are world px. |
+| `topics.ts` | Types (`GroupSpec`, `PlotSpec`, `Curve`, `Hotspot`, `Heading`, ...) and the layout: `MAIN` is a list of columns, each a stack of cluster headings, groups and planned (dashed) groups, in the order of the course: foundations, the three ensembles, quantum fluids. `SIDE` is one more column, set apart, for applications the course touched on only briefly (polymers, molecular gases, black-body radiation). A group is exactly as tall as its contents. All coordinates are world px. |
 | `groups/*.ts` | The groups' content, one file per part of the lecture (`probability`, `microcanonical`, `canonical`, `quantum`): plots (curves, axes, hotspots) and notes (with the card their button opens), without position. |
-| `groups/slots.ts` | The four slots of a group (two plots or note stacks per row) and `notesIn(slot, ids)`, which stacks notes whose card has the same id. |
+| `groups/slots.ts` | The four slots of a group (two plots or note stacks per row), `notesIn(slot, ids)`, which stacks notes whose card has the same id, and `fittedHeight`, the height of a group from its plots and notes. It assumes the rendered sizes of a plot card and of a one-line note: keep the question of a note to one line, or update the constants. |
 | `physics.ts` | The numerics behind the curves: Debye, Einstein, rotor and hydrogen heat capacities, Planck, Fermi–Dirac and Bose–Einstein integrals, a seeded random walk. In units where the plots need no constants. |
-| `world.ts` | Template of everything on the canvas except the panel: intro (with progress), groups, plots, notes, planned groups. Also finds rendered elements (`anchorOf(card)` via `data-cards`, groups, intro). |
+| `world.ts` | Template of everything on the canvas except the panel: intro (with progress), cluster headings, groups, plots, notes, planned groups. Also finds rendered elements (`anchorOf(card)` via `data-cards`, groups, intro). |
 | `plot.ts` | A plot card: geometry computed once with D3 scales/shapes (linear or log on either axis, `xMin`/`yMin`, curves clipped to the axes), drawn as a Lit SVG template in the style of the Einstein solid post. A curve is a function `f`, `spikes` (arrows, delta peaks) or `stems` (discrete distributions); its `style` is one of `main`, `alt`, `dashed`, `classical`, `guide` (`plot.css`), and an empty `legend` hides it from the legend. Hotspots are a band (limits) or wide invisible stroke (curves), plus a pill, all marked with `data-hotspot`. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
 | `progress.ts` | "Your progress" in the intro: rating counts and links to cards worth another look. |
 | `quiz.ts` | Splits a card by `#### Question / Hint / Answer / Links` into steps and renders them step by step, then the rating. Each opening starts a fresh quiz. |
@@ -70,7 +70,7 @@ The `.spc-pill-label` paragraph is the text of the hotspot's pill on the plot (c
 
 In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens a card, `#spc:intro` returns to the intro.
 
-**Adding a topic:** write its group in `groups/*.ts`, put it into `ROWS` in `topics.ts` (and remove its entry from `PLANNED`), and in `index.md` add the axis labels of each plot, its notes and one card per hotspot. A missing card or note logs a console warning. Pills of one plot must not overlap: check in the browser, and move a pill onto a curve (`kind: "curve"`) where two limits are too close.
+**Adding a topic:** write its group in `groups/*.ts`, put it into its cluster in `MAIN` or `SIDE` in `topics.ts` (in place of its planned entry, if any), and in `index.md` add the axis labels of each plot, its notes and one card per hotspot. A missing card or note logs a console warning. Pills of one plot must not overlap: check in the browser, and move a pill onto a curve (`kind: "curve"`) where two limits are too close.
 
 ## Decisions
 

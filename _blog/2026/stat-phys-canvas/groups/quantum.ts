@@ -2,13 +2,12 @@
 
 import { boseHeat, condensateFraction, fermiFunction, fermiHeat } from "../physics";
 import type { GroupContent } from "../topics";
-import { notesIn, ONE_ROW, SLOT, TWO_ROWS } from "./slots";
+import { notesIn, SLOT } from "./slots";
 
 const grandCanonical: GroupContent = {
   id: "grand-canonical",
   title: "Grandcanonical ensemble",
   script: "§4.1–4.3 Distribution, potential, fluctuations · §4.5 Adsorption · §4.6 Chemical reactions",
-  h: ONE_ROW,
   plots: [
     {
       id: "grand-canonical-langmuir",
@@ -41,7 +40,6 @@ const fermi: GroupContent = {
   id: "fermi",
   title: "Ideal Fermi fluid",
   script: "§5.1 Fermions versus bosons · §5.2 Occupation numbers · §5.4 The ideal Fermi fluid",
-  h: TWO_ROWS,
   plots: [
     {
       id: "fermi-occupation",
@@ -97,7 +95,6 @@ const bose: GroupContent = {
   id: "bose",
   title: "Ideal Bose fluid",
   script: "§5.5 The ideal Bose fluid · §5.6 Classical limit",
-  h: TWO_ROWS,
   plots: [
     {
       id: "bose-condensate",
