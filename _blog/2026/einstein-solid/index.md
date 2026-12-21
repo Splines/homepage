@@ -318,7 +318,7 @@ $$
 = \frac{1}{x} \frac{1}{\left(1 + \frac{x}{2} + \mathcal{O}(x^2)\right)}
 $$
 
-Since $x \approx 0$, the $x/2$ and higher-order terms are small compared to the $1$ in the denominator. Let us show a quick fact on the side: $(1+\delta)^k \approx 1 + k \delta$ for $|\delta| \ll 1$ and $k \in \mathbb{R}$. We can see this by Taylor-expanding $(1+\delta)^k$ around $\delta \approx 0$:
+Since $x \approx 0$, the $x/2$ and higher-order terms are small compared to the $1$ in the denominator. Let us show a quick fact on the side: $(1+\delta)^k \approx 1 + k \delta$ for $|\delta| \ll 1$ and $k \in \mathbb{R}$. We can see this by Taylor-expanding $(1+\delta)^k$ around $\delta = 0$:
 
 $$
 \begin{align*}
@@ -428,7 +428,7 @@ Compare this with Einstein's original figure from his [paper](https://zenodo.org
 
 <figure class="image clickable text-width">
   <img src="{{'/blog/2026/einstein-solid/einstein-heat-capacity.png' | relative_url }}"
-       alt="Einstein's 1906 figure: molar heat capacity of diamond (vertical axis, 0 to 6 cal per mol and kelvin) against T over theta (in our notation, horizontal axis, 0 to 1). A dashed theoretical curve rises from zero near 0.1, passes about 2.7 at 0.3 and levels off towards 6. Circles mark measured values that follow the curve closely." />
+       alt="Einstein's 1906 figure: molar heat capacity of diamond (vertical axis, 0 to 6 cal per mol and kelvin) against T over theta (in our notation, horizontal axis, 0 to 1). A dashed theoretical curve rises from zero near 0.1, passes about 2.6 at 0.3 and levels off towards 6. Circles mark measured values that follow the curve closely." />
 </figure>
 
 
