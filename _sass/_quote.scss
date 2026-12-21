@@ -72,13 +72,13 @@ blockquote {
     border-radius: 0.4em;
     cursor: pointer;
     user-select: none;
-    transition: color 200ms ease-in-out,
-      border-color 200ms ease-in-out,
-      background 200ms ease-in-out;
 
+    // Only fade on hover: when the language changes, the buttons of all quotes should
+    // switch at once, together with the text.
     &:hover {
       color: v.$primary;
       border-color: #c9b5a3;
+      transition: color 200ms ease-in-out, border-color 200ms ease-in-out;
     }
 
     &:has(input:checked) {
@@ -86,6 +86,7 @@ blockquote {
       border-color: #c9b5a3;
       background: #f4ede6;
       cursor: default;
+      transition: none;
     }
 
     &:has(input:focus-visible) {
