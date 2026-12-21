@@ -17,7 +17,7 @@ preview_image: preview.png
 preview_image_alt: >
   The heat capacity C of the Einstein solid plotted against the temperature T: it stays near zero at low temperatures, rises steeply and levels off at the classical Dulong–Petit value.
 description: >
-  Classically, a solid's heat capacity is constant. Following Einstein's 1906 paper, we quantize the vibrating atoms and see why it drops at low temperatures.
+  Classically, a solid's heat capacity is constant, yet it drops at low temperatures in experiments. Following Einstein's 1906 paper, we quantize atomic vibrations to see why.
 excerpt: >
   Classically, the heat capacity of a solid is constant. But not in experiments! We follow Einstein's 1906 paper, quantize the energy of vibrating atoms and derive the mean energy and heat capacity of the Einstein solid to see how it drops at low temperatures.
 ai_usage: |
