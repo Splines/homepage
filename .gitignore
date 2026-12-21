@@ -5,6 +5,10 @@ _site
 notes
 node_modules
 
+# Playwright
+test-results/
+playwright-report/
+
 # Vite Ruby
 /public/vite*
 /public/assets

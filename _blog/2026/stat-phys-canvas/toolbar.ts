@@ -1,4 +1,4 @@
-/** The toolbar in the top right corner: zoom buttons and jumps to the overview or the intro. */
+/** The toolbar in the bottom right corner: zoom buttons and jumps to the overview or the intro. */
 
 import { html } from "lit";
 

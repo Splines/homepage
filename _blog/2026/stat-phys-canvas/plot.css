@@ -59,10 +59,19 @@
   stroke: var(--spc-rule);
 }
 
+/* HTML on the overlay (see plot.ts); 15.4px matches the 15 user units of the SVG. */
 .spc-tick {
+  position: absolute;
+  white-space: nowrap;
   font-family: KaTeX_Main, serif;
-  font-size: 15px;
-  fill: var(--spc-muted);
+  font-size: 15.4px;
+  line-height: 1;
+  color: var(--spc-muted);
+  transform: translate(-50%, -50%);
+
+  &.spc-tick-y {
+    transform: translate(-100%, -50%);
+  }
 }
 
 .spc-line {
@@ -75,7 +84,7 @@
   }
 }
 
-.spc-einstein {
+.spc-main {
   stroke: var(--spc-blue);
   stroke-width: 2.5;
 
@@ -84,8 +93,33 @@
   }
 }
 
-.spc-arrowhead.spc-einstein {
+.spc-alt {
+  stroke: var(--spc-plum);
+  stroke-width: 2.5;
+
+  &:is(.is-hover, .is-active) {
+    stroke-width: 4;
+    filter: drop-shadow(0 0 4px #8b4f7a55);
+  }
+}
+
+.spc-dashed {
+  stroke: var(--spc-blue);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+
+  &:is(.is-hover, .is-active) {
+    stroke-width: 3.5;
+  }
+}
+
+:is(.spc-arrowhead, .spc-stem-dot):is(.spc-main, .spc-dashed) {
   fill: var(--spc-blue);
+  stroke: none;
+}
+
+:is(.spc-arrowhead, .spc-stem-dot).spc-alt {
+  fill: var(--spc-plum);
   stroke: none;
 }
 
@@ -100,7 +134,7 @@
   }
 }
 
-.spc-zero-point {
+.spc-guide {
   stroke: #9c8a78;
   stroke-width: 2.5;
   stroke-dasharray: 0 6;
@@ -127,6 +161,12 @@
   line-height: 1;
   color: var(--spc-soft);
   transform: translate(-50%, -50%);
+
+  &.spc-axis-label-y {
+    display: flex;
+    justify-content: safe center;
+    transform: translateY(-50%);
+  }
 
   &.spc-axis-label-x {
     transform: translate(-100%, -50%);

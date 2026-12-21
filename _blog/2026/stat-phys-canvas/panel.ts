@@ -26,10 +26,23 @@ const MAX_ZOOM = 1.4;
 /** Screen px kept free at the top for the back button. */
 const TOP_CHROME = 64;
 
+interface Opened {
+  quiz: Quiz;
+  /** The plot or note that the panel is next to. */
+  anchor: HTMLElement;
+  /** What opened the panel by keyboard: gets the focus back when the panel closes. */
+  returnFocus: HTMLElement | undefined;
+}
+
+/** The focused element if it was reached by keyboard. */
+function keyboardFocus() {
+  const focused = document.activeElement;
+  return focused instanceof HTMLElement && focused.matches(":focus-visible") ? focused : undefined;
+}
+
 export class Panel {
   private readonly el = document.createElement("aside");
-  private quiz: Quiz | undefined;
-  private anchor: HTMLElement | undefined;
+  private opened: Opened | undefined;
   private layout: Layout = "side";
 
   /** `onChange` runs after the panel opens or closes. */
@@ -40,6 +53,8 @@ export class Panel {
   ) {
     this.el.className = "spc-panel";
     this.el.hidden = true;
+    this.el.tabIndex = -1;
+    this.el.setAttribute("aria-label", "Quiz");
     this.el.setAttribute("aria-live", "polite");
     world.append(this.el);
 
@@ -50,17 +65,17 @@ export class Panel {
     window.addEventListener("resize", () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (!this.anchor || camera.width === width) return;
+        if (!this.opened || camera.width === width) return;
         width = camera.width;
-        this.place();
-        this.frame();
+        this.place(this.opened.anchor);
+        this.frame(this.opened.anchor);
       });
     });
   }
 
   /** The id of the open card. */
   get cardId() {
-    return this.quiz?.cardId;
+    return this.opened?.quiz.cardId;
   }
 
   /** Opens a card next to `anchor`, in place of any open card. */
@@ -68,33 +83,47 @@ export class Panel {
     const element = cardElement(cardId);
     if (!element) return;
 
-    this.quiz = new Quiz(cardId, element, (appeared) => {
+    const quiz = new Quiz(cardId, element, (appeared) => {
       this.render();
       if (appeared) this.reveal(this.el.querySelector(".is-new")!);
     });
-    this.anchor = anchor;
+    const focused = keyboardFocus();
+    // A link inside the panel goes away with its card, so keep what opened the panel first.
+    const returnFocus = this.el.contains(document.activeElement)
+      ? this.opened?.returnFocus
+      : focused;
+    this.opened = { quiz, anchor, returnFocus };
     this.render();
-    this.place();
+    this.place(anchor);
     this.el.hidden = false;
     this.el.scrollTop = 0;
+    if (focused) this.el.focus({ preventScroll: true });
     this.onChange();
-    this.frame();
+    this.frame(anchor);
   }
 
   readonly close = () => {
-    if (!this.quiz) return;
-    this.quiz = undefined;
-    this.anchor = undefined;
+    if (!this.opened) return;
+    const { returnFocus } = this.opened;
+    const hadFocus = this.el.contains(document.activeElement);
+    this.opened = undefined;
     this.el.hidden = true;
     this.render();
+    if (hadFocus) returnFocus?.focus({ preventScroll: true });
     this.onChange();
   };
 
   private render() {
-    const content = this.quiz && html`
+    const content = this.opened && html`
       <button aria-label="Close" class="spc-close" @click=${this.close} type="button">×</button>
-      ${this.quiz.template()}`;
+      ${this.opened.quiz.template()}`;
+    const hadFocus = this.el.contains(document.activeElement);
     render(content ?? nothing, this.el);
+    // "Show answer" goes away when pressed: stay in the panel instead of starting over at the
+    // top of the page.
+    if (hadFocus && !this.el.contains(document.activeElement)) {
+      this.el.focus({ preventScroll: true });
+    }
   }
 
   private get docked() {
@@ -102,8 +131,8 @@ export class Panel {
   }
 
   /** Picks the layout for the anchor and screen, and puts the panel there. */
-  private place() {
-    const a = this.camera.worldRect(this.anchor!);
+  private place(anchor: HTMLElement) {
+    const a = this.camera.worldRect(anchor);
     const fits = (w: number, h: number) =>
       this.camera.fitZoom({ x: 0, y: 0, w, h: h + 40 }, 40, MAX_ZOOM) >= READABLE_ZOOM;
     if (fits(a.w + GAP + PANEL_WIDTH, a.h)) this.layout = "side";
@@ -131,8 +160,8 @@ export class Panel {
   }
 
   /** Moves the camera to show the anchor together with the panel. */
-  private frame() {
-    const a = this.camera.worldRect(this.anchor!);
+  private frame(anchor: HTMLElement) {
+    const a = this.camera.worldRect(anchor);
     const { width, height } = this.camera;
 
     if (this.docked) {

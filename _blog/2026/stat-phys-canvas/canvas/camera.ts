@@ -15,8 +15,9 @@ export interface Rect {
   h: number;
 }
 
-export const MIN_ZOOM = 0.08;
-export const MAX_ZOOM = 4;
+/** Low enough that a phone can show a world of ten thousand px at once. */
+const MIN_ZOOM = 0.02;
+const MAX_ZOOM = 4;
 /** Factor of one zoom step (toolbar buttons, Ctrl +/−). */
 export const ZOOM_STEP = 1.25;
 
@@ -60,6 +61,8 @@ export class Camera {
     this.y = y;
     this.k = k;
     this.world.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+    // For effects that should keep their size on screen, e.g. a blur: divide by it.
+    this.world.style.setProperty("--canvas-zoom", String(k));
 
     // The dot grid in the background, thinned out when zoomed out far.
     let size = 40 * k;

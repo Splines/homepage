@@ -9,8 +9,11 @@ An exam-prep tool for the owner's statistical physics lecture: a full-viewport, 
 - Answers give the **gist and the decisive step**, not every line of algebra, and point to the script section by number and name (e.g. "§2.8 Einstein model").
 - Questions need no input from the reader, they are just shown.
 - The canvas should also reveal **links between topics** (the "Connections" at the end of a card, the dashed frames of planned topics).
-- Source of the physics: the lecture script, `/home/domin/dev/uni/stat-phys/knowledge-base/StatPhys.mmd/StatPhys.mmd` (Mathpix Markdown, ~6300 lines; `grep -n 'section\*' StatPhys.mmd` gives the outline). Section numbers in cards refer to it.
-- Status: draft (`draft: true`, hidden permalink). Prototype with the Einstein solid only.
+- Source of the physics: the lecture script, `/home/splines/dev/uni/stat-phys/knowledge-base/Script_Statistical_Physics-2026-12-17.mmd/Script_Statistical_Physics-2026-12-17.mmd` (Mathpix Markdown, ~4900 lines; `grep -n 'section\*'` gives the outline). Section numbers in cards refer to it.
+- What the course stressed: the owner's notes and exercise sheets in `/home/splines/dev/uni/stat-phys/stat.typ`. The exercise sheets themselves are in `sheet1/` to `sheet10/` next to it. A card's script line names the sheets that worked on its topic ("Sheet 7, Exercise 1.2"), and questions taken from a sheet start with "Sheet n:". Conventions follow the notes where the script differs (e.g. $\theta_r = \hbar^2 / (2 I k_B)$).
+- Scope: everything the lecture has covered, §1 to §5.6. The Ising model (§6) comes next and is still a planned group.
+- Every exercise of sheets 1 to 10 is covered, down to its sub-tasks. When a new sheet comes out, add its exercises too: as a question on the card of its topic if there is one, else as a new card.
+- Status: draft (`draft: true`, hidden permalink). 13 groups, 104 cards.
 
 ## Architecture
 
@@ -23,15 +26,20 @@ The UI is rendered with Lit templates (`lit` in `dependencies`; Vite bundles the
 | `index.md` | Intro (`.spc-intro`, with a `.spc-progress` placeholder), axis labels (`.spc-axis-labels[data-plot]` with a `.spc-x-label` and a `.spc-y-label` paragraph), notes (`[data-note]`) and cards (`[data-card]`). Uses `layout: canvas`. |
 | `/_layouts/canvas.html` | Minimal layout: viewport, world, back button, toolbar; puts the content into hidden `#canvas-source`. Reusable for other canvas pages. |
 | `content.ts` | The only reader of `#canvas-source`. Copies content (pill labels, axis labels, card titles), or moves it if it appears once (intro, notes), so that ids stay unique. |
-| `topics.ts` | Data: groups, their plots (curves, axes, hotspots), notes (with the card their button opens), and planned (dashed) groups. All coordinates are world px. |
-| `world.ts` | Template of everything on the canvas except the panel: intro (with progress), groups, plots, notes, planned groups. Also finds rendered elements (`anchorOf(card)` via `data-cards`, groups, intro). |
-| `plot.ts` | A plot card: geometry computed once with D3 scales/shapes, drawn as a Lit SVG template in the style of the Einstein solid post. Hotspots are a band (limits) or wide invisible stroke (curves), plus a pill, all marked with `data-hotspot`. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
+| `types.ts` | The vocabulary: `PlotSpec`, `Curve`, `Hotspot`, `NoteStack`, `GroupContent`, `Cluster`, ... Types only. All coordinates are world px. |
+| `topics.ts` | The layout: `MAIN` is a list of columns, each a stack of clusters (a heading with its groups and planned, dashed groups), in the order of the course: foundations, the three ensembles, quantum fluids. `SIDE` is one more column, set apart, for applications the course touched on only briefly (polymers, zipper and paramagnet, molecular gases, black-body radiation). A group is exactly as tall as its contents. |
+| `groups/*.ts` | The groups' content, one file per part of the lecture (`probability`, `microcanonical`, `canonical`, `quantum`): plots (curves, axes, hotspots) and notes, without position on the canvas. The button of a note opens the card with the same id. |
+| `groups/slots.ts` | The four slots of a group (two plots or note stacks per row), and `fittedHeight`, the height of a group from its plots and notes. It assumes the rendered sizes of a plot card and of a one-line note. Notes stack in CSS, so a longer question never overlaps the next note, but it eats into the bottom padding of the group: keep it to one line where possible. |
+| `physics.ts` | The numerics behind the curves: Debye, Einstein, rotor and hydrogen heat capacities, zipper, Langevin function, Planck, Fermi–Dirac and Bose–Einstein integrals, a seeded random walk. In units where the plots need no constants. |
+| `world.ts` | Template of everything on the canvas except the panel: intro (with progress), cluster headings (subtitles from `[data-heading]` in index.md), groups, plots, notes, planned groups. Also finds rendered elements (`anchorOf(card)` via `data-cards`, groups, intro). |
+| `plot-geometry.ts` | Turns a `PlotSpec` into paths and positions with D3 scales/shapes (linear or log on either axis, `xMin`/`yMin`). No DOM, no words. A curve is a function `f`, `spikes` (arrows, delta peaks) or `stems` (discrete distributions). |
+| `plot.ts` | A plot card: draws the geometry (computed once) as a Lit SVG template in the style of the Einstein solid post. Curves and their click areas are clipped to the axes. The `style` of a curve is one of `main`, `alt`, `dashed`, `classical`, `guide` (`plot.css`), and an empty `legend` hides it from the legend. Hotspots are a band (limits) or wide invisible stroke (curves), plus a pill, all marked with `data-hotspot`. Pills and axis labels are HTML on an overlay over the SVG, placed in percent of the viewBox, so their math is real KaTeX. |
 | `progress.ts` | "Your progress" in the intro: rating counts and links to cards worth another look. |
 | `quiz.ts` | Splits a card by `#### Question / Hint / Answer / Links` into steps and renders them step by step, then the rating. Each opening starts a fresh quiz. |
 | `panel.ts` | The side panel around a quiz: in world space right of or below its anchor, or docked to the screen as a sheet on phones (see Decisions); frames the camera on it. |
 | `toolbar.ts` | Zoom buttons, Overview, Intro. |
-| `ratings.ts` | Ratings ("knew", "partly", "not-yet") in `localStorage` under `stat-phys-canvas:ratings`. |
-| `canvas/camera.ts` | Pan/zoom state, one CSS transform on `#canvas-world`, fits and flights via `d3.interpolateZoom`. Knows nothing about statistical physics, like everything in `canvas/`. |
+| `ratings.ts` | Ratings ("knew", "partly", "not-yet") in `localStorage` under `stat-phys-canvas:ratings`, kept in sync between tabs. |
+| `canvas/camera.ts` | Pan/zoom state, one CSS transform on `#canvas-world` plus its zoom as `--canvas-zoom` (for effects that keep their screen size), fits and flights via `d3.interpolateZoom`. Knows nothing about statistical physics, like everything in `canvas/`. |
 | `canvas/input.ts` | Drag/Space-drag pan, Ctrl+Space scrubby zoom, Ctrl/Alt+wheel and pinch zoom, Ctrl +/−/0, F (= Ctrl+0), Esc. One finger pans everywhere, also over a panel. Swallows the click after a drag. |
 | `main.ts` | State and wiring: renders world and toolbar, opens cards, navigation (overview, intro, in-canvas links), closing the panel on a background click. |
 
@@ -63,9 +71,15 @@ Script: §x.y Name · §x.z Name
 
 The `.spc-pill-label` paragraph is the text of the hotspot's pill on the plot (cards opened from a note need none). It is left out of the panel.
 
+In a `$$` block, no line may start with `- `, `+ ` or `* `: kramdown reads it as a list item, and the page shows raw TeX without any KaTeX error. Break the line after the operator, or use `aligned` with `& -`.
+
 In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens a card, `#spc:intro` returns to the intro.
 
-**Adding a topic:** add a `GroupSpec` to `GROUPS` in `topics.ts` (remove its entry from `PLANNED`, which are laid out in a grid right of the Einstein group), and in `index.md` the axis labels of each plot and one card per hotspot. A missing card or note logs a console warning.
+**Adding a topic:** write its group in `groups/*.ts`, put it into the `groups` of its cluster in `MAIN` or `SIDE` in `topics.ts` (and remove its `planned` entry, if any), and in `index.md` add the axis labels of each plot, its notes and one card per hotspot. A missing card or note logs a console warning. Pills of one plot must not overlap: check in the browser, and move a pill onto a curve (`kind: "curve"`) where two limits are too close.
+
+## Tests
+
+`tests/stat-phys-canvas.spec.ts` (`npm run test:e2e`) are a few smoke tests: the canvas loads without errors or warnings, every plot draws a curve, a hotspot opens its quiz, panning and zooming work. Keep them few, and do not test single features or cards. They open the draft's permalink: update it there when publishing.
 
 ## Decisions
 
@@ -75,22 +89,16 @@ In-canvas links: `#spc:group/<id>` flies to a group, `#spc:card/<card-id>` opens
 - Narrow screens get a narrower intro (`.is-compact`), fitted to the width at about 100% and aligned to its top. Touch screens (`hover: none` and `pointer: coarse`) see `.spc-controls-touch` instead of `.spc-controls-mouse` in the intro, bigger hit areas for pills and curves, and no hover styles.
 - Each opening starts the quiz fresh (cards are cloned); only ratings persist.
 - Math is always rendered by KaTeX at build time, never imitated in SVG text: anything with math that the scripts show (pill labels, axis labels, cards) comes from index.md. Unlike the Einstein solid post, whose axis labels are still SVG tspans in KaTeX fonts.
+- Opened by keyboard, the panel takes the focus, keeps it while steps come and go, and gives it back to the pill or button when it closes. The mouse leaves the focus alone.
 - Legends must not give away answers (e.g. "classical", not "E = N k_B T").
 - The viewport's `scroll` is turned into camera pans, since focusing elements scrolls even `overflow: hidden` containers.
 - D3 (`d3` in `dependencies`, tree-shaken by Vite) is used for scales, paths and `interpolateZoom`. Pan/zoom input is custom, as `d3-zoom` doesn't fit the Photoshop-style controls.
 
 ## Still to add (from the script)
 
-- §2.7, §3.3 Two-state system: Schottky hump; link to the Einstein solid via the sign in the denominator of $C$.
-- §3.6 Debye model: $C \propto T^3$, density of states $\propto \omega^2$, comparison with Einstein.
-- §3.5 Molecular gases: freezing out of rotations and vibrations, ortho/para hydrogen.
-- §3.7, §5.3 Black-body radiation: Planck spectrum, Stefan–Boltzmann, Wien.
-- §5.4 Ideal Fermi fluid: Fermi–Dirac occupation, $C \propto T$, Fermi pressure.
-- §5.5 Ideal Bose fluid: BEC, condensate fraction.
-- §2.6, §3.3, §4.4 Ideal gas; §5.6 classical limit of quantum fluids.
 - §6 Ising model: 1D (no transition), mean field magnetization and susceptibility, 2D Onsager.
 - §7 Classical fluids: van der Waals isotherms, Maxwell construction.
-- Possibly: §1 probability (binomial → Gauss → Poisson), §8 thermodynamic potentials, §9 stochastic thermodynamics.
+- Possibly: §8 thermodynamic potentials, §9 stochastic thermodynamics.
 
 ## Ideas not yet done
 

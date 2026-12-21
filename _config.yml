@@ -52,11 +52,16 @@ exclude:
   - tmp/
   - assets/vite/ # Vite source dir; the compiled bundle is emitted to /vite
   - _blog/**/*.ts # post-scoped Vite sources, bundled by Vite (see SPECS.md)
+  - SPECS.md # notes for agents, here and next to posts
+  - _blog/**/SPECS.md
   - _blog/**/*.py # post-scoped scripts, e.g. to render a preview image
   - _blog/**/*.pyc # Python bytecode cache of those scripts
   - vite.config.mts
   - Rakefile
   - spec/
+  - tests/
+  - test-results/
+  - playwright-report/
   - package.json
   - package-lock.json
   - .sass-cache/

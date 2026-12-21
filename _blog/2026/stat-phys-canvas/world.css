@@ -1,6 +1,7 @@
 /* The world (world.ts): intro, topic groups, notes, and the fading while a card is open. */
 
 .spc-intro,
+.spc-cluster,
 .spc-plot-card,
 .spc-note,
 .spc-group.is-planned {
@@ -11,6 +12,7 @@
   .spc-intro,
   .spc-plot-card:not(.is-focused),
   .spc-note:not(.is-focused),
+  .spc-cluster,
   .spc-group.is-planned {
     opacity: 0.35;
   }
@@ -83,14 +85,43 @@
   }
 }
 
+/* --- Clusters of groups ------------------------------------------------------------------- */
+
+.spc-cluster {
+  padding: 0 40px;
+
+  h2 {
+    font-size: 76px;
+    line-height: 1.1;
+    color: var(--spc-heading);
+  }
+
+  p {
+    margin-top: 0.3em;
+    font-size: 26px;
+    color: var(--spc-muted);
+  }
+
+  &.is-side h2 {
+    color: var(--spc-muted);
+  }
+}
+
 /* --- Groups ------------------------------------------------------------------------------- */
 
 .spc-group {
-  border: 1.5px solid #e2d3c1;
+  border: 2px solid #d9c6b0;
   border-radius: 28px;
-  background: #fffcf866;
+  background: #fffcf84d;
+  /*
+   * Frosted glass: the dot grid shows through as soft smudges, equally soft at every zoom
+   * (--canvas-zoom from camera.ts). Without it, the translucent background is a fine fallback.
+   */
+  -webkit-backdrop-filter: blur(calc(2.4px / var(--canvas-zoom)));
+  /* eslint-disable-next-line css/use-baseline */
+  backdrop-filter: blur(calc(2.4px / var(--canvas-zoom)));
 
-  > :is(.spc-plot-card, .spc-note) {
+  > :is(.spc-plot-card, .spc-note-stack) {
     position: absolute;
   }
 
@@ -155,6 +186,14 @@
     font-size: 19px;
     color: var(--spc-heading);
   }
+}
+
+/* The heights and the gap are also in groups/slots.ts, which fits the groups to them. */
+.spc-note-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 680px;
 }
 
 .spc-note {

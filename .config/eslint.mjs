@@ -19,6 +19,8 @@ export default defineConfig(
       "public/vite*/", // Vite build output
       "tmp/",
       "notes/",
+      "playwright-report/",
+      "test-results/",
       ".venv/", // local Python env (e.g. for preview.py scripts)
     ],
   },
@@ -45,8 +47,11 @@ export default defineConfig(
     languageOptions: {
       parserOptions: {
         // https://typescript-eslint.io/blog/project-service
-        // vite.config.mts runs in Node and stays out of the browser-only tsconfig.json.
-        projectService: { allowDefaultProject: ["vite.config.mts"] },
+        // These configs run in Node and stay out of the browser-only tsconfig.json.
+        projectService: {
+          allowDefaultProject: ["vite.config.mts", ".config/playwright.config.mts"],
+          defaultProject: "tests/tsconfig.json",
+        },
         tsconfigRootDir: fileURLToPath(new URL("..", import.meta.url)),
       },
     },

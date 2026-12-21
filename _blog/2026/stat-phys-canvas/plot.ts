@@ -1,25 +1,20 @@
 /**
- * A plot card: D3 computes the geometry once, a Lit template draws it in the style of the
- * Einstein solid post.
+ * A plot card: a Lit template that draws the geometry of `plot-geometry.ts` in the style of
+ * the Einstein solid post.
  *
  * A hotspot is a band over an x range (limits) or a wide invisible stroke along a curve,
  * plus a pill. Pills and axis labels are HTML on a layer over the SVG, so that their math
  * is the KaTeX of index.md.
  */
 
-import { line, scaleLinear } from "d3";
 import { html, svg } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { styleMap } from "lit/directives/style-map.js";
 
 import { axisLabel, type Content, pillLabel } from "./content";
+import { type Geometry, HEIGHT, plotGeometry, WIDTH } from "./plot-geometry";
 import { getRating, RATING_LABELS } from "./ratings";
-import type { Curve, Hotspot, PlotSpec } from "./topics";
-
-const WIDTH = 640;
-const HEIGHT = 396;
-const MARGIN = { left: 58, right: 24, top: 54, bottom: 64 };
-const SAMPLES = 400;
+import type { PlotSpec } from "./types";
 
 /** Which cards are hovered and open: their hotspots and curves light up. */
 export interface Highlight {
@@ -33,7 +28,7 @@ export interface HotspotActions {
 }
 
 /** The `is-hover` / `is-active` classes of something that lights up for `cards`. */
-export const lightUp = ({ hovered, opened }: Highlight, cards: readonly string[]) =>
+const lightUp = ({ hovered, opened }: Highlight, cards: readonly string[]) =>
   [
     hovered !== undefined && cards.includes(hovered) && "is-hover",
     opened !== undefined && cards.includes(opened) && "is-active",
@@ -45,70 +40,51 @@ const at = (x: number, y: number) => styleMap({
   top: `${(y / HEIGHT) * 100}%`,
 });
 
-const tick = (label: number, x: number, y: number, anchor: "middle" | "end") =>
-  svg`<text class="spc-tick" text-anchor=${anchor} x=${x} y=${y}>${label}</text>`;
+/** Left edge of the box of the y-axis label, in units of the viewBox. */
+const Y_LABEL_EDGE = 16;
 
-/** The curve that a hotspot is about, if any. */
-const curveOf = (h: Hotspot) => (h.kind === "curve" ? h.curve : h.emphasize);
+/**
+ * The y-axis label sits centred over the axis, but shifts right rather than
+ * leave the card when it is too wide: a box symmetric about the axis that
+ * starts at the card's edge, centred with `safe center` in CSS.
+ */
+const yLabelAt = (x: number, y: number) => styleMap({
+  left: `${(Y_LABEL_EDGE / WIDTH) * 100}%`,
+  width: `${((2 * (x - Y_LABEL_EDGE)) / WIDTH) * 100}%`,
+  top: `${(y / HEIGHT) * 100}%`,
+});
 
-interface Geometry {
-  frame: { left: number; right: number; top: number; bottom: number };
-  xTicks: { label: number; at: number }[];
-  yTicks: { label: number; at: number }[];
-  /** Back to front, so that the first curve of the spec lies on top. */
-  curves: { curve: Curve; d: string; arrows: string[]; cards: string[] }[];
-  hotspots: {
-    card: string;
-    band?: { x: number; width: number };
-    hit?: string;
-    pill: { x: number; y: number };
-    label: Content;
-  }[];
-  labels: { x: Content; y: Content };
+/**
+ * A tick label, with a real minus sign, centred on (x, y) or, for the y axis, ending there.
+ * HTML rather than SVG text: Chrome re-rasterizes SVG text only late after the camera's
+ * scale changes, so the numbers stayed blurry for a while after every zoom.
+ */
+const tick = (label: number, x: number, y: number, axis: "x" | "y") => html`
+  <span class="spc-tick spc-tick-${axis}" style=${at(x, y)}>
+    ${label < 0 ? `−${-label}` : label}
+  </span>`;
+
+/** What a plot card shows, computed once: renders only change what lights up. */
+interface Prepared {
+  geometry: Geometry;
+  axisLabels: { x: Content; y: Content };
+  pillLabels: ReadonlyMap<string, Content>;
 }
 
-function geometry(spec: PlotSpec): Geometry {
-  const x = scaleLinear().domain([0, spec.xMax]).range([MARGIN.left, WIDTH - MARGIN.right]);
-  const y = scaleLinear().domain([0, spec.yMax]).range([HEIGHT - MARGIN.bottom, MARGIN.top]);
-  const [left, right] = x.range();
-  const [bottom, top] = y.range();
+const prepared = new WeakMap<PlotSpec, Prepared>();
 
-  const path = (curve: Curve) => {
-    if (curve.spikes) return curve.spikes.map(s => `M${x(s)},${bottom}V${top + 8}`).join("");
-    const points = Array.from({ length: SAMPLES + 1 }, (_, i): [number, number] => {
-      const t = (i / SAMPLES) * spec.xMax;
-      return [x(t), y(Math.min(curve.f!(t), spec.yMax))];
-    });
-    return line()(points) ?? "";
-  };
-  const curve = (id: string) => spec.curves.find(c => c.id === id)!;
-
-  return {
-    frame: { left, right, top, bottom },
-    xTicks: spec.xTicks.map(t => ({ label: t, at: x(t) })),
-    yTicks: spec.yTicks.map(t => ({ label: t, at: y(t) })),
-    curves: spec.curves.toReversed().map(c => ({
-      curve: c,
-      d: path(c),
-      arrows: (c.spikes ?? []).map(s => `M${x(s) - 6},${top + 14}L${x(s)},${top}`
-        + `L${x(s) + 6},${top + 14}Z`),
-      cards: spec.hotspots.filter(h => curveOf(h) === c.id).map(h => h.card),
-    })),
-    hotspots: spec.hotspots.map((h) => {
-      const label = pillLabel(h.card);
-      if (h.kind === "limit") {
-        const band = { x: x(h.from), width: x(h.to) - x(h.from) };
-        return { card: h.card, band, pill: { x: band.x + band.width / 2, y: top + 16 }, label };
-      }
-      const c = curve(h.curve);
-      const pillY = c.spikes ? top - 14 : y(c.f!(h.at)) + (h.dy ?? -24);
-      return { card: h.card, hit: path(c), pill: { x: x(h.at), y: pillY }, label };
-    }),
-    labels: { x: axisLabel(spec.id, "x"), y: axisLabel(spec.id, "y") },
-  };
+function prepare(spec: PlotSpec): Prepared {
+  let plot = prepared.get(spec);
+  if (!plot) {
+    plot = {
+      geometry: plotGeometry(spec),
+      axisLabels: { x: axisLabel(spec.id, "x"), y: axisLabel(spec.id, "y") },
+      pillLabels: new Map(spec.hotspots.map(h => [h.card, pillLabel(h.card)])),
+    };
+    prepared.set(spec, plot);
+  }
+  return plot;
 }
-
-const geometries = new WeakMap<PlotSpec, Geometry>();
 
 /** The hotspot card under an event's target. */
 const cardAt = (e: Event) =>
@@ -116,8 +92,7 @@ const cardAt = (e: Event) =>
 
 /** A plot card at its group-relative position. Carries `data-cards` for `anchorOf`. */
 export function plotTemplate(spec: PlotSpec, highlight: Highlight, actions: HotspotActions) {
-  let g = geometries.get(spec);
-  if (!g) geometries.set(spec, g = geometry(spec));
+  const { geometry: g, axisLabels, pillLabels } = prepare(spec);
   const { left, right, top, bottom } = g.frame;
   const cards = spec.hotspots.map(h => h.card);
   const focused = highlight.opened !== undefined && cards.includes(highlight.opened);
@@ -139,7 +114,7 @@ export function plotTemplate(spec: PlotSpec, highlight: Highlight, actions: Hots
       <header>
         <h3>${spec.title}</h3>
         <ul class="spc-legend">
-          ${spec.curves.map(c => html`
+          ${spec.curves.filter(c => c.legend).map(c => html`
             <li>
               <svg aria-hidden="true" viewBox="0 0 28 10">
                 <line class="spc-line spc-${c.style}" x1="2" x2="26" y1="5" y2="5" />
@@ -157,16 +132,24 @@ export function plotTemplate(spec: PlotSpec, highlight: Highlight, actions: Hots
         @pointerover=${hover}
       >
         <svg aria-label="Plot: ${spec.title}" role="img" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-          ${g.yTicks.filter(t => t.label > 0).map(t => svg`
+          <defs>
+            <clipPath id="spc-clip-${spec.id}">
+              <rect
+                height=${bottom - top + 6}
+                width=${right - left + 12}
+                x=${left - 6}
+                y=${top - 3}
+              />
+            </clipPath>
+          </defs>
+          ${g.yTicks.filter(t => t.label > (spec.yMin ?? 0)).map(t => svg`
             <line class="spc-grid" x1=${left} x2=${right} y1=${t.at} y2=${t.at} />`)}
           <line class="spc-axis" x1=${left} x2=${left} y1=${bottom} y2=${top - 16} />
           <line class="spc-axis" x1=${left} x2=${right} y1=${bottom} y2=${bottom} />
           ${g.xTicks.map(t => svg`
-            <line class="spc-axis" x1=${t.at} x2=${t.at} y1=${bottom} y2=${bottom + 5} />
-            ${tick(t.label, t.at, bottom + 20, "middle")}`)}
+            <line class="spc-axis" x1=${t.at} x2=${t.at} y1=${bottom} y2=${bottom + 5} />`)}
           ${g.yTicks.map(t => svg`
-            <line class="spc-axis" x1=${left - 5} x2=${left} y1=${t.at} y2=${t.at} />
-            ${tick(t.label, left - 10, t.at + 5, "end")}`)}
+            <line class="spc-axis" x1=${left - 5} x2=${left} y1=${t.at} y2=${t.at} />`)}
           ${g.hotspots.map(h => h.band && svg`
             <rect
               class="spc-band ${lightUp(highlight, [h.card])}"
@@ -176,25 +159,37 @@ export function plotTemplate(spec: PlotSpec, highlight: Highlight, actions: Hots
               x=${h.band.x}
               y=${top}
             />`)}
-          ${g.curves.map(({ curve, d, arrows, cards }) => svg`
-            <path class="spc-line spc-${curve.style} ${lightUp(highlight, cards)}" d=${d} />
-            ${arrows.map(a => svg`<path class="spc-arrowhead spc-${curve.style}" d=${a} />`)}`)}
-          ${g.hotspots.map(h => h.hit && svg`
-            <path class="spc-hit" d=${h.hit} data-hotspot=${h.card} />`)}
+          <g clip-path="url(#spc-clip-${spec.id})">
+            ${g.curves.map(({ curve, d, arrows, dots, cards }) => svg`
+              <path class="spc-line spc-${curve.style} ${lightUp(highlight, cards)}" d=${d} />
+              ${arrows.map(a => svg`<path class="spc-arrowhead spc-${curve.style}" d=${a} />`)}
+              ${dots.map(([cx, cy]) => svg`
+                <circle class="spc-stem-dot spc-${curve.style}" cx=${cx} cy=${cy} r="4.5" />`)}`)}
+            ${g.hotspots.map(h => h.hit && svg`
+              <path class="spc-hit" d=${h.hit} data-hotspot=${h.card} />`)}
+          </g>
         </svg>
         <div class="spc-overlay">
-          <div class="spc-axis-label" style=${at(left, top - 34)}>${g.labels.y}</div>
-          <div class="spc-axis-label spc-axis-label-x" style=${at(right, bottom + 44)}>
-            ${g.labels.x}
+          ${g.xTicks.map(t => tick(t.label, t.at, bottom + 15, "x"))}
+          ${g.yTicks.map(t => tick(t.label, left - 10, t.at, "y"))}
+          <div class="spc-axis-label spc-axis-label-y" style=${yLabelAt(left, top - 34)}>
+            ${axisLabels.y}
           </div>
-          ${g.hotspots.map(h => pillTemplate(h, highlight))}
+          <div class="spc-axis-label spc-axis-label-x" style=${at(right, bottom + 44)}>
+            ${axisLabels.x}
+          </div>
+          ${g.hotspots.map(h => pillTemplate(h, pillLabels.get(h.card)!, highlight))}
         </div>
       </div>
     </div>`;
 }
 
 /** A hotspot's pill, with a dot for its rating. */
-function pillTemplate({ card, pill, label }: Geometry["hotspots"][number], highlight: Highlight) {
+function pillTemplate(
+  { card, pill }: Geometry["hotspots"][number],
+  label: Content,
+  highlight: Highlight,
+) {
   const rating = getRating(card);
   return html`
     <button
