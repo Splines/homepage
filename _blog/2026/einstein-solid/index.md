@@ -35,7 +35,7 @@ In November 1906, Albert Einstein submitted the paper ["Die Plancksche Theorie d
 >
 > [!en] The simplest way to conceptualize thermal motion in solids is to imagine that the individual atoms within them oscillate sinusoidally around their equilibrium positions.
 
-Furthermore (p.&nbsp;185, $n$ is the number of atoms per molecule):
+Furthermore (pp.&nbsp;185–186, $n$ is the number of atoms per molecule):
 
 > [!de] Wenn wir die Träger der Wärme in festen Körpern als periodisch schwingende Gebilde ansehen [...], dürfen wir nach der Planckschen Theorie der Strahlung nicht erwarten, daß die spezifische Wärme stets den Wert $5,94\,n$ besitze.
 >
@@ -47,7 +47,7 @@ The quote is to be understood as a critique of the Dulong–Petit law, which sta
 
 Yet, the Einstein solid still doesn't give the correct low-temperature behavior, which was later explained by Debye's model in 1912. But here, we focus on Einstein's original 1906 paper. Einstein himself wrote (p.&nbsp;188):
 
-> [!de] Die beiden oben genannten Schwierigkeiten werden durch die neue Auffassung [sein neues Modell] beseitigt, und ich halte es für wahrscheinlich, daß letzere sich im Prinzip bewähren wird. Daran, daß sie den Tatsachen exakt entspreche, ist natürlich nicht zu denken.
+> [!de] Die beiden oben genannten Schwierigkeiten werden durch die neue Auffassung [sein neues Modell] beseitigt, und ich halte es für wahrscheinlich, daß letztere sich im Prinzip bewähren wird. Daran, daß sie den Tatsachen exakt entspreche, ist natürlich nicht zu denken.
 >
 > [!en] The two difficulties mentioned above are overcome by the new approach [his new model], and I consider it likely that the latter will prove itself in principle. Of course, it is unreasonable to expect that it will correspond exactly to the facts.
 
@@ -103,7 +103,7 @@ which is the Dulong–Petit law. Boltzmann already explained the law using oscil
 
 ## Einstein model: harmonic oscillator + quantization
 
-So far, in the classical picture, we have assumed that an oscillator can take on any energy $E \ge 0$. This gave us a mean energy of $k_B T$ per oscillator in @eq:energy-classic. Before Einstein turns to solids in his paper from November 1906, he shows that this result leads to problems in a different system: black-body radiation, i.e. the thermal radiation inside a hot cavity (pp.&nbsp;182–184).
+So far, in the classical picture, we have assumed that an oscillator can take on any energy $E \ge 0$. This gave us a mean energy of $k_B T$ per oscillator in @eq:energy-classic. Before Einstein turns to solids in his paper from November 1906, he shows that this result leads to problems in a different system: black-body radiation, i.e. the thermal radiation inside a hot cavity (p.&nbsp;182).
 
 In Planck's model, this radiation is emitted and absorbed by charged oscillators. Their mean energy determines how intense the radiation is at each frequency $\nu$. With the classical mean energy $k_B T$, the intensity would grow with $\nu^2$ (Rayleigh–Jeans law), whereas in experiments, it drops again at high frequencies. Planck's radiation law from 1900 correctly describes this.
 
