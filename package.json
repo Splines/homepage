@@ -1,9 +1,14 @@
 {
+  "scripts": {
+    "lint": "eslint --config ./.config/eslint.mjs --max-warnings 0 .",
+    "lint:fix": "eslint --config ./.config/eslint.mjs --max-warnings 0 --fix .",
+    "test": "bundle exec rspec"
+  },
   "devDependencies": {
     "@eslint/css": "^2.0.0",
     "@eslint/js": "^10.0.1",
-    "@html-eslint/eslint-plugin": "^0.68.0",
-    "@html-eslint/parser": "^0.68.0",
+    "@html-eslint/eslint-plugin": "^0.70.0",
+    "@html-eslint/parser": "^0.70.0",
     "@stylistic/eslint-plugin": "^6.0.0",
     "@types/d3": "^7.4.3",
     "eslint": "^10.14.0",
