@@ -57,11 +57,15 @@ const yLabelAt = (x: number, y: number) => styleMap({
 });
 const Y_LABEL_EDGE = 16;
 
-/** A tick label, with a real minus sign. */
-const tick = (label: number, x: number, y: number, anchor: "middle" | "end") => svg`
-  <text class="spc-tick" text-anchor=${anchor} x=${x} y=${y}>
+/**
+ * A tick label, with a real minus sign, centred on (x, y) or, for the y axis, ending there.
+ * HTML rather than SVG text: Chrome re-rasterizes SVG text only late after the camera's
+ * scale changes, so the numbers stayed blurry for a while after every zoom.
+ */
+const tick = (label: number, x: number, y: number, axis: "x" | "y") => html`
+  <span class="spc-tick spc-tick-${axis}" style=${at(x, y)}>
     ${label < 0 ? `−${-label}` : label}
-  </text>`;
+  </span>`;
 
 /** The curve that a hotspot is about, if any. */
 const curveOf = (h: Hotspot) => (h.kind === "curve" ? h.curve : h.emphasize);
@@ -220,11 +224,9 @@ export function plotTemplate(spec: PlotSpec, highlight: Highlight, actions: Hots
           <line class="spc-axis" x1=${left} x2=${left} y1=${bottom} y2=${top - 16} />
           <line class="spc-axis" x1=${left} x2=${right} y1=${bottom} y2=${bottom} />
           ${g.xTicks.map(t => svg`
-            <line class="spc-axis" x1=${t.at} x2=${t.at} y1=${bottom} y2=${bottom + 5} />
-            ${tick(t.label, t.at, bottom + 20, "middle")}`)}
+            <line class="spc-axis" x1=${t.at} x2=${t.at} y1=${bottom} y2=${bottom + 5} />`)}
           ${g.yTicks.map(t => svg`
-            <line class="spc-axis" x1=${left - 5} x2=${left} y1=${t.at} y2=${t.at} />
-            ${tick(t.label, left - 10, t.at + 5, "end")}`)}
+            <line class="spc-axis" x1=${left - 5} x2=${left} y1=${t.at} y2=${t.at} />`)}
           ${g.hotspots.map(h => h.band && svg`
             <rect
               class="spc-band ${lightUp(highlight, [h.card])}"
@@ -245,6 +247,8 @@ export function plotTemplate(spec: PlotSpec, highlight: Highlight, actions: Hots
             <path class="spc-hit" d=${h.hit} data-hotspot=${h.card} />`)}
         </svg>
         <div class="spc-overlay">
+          ${g.xTicks.map(t => tick(t.label, t.at, bottom + 15, "x"))}
+          ${g.yTicks.map(t => tick(t.label, left - 10, t.at, "y"))}
           <div class="spc-axis-label spc-axis-label-y" style=${yLabelAt(left, top - 34)}>
             ${g.labels.y}
           </div>

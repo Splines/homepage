@@ -59,10 +59,19 @@
   stroke: var(--spc-rule);
 }
 
+/* HTML on the overlay (see plot.ts); 15.4px matches the 15 user units of the SVG. */
 .spc-tick {
+  position: absolute;
+  white-space: nowrap;
   font-family: KaTeX_Main, serif;
-  font-size: 15px;
-  fill: var(--spc-muted);
+  font-size: 15.4px;
+  line-height: 1;
+  color: var(--spc-muted);
+  transform: translate(-50%, -50%);
+
+  &.spc-tick-y {
+    transform: translate(-100%, -50%);
+  }
 }
 
 .spc-line {
