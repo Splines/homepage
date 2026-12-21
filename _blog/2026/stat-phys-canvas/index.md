@@ -601,7 +601,7 @@ Curves have no area, so we would get $z = 0$. It is not enough to say _which_ en
 
 #### Links
 
-- [How Einstein quantized the solid](/blog/drafts/8ab6f615d8b3) follows Einstein's 1907 paper on this.
+- [How Einstein quantized the solid](/blog/drafts/8ab6f615d8b3) follows Einstein's 1906 paper on this.
 
 </div>
 
