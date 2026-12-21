@@ -60,6 +60,8 @@ export class Camera {
     this.y = y;
     this.k = k;
     this.world.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+    // For effects that should keep their size on screen, e.g. a blur: divide by it.
+    this.world.style.setProperty("--canvas-zoom", String(k));
 
     // The dot grid in the background, thinned out when zoomed out far.
     let size = 40 * k;

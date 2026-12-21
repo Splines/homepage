@@ -112,7 +112,14 @@
 .spc-group {
   border: 1.5px solid #e2d3c1;
   border-radius: 28px;
-  background: #fffcf866;
+  background: #fffcf84d;
+  /*
+   * Frosted glass: the dot grid shows through as soft smudges, equally soft at every zoom
+   * (--canvas-zoom from camera.ts). Without it, the translucent background is a fine fallback.
+   */
+  -webkit-backdrop-filter: blur(calc(2.4px / var(--canvas-zoom)));
+  /* eslint-disable-next-line css/use-baseline */
+  backdrop-filter: blur(calc(2.4px / var(--canvas-zoom)));
 
   > :is(.spc-plot-card, .spc-note) {
     position: absolute;

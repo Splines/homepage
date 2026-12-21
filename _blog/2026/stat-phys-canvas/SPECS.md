@@ -36,7 +36,7 @@ The UI is rendered with Lit templates (`lit` in `dependencies`; Vite bundles the
 | `panel.ts` | The side panel around a quiz: in world space right of or below its anchor, or docked to the screen as a sheet on phones (see Decisions); frames the camera on it. |
 | `toolbar.ts` | Zoom buttons, Overview, Intro. |
 | `ratings.ts` | Ratings ("knew", "partly", "not-yet") in `localStorage` under `stat-phys-canvas:ratings`. |
-| `canvas/camera.ts` | Pan/zoom state, one CSS transform on `#canvas-world`, fits and flights via `d3.interpolateZoom`. Knows nothing about statistical physics, like everything in `canvas/`. |
+| `canvas/camera.ts` | Pan/zoom state, one CSS transform on `#canvas-world` plus its zoom as `--canvas-zoom` (for effects that keep their screen size), fits and flights via `d3.interpolateZoom`. Knows nothing about statistical physics, like everything in `canvas/`. |
 | `canvas/input.ts` | Drag/Space-drag pan, Ctrl+Space scrubby zoom, Ctrl/Alt+wheel and pinch zoom, Ctrl +/−/0, F (= Ctrl+0), Esc. One finger pans everywhere, also over a panel. Swallows the click after a drag. |
 | `main.ts` | State and wiring: renders world and toolbar, opens cards, navigation (overview, intro, in-canvas links), closing the panel on a background click. |
 
