@@ -1,7 +1,6 @@
 ---
 layout: page
-draft: true
-permalink: /blog/drafts/8ab6f615d8b3
+date: 2026-12-21
 title: "How Einstein quantized the solid"
 title_on_page: "How Einstein<br>quantized the solid"
 katex:
@@ -13,6 +12,7 @@ katex:
 custom_css: /blog/2026/einstein-solid/einstein-solid.css
 vite_entrypoint: main.ts
 table_of_contents: true
+featured: true
 preview_image: preview.png
 preview_image_alt: >
   The heat capacity C of the Einstein solid plotted against the temperature T: it stays near zero at low temperatures, rises steeply and levels off at the classical Dulong–Petit value.
