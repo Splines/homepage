@@ -1,0 +1,167 @@
+/*
+ * Theme, typography and buttons of the canvas. Everything in the world is sized in px,
+ * i.e. world units, so that its layout does not depend on the site's root font size.
+ * Plot colors follow the Einstein solid post.
+ */
+
+:root {
+  --spc-ink: #2b2019;
+  --spc-heading: #563c29;
+  --spc-soft: #5a4636;
+  --spc-muted: #8a7764;
+  --spc-label: #a08a74;
+  --spc-brown: #88593a;
+  --spc-blue: #2f6b8a;
+  --spc-orange: #c98b4f;
+
+  --spc-paper: #fffdf9;
+  --spc-tint: #f6efe6;
+  --spc-tint-blue: #eef4f7;
+  --spc-border: #e6d9c9;
+  --spc-line: #d8c6b1;
+  --spc-line-strong: #c7b49f;
+  --spc-rule: #efe6db;
+
+  --spc-knew: #5b8a5a;
+  --spc-partly: #d19a3a;
+  --spc-not-yet: #b5523b;
+}
+
+/* Typography of the world, shared by a panel that is docked to the screen. */
+.canvas-world,
+.spc-panel {
+  font-size: 17px;
+  color: var(--spc-ink);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  p {
+    font-size: inherit;
+    line-height: 1.55;
+    color: inherit;
+  }
+
+  p + p,
+  ul,
+  ol,
+  .katex-display {
+    margin-top: 0.7em;
+  }
+
+  ul {
+    padding-left: 1.3em;
+  }
+
+  li + li {
+    margin-top: 0.25em;
+  }
+
+  .katex-display {
+    margin-bottom: 0.2em;
+    padding: 0.1em 0;
+    overflow: auto hidden;
+  }
+
+  /* KaTeX is built from inline-blocks, which a link's text-decoration does not reach. */
+  a:has(.katex) {
+    text-decoration: none;
+    background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 0.05em) / 100% 0.07em no-repeat;
+    padding-bottom: 0.2em;
+  }
+}
+
+kbd {
+  font-family: inherit;
+  font-size: 0.85em;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--spc-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #fff;
+}
+
+/* --- Buttons ------------------------------------------------------------------------------ */
+
+.spc-quiz,
+.spc-panel button,
+.canvas-toolbar button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 0.35em 0.95em;
+  border: 1px solid var(--spc-line);
+  border-radius: 999px;
+  background: var(--spc-paper);
+  color: var(--spc-soft);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+
+  /* Touch screens would keep the hover style after a tap. */
+  @media (hover: hover) {
+    &:hover {
+      background: var(--spc-tint);
+      border-color: var(--spc-line-strong);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--spc-blue);
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse) {
+  .spc-quiz,
+  .spc-panel button {
+    min-height: 40px;
+  }
+}
+
+/* The main action: "Quiz me", "Show answer". */
+.spc-quiz,
+.spc-panel .spc-primary {
+  border-color: var(--spc-blue);
+  color: var(--spc-blue);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--spc-tint-blue);
+      border-color: var(--spc-blue);
+    }
+  }
+}
+
+/* Small uppercase labels: "Question 1 of 3", "Connections". */
+.spc-caps {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--spc-label);
+}
+
+/* --- Ratings ------------------------------------------------------------------------------ */
+
+.spc-dot {
+  flex: none;
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+}
+
+[data-rating="knew"] {
+  background: var(--spc-knew);
+}
+
+[data-rating="partly"] {
+  background: var(--spc-partly);
+}
+
+[data-rating="not-yet"] {
+  background: var(--spc-not-yet);
+}

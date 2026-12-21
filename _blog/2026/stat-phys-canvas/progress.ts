@@ -17,7 +17,7 @@ export function progressTemplate() {
   const revisit = cardIds.filter(id => getRating(id) !== undefined && getRating(id) !== "knew");
 
   const breakdown = RATINGS.map((r, i) => html`${comma(i)}<span
-    class="spc-dot-inline" data-rating=${r}></span>${counts[i]} ${RATING_LABELS[r].toLowerCase()}`);
+    class="spc-dot" data-rating=${r}></span>${counts[i]} ${RATING_LABELS[r].toLowerCase()}`);
   const links = repeat(revisit, id => id, (id, i) => html`${comma(i)}<a
     href="#spc:card/${id}">${titles.get(id)}</a>`);
 

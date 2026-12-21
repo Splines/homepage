@@ -35,6 +35,8 @@ The UI is rendered with Lit templates (`lit` in `dependencies`; Vite bundles the
 | `canvas/input.ts` | Drag/Space-drag pan, Ctrl+Space scrubby zoom, Ctrl/Alt+wheel and pinch zoom, Ctrl +/−/0, F (= Ctrl+0), Esc. One finger pans everywhere, also over a panel. Swallows the click after a drag. |
 | `main.ts` | State and wiring: renders world and toolbar, opens cards, navigation (overview, intro, in-canvas links), closing the panel on a background click. |
 
+Styles: `stat-phys-canvas.css` (the post's `custom_css`) only `@import`s one file per part, named like its script: `canvas/canvas.css` (viewport, world, cursors; generic like `canvas/*.ts`), `base.css` (theme variables, world typography, buttons, rating colors, shared `.spc-caps`, `.spc-primary` and `.spc-dot`), `chrome.css` (back button, toolbar), `world.css`, `plot.css`, `panel.css` (panel and quiz). Colors go into the variables in `base.css` once they are used twice. Write only what is needed: the site already resets `margin`/`padding` on everything (`_sass/_main.scss`) and styles `h1`–`h4`, `p`, `a` (`_sass/_typography.scss`), which some rules here override on purpose.
+
 No file in this folder may be called `main.ts` except the entrypoint: Vite treats every `_blog/**/main.ts` as one.
 
 Card format (in `index.md`, inside `<div class="spc-card" data-card="<group>/<id>" markdown="1">`):

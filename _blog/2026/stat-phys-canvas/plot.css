@@ -1,0 +1,225 @@
+/*
+ * Plot cards (plot.ts). Pills and axis labels are HTML on an overlay over the SVG, so that
+ * their math is KaTeX.
+ */
+
+.spc-plot-card {
+  width: 660px;
+  padding-top: 14px;
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+    padding: 0 22px;
+  }
+}
+
+.spc-plot-area {
+  position: relative;
+
+  > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Beats the world's list typography. */
+.canvas-world .spc-legend {
+  display: flex;
+  gap: 1.1em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--spc-soft);
+
+  li {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  svg {
+    width: 28px;
+    height: 10px;
+  }
+}
+
+/* --- Axes and curves ---------------------------------------------------------------------- */
+
+.spc-axis {
+  stroke: #b3a493;
+}
+
+.spc-grid {
+  stroke: var(--spc-rule);
+}
+
+.spc-tick {
+  font-family: KaTeX_Main, serif;
+  font-size: 15px;
+  fill: var(--spc-muted);
+}
+
+.spc-line {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-width 150ms ease, filter 150ms ease;
+
+  &:is(.is-hover, .is-active) {
+    filter: drop-shadow(0 0 4px #2f6b8a55);
+  }
+}
+
+.spc-einstein {
+  stroke: var(--spc-blue);
+  stroke-width: 2.5;
+
+  &:is(.is-hover, .is-active) {
+    stroke-width: 4;
+  }
+}
+
+.spc-arrowhead.spc-einstein {
+  fill: var(--spc-blue);
+  stroke: none;
+}
+
+.spc-classical {
+  stroke: var(--spc-orange);
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+
+  &:is(.is-hover, .is-active) {
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 4px #c98b4f66);
+  }
+}
+
+.spc-zero-point {
+  stroke: #9c8a78;
+  stroke-width: 2.5;
+  stroke-dasharray: 0 6;
+
+  &:is(.is-hover, .is-active) {
+    stroke: #6b5646;
+    stroke-width: 4;
+  }
+}
+
+/* --- Overlay ------------------------------------------------------------------------------ */
+
+.spc-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Anchored like axis labels in SVG: y centered on the axis, x ending at its right end. */
+.spc-axis-label {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--spc-soft);
+  transform: translate(-50%, -50%);
+
+  &.spc-axis-label-x {
+    transform: translate(-100%, -50%);
+  }
+}
+
+/* --- Hotspots ----------------------------------------------------------------------------- */
+
+.spc-band {
+  fill: var(--spc-blue);
+  fill-opacity: 0;
+  cursor: pointer;
+  transition: fill-opacity 150ms ease;
+
+  &.is-hover {
+    fill-opacity: 0.07;
+  }
+
+  &.is-active {
+    fill-opacity: 0.11;
+  }
+}
+
+.spc-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 20;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: pointer;
+
+  @media (pointer: coarse) {
+    stroke-width: 40;
+  }
+}
+
+.spc-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.1em 0.75em 0.1em 0.5em;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--spc-soft);
+  background: var(--spc-paper);
+  border: 1px solid var(--spc-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+
+  &.is-hover,
+  &:focus-visible {
+    background: var(--spc-tint-blue);
+    border-color: var(--spc-blue);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--spc-blue);
+    outline-offset: 1px;
+  }
+
+  &.is-active {
+    background: var(--spc-blue);
+    border-color: var(--spc-blue);
+    color: #fff;
+  }
+
+  /* A bigger target for fingers, without changing the look. */
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -10px -6px;
+    }
+  }
+
+  /* Hollow until rated. */
+  .spc-dot {
+    width: 9px;
+    height: 9px;
+
+    &:not([data-rating]) {
+      border: 1.5px solid var(--spc-line-strong);
+    }
+  }
+
+  &.is-active .spc-dot:not([data-rating]) {
+    border-color: #ffffffaa;
+  }
+}

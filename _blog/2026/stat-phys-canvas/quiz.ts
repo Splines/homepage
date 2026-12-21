@@ -63,11 +63,11 @@ function parse(element: HTMLElement): Card {
 /** "Connections" at the end of a card, collapsed until the reader opens it. */
 const linksTemplate = (links: Content) => html`
   <details class="spc-links">
-    <summary class="spc-links-summary">
+    <summary class="spc-caps">
       <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
       Connections
     </summary>
-    <div class="spc-links-body">${links}</div>
+    ${links}
   </details>`;
 
 const answerTemplate = (step: Step) => html`<div class="spc-answer">${step.answer}</div>`;
@@ -123,7 +123,7 @@ export class Quiz {
 
     return html`
       <li class="spc-step ${i === this.appeared ? "is-new" : ""}">
-        <div class="spc-step-label">${label}</div>
+        <div class="spc-caps spc-step-label">${label}</div>
         <div class="spc-question">${step.question}</div>
         ${step.hints.slice(0, hints).map((hint, h) => html`
           <div class="spc-hint">
@@ -146,7 +146,7 @@ export class Quiz {
     return html`
       <div class="spc-actions">
         ${shown < step.hints.length ? hint : nothing}
-        <button class="spc-answer-button" @click=${this.answer} type="button">Show answer</button>
+        <button class="spc-primary" @click=${this.answer} type="button">Show answer</button>
       </div>`;
   }
 
@@ -160,10 +160,9 @@ export class Quiz {
           ${RATINGS.map(r => html`
             <button
               aria-pressed=${r === rating}
-              class="spc-rate-${r}"
               @click=${() => { this.rate(r === rating ? undefined : r); }}
               type="button"
-            >${RATING_LABELS[r]}</button>`)}
+            ><span class="spc-dot" data-rating=${r}></span>${RATING_LABELS[r]}</button>`)}
         </div>
       </div>`;
   }

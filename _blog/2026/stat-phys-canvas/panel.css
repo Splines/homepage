@@ -1,0 +1,251 @@
+/* The side panel (panel.ts) and the quiz in it (quiz.ts). */
+
+.spc-panel {
+  width: 500px;
+  padding: 26px 30px 24px;
+  background: var(--spc-paper);
+  border: 1px solid var(--spc-border);
+  border-radius: 16px;
+  box-shadow: 0 0.6em 2.4em #5a46362a, 0 0.1em 0.3em #00000010;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: auto;
+  z-index: 1;
+  animation: spc-appear 250ms ease;
+
+  h3 {
+    margin: 0 2em 0.2em 0;
+    font-size: 23px;
+    font-family: "Vermiglione", serif;
+    color: var(--spc-heading);
+  }
+
+  .spc-script {
+    font-size: 14px;
+    color: var(--spc-muted);
+  }
+
+  .spc-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 2em;
+    height: 2em;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    border-color: transparent;
+    background: none;
+
+    @media (pointer: coarse) {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  .is-new {
+    animation: spc-appear 300ms ease;
+  }
+}
+
+/* Docked to the screen where the panel would be too small on the canvas: a bottom sheet on
+   phones in portrait, a side sheet in landscape. It scrolls on its own. */
+.spc-panel.is-docked {
+  position: fixed;
+  z-index: 3;
+  overflow-y: auto;
+  touch-action: pan-y;
+  padding: 0 20px 24px;
+  border-radius: 0;
+  box-shadow: 0 0 2.4em #5a46362a, 0 0 0.3em #00000010;
+
+  /* Stays in reach while the sheet scrolls. */
+  .spc-close {
+    position: sticky;
+    float: right;
+    top: 0;
+    z-index: 1;
+    margin-right: -12px;
+    background: var(--spc-paper);
+  }
+
+  .spc-head {
+    padding-top: 22px;
+  }
+
+  &.is-docked-bottom {
+    inset: auto 0 0;
+    width: auto;
+    max-height: 55vh;
+    max-height: 55dvh;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 18px 18px 0 0;
+  }
+
+  &.is-docked-side {
+    inset: 0 0 0 auto;
+    width: min(420px, 50vw);
+    padding-right: calc(20px + env(safe-area-inset-right));
+    border-width: 0 0 0 1px;
+  }
+}
+
+/* --- Steps -------------------------------------------------------------------------------- */
+
+.spc-panel .spc-steps {
+  list-style: none;
+  margin-top: 1em;
+}
+
+.spc-panel .spc-step {
+  margin-top: 0;
+  padding: 1em 0 0.2em;
+  border-top: 1px solid var(--spc-rule);
+}
+
+.spc-step-label {
+  margin-bottom: 0.3em;
+}
+
+.spc-question {
+  font-weight: 500;
+}
+
+.spc-hint,
+.spc-answer {
+  margin-top: 0.8em;
+  padding: 0.6em 0.9em;
+  border-radius: 0 8px 8px 0;
+  animation: spc-appear 250ms ease;
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+.spc-hint {
+  background: #faf1e6;
+  border-left: 3px solid var(--spc-orange);
+}
+
+.spc-hint-label {
+  float: left;
+  margin-right: 0.5em;
+  font-weight: 600;
+  color: #a8703c;
+}
+
+.spc-answer {
+  background: var(--spc-tint-blue);
+  border-left: 3px solid var(--spc-blue);
+}
+
+.spc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.9em;
+}
+
+/* --- Rating, connections ------------------------------------------------------------------ */
+
+.spc-rate,
+.spc-panel .spc-links {
+  margin-top: 1.4em;
+  padding-top: 1em;
+  border-top: 1px solid var(--spc-rule);
+}
+
+.spc-rate p {
+  font-weight: 500;
+}
+
+.spc-rate-buttons {
+  display: flex;
+  gap: 0.5em;
+  margin-top: 0.6em;
+
+  .spc-dot {
+    margin-right: 0.45em;
+    vertical-align: 0.02em;
+  }
+
+  [aria-pressed="true"] {
+    background: var(--spc-heading);
+    border-color: var(--spc-heading);
+    color: #fff;
+  }
+}
+
+.spc-panel .spc-links {
+  font-size: 15px;
+
+  ul {
+    margin-top: 0.4em;
+  }
+}
+
+.spc-links summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+  transition: color 150ms ease;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--spc-soft);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 150ms ease;
+  }
+}
+
+.spc-links[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.spc-panel .spc-show-all {
+  margin-top: 1.4em;
+  padding: 0.2em 0;
+  font-size: 13px;
+  color: var(--spc-muted);
+  border-color: transparent;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--spc-soft);
+    border-color: transparent;
+    background: none;
+  }
+}
+
+@keyframes spc-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spc-panel,
+  .spc-panel :is(.is-new, .spc-hint, .spc-answer) {
+    animation: none;
+  }
+}

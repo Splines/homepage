@@ -1,0 +1,172 @@
+/* The world (world.ts): intro, topic groups, notes, and the fading while a card is open. */
+
+.spc-intro,
+.spc-plot-card,
+.spc-note,
+.spc-group.is-planned {
+  transition: opacity 300ms ease;
+}
+
+.canvas-world.has-focus {
+  .spc-intro,
+  .spc-plot-card:not(.is-focused),
+  .spc-note:not(.is-focused),
+  .spc-group.is-planned {
+    opacity: 0.35;
+  }
+}
+
+/* --- Intro -------------------------------------------------------------------------------- */
+
+.spc-intro {
+  padding: 44px 48px 40px;
+  background: var(--spc-paper);
+  border: 1px solid var(--spc-border);
+  border-radius: 20px;
+  box-shadow: 0 0.3em 1.6em #5a463612;
+
+  h1 {
+    font-size: 46px;
+    margin-bottom: 0.4em;
+  }
+
+  .spc-lead {
+    font-size: 20px;
+    margin-bottom: 1em;
+  }
+
+  .spc-controls li {
+    margin-top: 0.4em;
+  }
+
+  /* Narrow screens, read at about 100%. */
+  &.is-compact {
+    padding: 28px 22px 24px;
+    border-radius: 16px;
+
+    h1 {
+      font-size: 34px;
+    }
+
+    .spc-lead {
+      font-size: 18px;
+    }
+  }
+}
+
+/* Touch screens get their own controls. */
+.spc-controls-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .spc-intro {
+    .spc-controls-mouse {
+      display: none;
+    }
+
+    .spc-controls-touch {
+      display: block;
+    }
+  }
+}
+
+.spc-progress {
+  margin: 1.2em 0;
+  padding: 0.8em 1em;
+  border-radius: 10px;
+  background: var(--spc-tint);
+
+  .spc-dot {
+    margin: 0 0.3em 0 0.1em;
+    vertical-align: 0.05em;
+  }
+}
+
+/* --- Groups ------------------------------------------------------------------------------- */
+
+.spc-group {
+  border: 1.5px solid #e2d3c1;
+  border-radius: 28px;
+  background: #fffcf866;
+
+  > :is(.spc-plot-card, .spc-note) {
+    position: absolute;
+  }
+
+  header {
+    padding: 30px 40px 0;
+  }
+
+  h2 {
+    font-size: 40px;
+    color: var(--spc-heading);
+  }
+
+  .spc-group-script {
+    margin-top: 0.2em;
+    color: var(--spc-muted);
+    font-size: 16px;
+  }
+
+  &.is-planned {
+    border-style: dashed;
+    border-color: var(--spc-line);
+    background: none;
+
+    header {
+      padding: 24px 28px 0;
+    }
+
+    h2 {
+      font-size: 28px;
+      color: var(--spc-muted);
+    }
+
+    > p {
+      padding: 0 28px;
+    }
+
+    .spc-teaser {
+      margin-top: 0.8em;
+      color: #6b5646;
+    }
+
+    .spc-soon {
+      margin-top: 0.4em;
+      color: #b3a493;
+      font-style: italic;
+      font-size: 15px;
+    }
+  }
+}
+
+/* --- Cards on the canvas ------------------------------------------------------------------ */
+
+.spc-plot-card,
+.spc-note {
+  background: var(--spc-paper);
+  border: 1px solid var(--spc-border);
+  border-radius: 14px;
+  box-shadow: 0 0.1em 0.3em #00000010;
+
+  h3 {
+    margin: 0;
+    font-size: 19px;
+    color: var(--spc-heading);
+  }
+}
+
+.spc-note {
+  padding: 22px 28px 24px;
+
+  h3 {
+    margin-bottom: 0.4em;
+  }
+
+  .spc-recipe {
+    margin: 0.8em 0 1em;
+    font-size: 19px;
+    text-align: center;
+  }
+}
