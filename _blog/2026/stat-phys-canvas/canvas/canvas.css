@@ -1,0 +1,71 @@
+/*
+ * The pannable, zoomable canvas of layout: canvas (see camera.ts and input.ts). The camera
+ * moves .canvas-world with a transform and the dot grid with the background position.
+ */
+
+html,
+body.canvas-page {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The camera zooms already; mobile browsers must not enlarge text on their own. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+.canvas-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: default;
+  background-color: #fbf5ee;
+  background-image: radial-gradient(circle, #dccbb7 1.1px, transparent 1.4px);
+
+  &.is-space {
+    cursor: grab;
+  }
+
+  &.is-panning,
+  &.is-space:active {
+    cursor: grabbing;
+  }
+
+  &.is-zoom-in {
+    cursor: zoom-in;
+  }
+
+  &.is-zoom-out {
+    cursor: zoom-out;
+  }
+
+  /* While a tool is held, the content must not take the pointer. */
+  &:is(.is-space, .is-zoom-in, .is-zoom-out) .canvas-world {
+    pointer-events: none;
+  }
+}
+
+.canvas-world {
+  position: absolute;
+  transform-origin: 0 0;
+
+  > * {
+    position: absolute;
+  }
+}
+
+/* Hidden until the script has placed everything, so that nothing jumps on load. */
+html:not(.canvas-ready) .canvas-world {
+  visibility: hidden;
+}
+
+.canvas-noscript {
+  position: fixed;
+  inset: 40% 0 auto;
+  text-align: center;
+}

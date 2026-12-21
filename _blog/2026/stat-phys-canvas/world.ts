@@ -1,0 +1,106 @@
+/**
+ * Everything on the canvas except the panel: the intro, the topic groups with their plots
+ * and notes, and the dashed frames of planned topics. Positions come from topics.ts, words
+ * from index.md.
+ */
+
+import { html } from "lit";
+import { styleMap } from "lit/directives/style-map.js";
+
+import { introContent, noteContent } from "./content";
+import { type Highlight, type HotspotActions, plotTemplate } from "./plot";
+import { progressTemplate } from "./progress";
+import { GROUPS, type NoteSpec, PLANNED, PLANNED_SIZE } from "./topics";
+
+const INTRO = { x: -760, y: 0, w: 640, minW: 300, compactW: 560 };
+
+export interface WorldState extends Highlight {
+  /** Of the viewport, in screen px: narrow screens get a narrower intro. */
+  viewportWidth: number;
+}
+
+// Taken once: renders keep these nodes.
+const intro = introContent();
+const notes = new Map(GROUPS.flatMap(g => g.notes).map(n => [n.id, noteContent(n.id)]));
+
+const box = ({ x, y, w, h }: { x: number; y: number; w?: number; h?: number }) => styleMap({
+  left: `${x}px`,
+  top: `${y}px`,
+  width: w === undefined ? undefined : `${w}px`,
+  height: h === undefined ? undefined : `${h}px`,
+});
+
+export function worldTemplate(state: WorldState, actions: HotspotActions) {
+  return html`
+    ${introTemplate(state.viewportWidth)}
+    ${GROUPS.map(g => groupTemplate(g, "", [
+      ...g.plots.map(p => plotTemplate(p, state, actions)),
+      ...g.notes.map(n => noteTemplate(n, state, actions)),
+    ]))}
+    ${PLANNED.map(p => groupTemplate({ ...p, ...PLANNED_SIZE }, "is-planned", html`
+      <p class="spc-teaser">${p.teaser}</p>
+      <p class="spc-soon">not on the canvas yet</p>`))}`;
+}
+
+/** The intro, as wide as fits the screen, with "Your progress" in its placeholder. */
+function introTemplate(viewportWidth: number) {
+  const w = Math.min(INTRO.w, Math.max(INTRO.minW, viewportWidth - 24));
+  const content = intro.map(node =>
+    node instanceof Element && node.matches(".spc-progress") ? progressTemplate() : node);
+
+  // Keeps its right edge, so the gap to the plots stays the same.
+  return html`
+    <div
+      class="spc-intro ${w < INTRO.compactW ? "is-compact" : ""}"
+      id="canvas-intro"
+      style=${box({ x: INTRO.x + INTRO.w - w, y: INTRO.y, w })}
+    >${content}</div>`;
+}
+
+/** The frame of a topic, with its title and script sections. */
+function groupTemplate(
+  spec: { id: string; title: string; script: string; x: number; y: number; w: number; h: number },
+  className: string,
+  body: unknown,
+) {
+  return html`
+    <section class="spc-group ${className}" id="group-${spec.id}" style=${box(spec)}>
+      <header>
+        <h2>${spec.title}</h2>
+        <p class="spc-group-script">${spec.script}</p>
+      </header>
+      ${body}
+    </section>`;
+}
+
+/** A note. A button in it (e.g. "Quiz me") opens its card. */
+function noteTemplate(
+  { id, card, ...rect }: NoteSpec,
+  { opened }: Highlight,
+  actions: HotspotActions,
+) {
+  const onClick = (e: Event) => {
+    if (card !== undefined && (e.target as Element).closest("button")) actions.open(card);
+  };
+
+  return html`
+    <div
+      class="spc-note ${card !== undefined && card === opened ? "is-focused" : ""}"
+      @click=${onClick}
+      data-cards=${card ?? ""}
+      style=${box(rect)}
+    >${notes.get(id)}</div>`;
+}
+
+/** The plot or note that the panel of `card` goes next to. */
+export const anchorOf = (card: string) =>
+  document.querySelector<HTMLElement>(`.canvas-world [data-cards~="${card}"]`) ?? undefined;
+
+export const introElement = () => document.getElementById("canvas-intro")!;
+
+export const groupElement = (id: string) => document.getElementById(`group-${id}`) ?? undefined;
+
+/** The intro and all groups: what the overview shows. */
+export const worldParts = () => [
+  ...document.querySelectorAll<HTMLElement>(".canvas-world :is(#canvas-intro, .spc-group)"),
+];

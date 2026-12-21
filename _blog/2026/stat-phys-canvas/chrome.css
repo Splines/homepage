@@ -1,0 +1,56 @@
+/* Screen-space controls over the canvas: the back button and the toolbar (toolbar.ts). */
+
+.canvas-back,
+.canvas-toolbar {
+  position: fixed;
+  z-index: 2;
+  background: #fffcf8f2;
+  border: 1px solid var(--spc-border);
+  border-radius: 999px;
+  box-shadow: 0 0.2em 0.8em #5a463614;
+}
+
+.canvas-back {
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.4em 1em 0.4em 0.8em;
+  font-family: "Vermiglione", serif;
+  font-size: 17px;
+  color: var(--spc-brown);
+  text-decoration: none;
+
+  svg {
+    width: 0.9em;
+    height: 0.9em;
+    fill: currentcolor;
+    transition: transform 200ms ease;
+  }
+
+  &:hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+.canvas-toolbar {
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 0.2em;
+  padding: 0.3em;
+
+  button {
+    padding: 0.3em 0.75em;
+    font-size: 14px;
+    border-color: transparent;
+    background: none;
+  }
+
+  .spc-zoom-label {
+    min-width: 4.2em;
+    font-variant-numeric: tabular-nums;
+    color: var(--spc-muted);
+  }
+}
