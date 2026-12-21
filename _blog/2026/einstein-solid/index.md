@@ -128,7 +128,7 @@ $$
 
 ---
 
-Now how would we compute the partition function @eq:z-classic with these discrete energy levels? We have to somehow get the energy into the integrals. To do so, let's divide phase space $(x,p)$ into thin energy rings $E \le \mathcal{H}(x, p) \le E + \mathrm{d}E$ between two neighboring ellipses. See also my recent [blog post](/blog/2026/fluid-liouville#connection-to-phase-space), where I explain phase space in more detail.
+Now how would we compute the partition function @eq:z-classic with these discrete energy levels? The integrals run over positions and momenta, but we want to restrict the energy. So let's first rewrite the integrals such that we count states by their energy instead. To do so, let's divide phase space $(x,p)$ into thin energy rings $E \le \mathcal{H}(x, p) \le E + \mathrm{d}E$ between two neighboring ellipses. See also my recent [blog post](/blog/2026/fluid-liouville#connection-to-phase-space), where I explain phase space in more detail.
 
 By $\Omega(E)$, we denote the phase-space volume with $\mathcal{H}(x, p) \le E$, i.e. the area of the ellipse in phase space that is bounded by the energy $E$. Then, the area of the ring between two neighboring ellipses is given by:
 
@@ -178,15 +178,15 @@ $$ <eq:one-state-per-level>
 
 ---
 
-I think this is a good point to jump over to Einstein's original paper. His equation <span class="no-ligatures">(3)</span> on p.&nbsp;181 is $\mathrm{d}W = C e^{-E / k_B T} \omega(E) \,\mathrm{d}E$ (we write $k_B$ for his $R/N$), the probability of an energy between $E$ and $E + \mathrm{d}E$. Note that $C$ is not the heat capacity here, but any function of $T$. Furthermore, his $\omega(E)$ is not a frequency, but the density of states up to a constant factor. With $\omega = \text{const.}$, he gets the classical $\bar{E} = k_B T$. Finally, he puts the quantum hypothesis into a redefinition of the density of states $\omega(E)$ (p.&nbsp;182):
+I think this is a good point to jump over to Einstein's original paper. For the probability that an oscillator has an energy between $E$ and $E + \mathrm{d}E$, he writes $\mathrm{d}W = C e^{-E / k_B T} \omega(E) \,\mathrm{d}E$ (equation <span class="no-ligatures">(3)</span> on p.&nbsp;181, with $k_B$ instead of his $R/N$). Note that $C$ is not the heat capacity here, but any function of $T$. Furthermore, his $\omega(E)$ is not a frequency, but the density of states up to a constant factor. With $\omega = \text{const.}$, he retrieves the classical $\bar{E} = k_B T$. Finally, he puts the quantum hypothesis into a redefinition of the density of states $\omega(E)$ (p.&nbsp;182):
 
 > [!de] Hingegen halten wir an den Formeln [...] der allgemeinen molekularen Theorie der Wärme fest. Statt daß wir indessen gemäß der molekular-kinetischen Theorie $\omega = \text{konst.}$ setzen, setzen wir $\omega = 0$ für alle Werte von $E$, welche den Werten $0, \varepsilon, 2\varepsilon, 3\varepsilon$ etc. nicht außerordentlich nahe liegen.
 >
 > [!en] However, we hold on to the formulas [...] of the general molecular theory of heat. But instead of setting $\omega = \text{const.}$ as in the molecular-kinetic theory, we set $\omega = 0$ for all values of $E$ that are not extremely close to the values $0, \varepsilon, 2\varepsilon, 3\varepsilon$ etc.
 
-At each allowed energy, $\omega$ gets a narrow spike, and all spikes get the same weight (p.&nbsp;183). Einstein sets $\omega$ to be nonzero only between $n \varepsilon$ and $n \varepsilon + \alpha$, where $\alpha$ is infinitely small compared to $\varepsilon$. So each interval of width $\hbar \omega$ still contains one state, but instead of the state being spread out over the interval, it now sits at a single energy. For our levels, this energy is $\epsilon_n$ in the middle of the $n$-th interval (Einstein's $n \varepsilon$ sits at the lower edge due to the missing zero-point energy).
+So $\omega$ has a narrow spike at each allowed energy, and all spikes have the same weight (p.&nbsp;183). Einstein sets $\omega$ to be nonzero only between $n \varepsilon$ and $n \varepsilon + \alpha$, where $\alpha$ is infinitely small compared to $\varepsilon$. So each interval of width $\hbar \omega$ still contains one state, but instead of the state being spread out over the interval, it now sits at a single energy. For our levels, this energy is $\epsilon_n$ in the middle of the $n$-th interval (Einstein's $n \varepsilon$ sits at the lower edge due to the missing zero-point energy).
 
-Today, we write such spikes as Dirac delta distributions, but when Einstein submitted his paper in November 1906, Dirac was only 4 years old (he introduced the delta function in 1927). We use the Dirac delta here for convenience. Quantization thus replaces the density of states:
+Today, we describe such spikes with Dirac delta distributions, but when Einstein submitted his paper in November 1906, Dirac was only 4 years old (he introduced the delta function in 1927). We use the Dirac delta here for convenience. Quantization thus replaces the density of states:
 
 $$
 \begin{align*}
@@ -294,7 +294,7 @@ $$
 \end{align*}
 $$
 
-This zero-point energy was simply not known in 1906, when Einstein used the energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n + \tfrac{1}{2}) \hbar \omega$ only became established in 1925 with the new quantum mechanics by Heisenberg. Since the zero-point energy only shifts all energy levels by the same temperature-independent constant, it drops out when we take the derivative for the heat capacity $C = \pdv{E}{T}$. Einstein's 1906 results therefore remain valid.
+This zero-point energy was not known in 1906, when Einstein used the energy levels $n h \nu$, which start at zero. The idea of an energy $h \nu / 2$ at absolute zero first appeared in Planck's "second quantum theory" of 1911/12. In 1913, Einstein explored it together with Otto Stern in a [paper](https://zenodo.org/records/1424262). The well-known levels $(n + \tfrac{1}{2}) \hbar \omega$ only became established in 1925 with the new quantum mechanics by Heisenberg. Since the zero-point energy only shifts all energy levels by the same temperature-independent constant, it drops out when we take the derivative for the heat capacity $C = \pdv{E}{T}$. Einstein's 1906 results therefore remain valid.
 
 
 ## Energy $E$ for low and high $T$
@@ -420,7 +420,7 @@ C &= N k_B \frac{x^2 e^x}{(e^x - 1)^2}
 \end{align*}
 $$
 
-So at low temperatures, $C \approx N k_B (\theta / T)^2 e^{-\theta / T}$ decays exponentially. For high temperatures (classical limit), we recover the Dulong–Petit law $C = 3 N_A k_B$ for $N = 3 N_A$.
+So at high temperatures (classical limit), we recover the Dulong–Petit law $C = 3 N_A k_B$ for $N = 3 N_A$. At low temperatures, $C \approx N k_B (\theta / T)^2 e^{-\theta / T}$ vanishes exponentially as $T \to 0$.
 
 <figure class="ec-plot" data-plot="heat" aria-label="Plot of the heat capacity C over N k_B against T over theta. The Einstein curve is zero at T = 0, rises steeply around T of about theta / 4 and approaches the classical value C = N k_B at high temperatures."></figure>
 
